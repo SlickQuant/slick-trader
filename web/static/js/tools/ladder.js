@@ -20,17 +20,22 @@ const TIF = { GTC: '0', IOC: '1', FOK: '2', DAY: '4' };
 const TIF_NAMES = Object.fromEntries(Object.entries(TIF).map(([name, value]) => [value, name]));
 // The exchanges in GRID_BROKERS have fixed grids of price levels: their ladder keeps an empty row
 // for a price with nothing on it, so rows stay put as levels come and go.
+const onGrid = (instrument) => GRID_BROKERS.has(instruments.brokerFor(instrument));
 
 // The gear's settings, each ladder's own. Auto-center moves rows under the mouse as the midpoint
 // moves, so it starts off. A click asks before it sends an order unless confirmOrders is off.
+// emptyRows applies on CME and ICE only.
 const SETTINGS_KEY = 'ladder.settings';
-const DEFAULT_SETTINGS = { confirmOrders: true, autoCenter: false, emptyRows: 'venue', rowHeight: 20 };
-const EMPTY_ROWS = { venue: 'Show on CME and ICE', show: 'Show', hide: 'Hide' };
+const DEFAULT_SETTINGS = {
+    confirmOrders: true, autoCenter: false, showWork: true, showLtq: true, emptyRows: 'show', rowHeight: 20,
+};
+const EMPTY_ROWS = { show: 'Show', hide: 'Hide' };
 const ROW_HEIGHTS = [16, 18, 20, 24, 28];
 const sameSettings = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // This window's settings, kept across a reload, else those a workspace opened it with. Keys it no
 // longer knows are dropped, such as volumeBars (slick-ladder 0.6.0 draws bars only in MBO mode).
+// An emptyRows of 'venue', which meant CME and ICE only, is 'show' now.
 function initialSettings(params) {
     let saved = session.get(SETTINGS_KEY);
     if (!saved) {
@@ -41,7 +46,11 @@ function initialSettings(params) {
         }
     }
     const known = Object.entries(saved ?? {}).filter(([key]) => key in DEFAULT_SETTINGS);
-    return { ...DEFAULT_SETTINGS, ...Object.fromEntries(known) };
+    const settings = { ...DEFAULT_SETTINGS, ...Object.fromEntries(known) };
+    if (!Object.hasOwn(EMPTY_ROWS, settings.emptyRows)) {
+        settings.emptyRows = DEFAULT_SETTINGS.emptyRows;
+    }
+    return settings;
 }
 
 const COLORS = {
@@ -91,6 +100,21 @@ function keepEmptyRowPrices(renderer) {
     };
 }
 
+// On Windows the browser's menu comes after the right click that opened the Work orders dialog. It
+// lands on the dialog, out of reach of the ladder's preventDefault, so this swallows the next menu.
+// A press or a key first calls that off. Elsewhere the menu comes with the press, before the click.
+function swallowContextMenu() {
+    const done = new AbortController();
+    const options = { capture: true, signal: done.signal };
+    const end = () => done.abort();
+    window.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        end();
+    }, options);
+    window.addEventListener('mousedown', end, options);
+    window.addEventListener('keydown', end, options);
+}
+
 const sideEnum = (side) => (side === 'buy' ? 0 : 1);   // SlickLadder.Side: BID 0, ASK 1
 const SIDE_NAMES = ['BUY', 'SELL'];
 const MANUAL = 'MANUAL';
@@ -131,8 +155,7 @@ export class LadderView {
         if (!instrument) {
             return;
         }
-        const emptyRows = settings.emptyRows === 'venue' ? GRID_BROKERS.has(instruments.brokerFor(instrument))
-                                                         : settings.emptyRows === 'show';
+        const emptyRows = settings.emptyRows === 'show' && onGrid(instrument);
         const { Left, Middle } = SlickLadder.ClickButton;
         this.ladder = new SlickLadder.PriceLadder({
             container: this.container,
@@ -142,6 +165,8 @@ export class LadderView {
             mode: 'PriceLevel',
             removalMode: emptyRows ? 'showEmpty' : 'removeRow',
             autoCenter: settings.autoCenter,
+            showWorkColumn: settings.showWork,
+            showLtqColumn: settings.showLtq,
             showOrderCount: false,
             minQuantityThreshold: 0.0001,
             colors: COLORS,
@@ -161,6 +186,7 @@ export class LadderView {
                 if (button === Left) {
                     this.handlers.onWorkCancel(orders);
                 } else {
+                    swallowContextMenu();
                     this.handlers.onWorkList(clean(price));
                 }
                 return true;
@@ -337,7 +363,8 @@ export class LadderView {
     }
 }
 
-function SettingsDialog({ settings, onSave, onClose }) {
+// `grid` is true on a CME or ICE instrument, the only venues emptyRows applies to.
+function SettingsDialog({ settings, grid, onSave, onClose }) {
     const [draft, setDraft] = useState(settings);
     const set = (key, value) => setDraft((d) => ({ ...d, [key]: value }));
     return html`
@@ -359,11 +386,23 @@ function SettingsDialog({ settings, onSave, onClose }) {
                 <div class="form-hint">${draft.autoCenter
                     ? 'Keeps the bid/ask midpoint on the middle row, so rows move as it moves. The wheel does not scroll.'
                     : 'The wheel scrolls. Space or a middle-click on the ladder centers it.'}</div>
-                <label class="field"><span>Empty price rows</span>
+                <div class="field"><span>Show columns</span>
+                    <div class="checks">
+                        <label class="check">
+                            <input type="checkbox" checked=${draft.showWork} onChange=${(e) => set('showWork', e.target.checked)} />
+                            Work
+                        </label>
+                        <label class="check">
+                            <input type="checkbox" checked=${draft.showLtq} onChange=${(e) => set('showLtq', e.target.checked)} />
+                            LTQ
+                        </label>
+                    </div>
+                </div>
+                ${grid && html`<label class="field"><span>Empty price rows</span>
                     <select value=${draft.emptyRows} onChange=${(e) => set('emptyRows', e.target.value)}>
                         ${Object.entries(EMPTY_ROWS).map(([value, label]) => html`<option value=${value}>${label}</option>`)}
                     </select>
-                </label>
+                </label>`}
                 <label class="field"><span>Row height</span>
                     <select value=${draft.rowHeight} onChange=${(e) => set('rowHeight', parseInt(e.target.value))}>
                         ${ROW_HEIGHTS.map((h) => html`<option value=${h}>${h}px</option>`)}
@@ -500,12 +539,11 @@ export default function Ladder({ params }) {
         }
     }, []);
 
-    // Sends `order`, then clears the price and TIF: they last one order.
+    // Sends `order`, then clears the price: it lasts one order. The TIF stays as picked.
     const send = useCallback(async (order) => {
         try {
             await api.submitOrder(order);
             setPrice('');
-            setTif('');
             const msg = `Order submitted: ${order.side.toUpperCase()} ${order.quantity} ${order.instrument}${order.type === 'limit' ? ` @ ${order.price}` : ''}`;
             notify(msg, 'success');
             bus.log(msg, 'success');
@@ -663,6 +701,9 @@ export default function Ladder({ params }) {
     const pick = (name) => {
         session.set('ladder.instrument', name);
         setPrice('');
+        if (tifChoice === TIF.DAY && !onGrid(name)) {
+            setTif('');   // the crypto brokers reject DAY
+        }
         setInstrument(name);
     };
 
@@ -699,7 +740,7 @@ export default function Ladder({ params }) {
 
     return html`
         <div class="tool-window">
-            <div class="tool-bar">
+            <div class="tool-bar one-row">
                 <${Picker} value=${shown} onPick=${pick} autoFocus=${true} />
                 <button class="btn" title="Ladder settings" onClick=${() => setEditing(true)}>⚙</button>
                 <button class="btn" title=${showControls ? 'Hide qty, price and TIF' : 'Show qty, price and TIF'}
@@ -724,7 +765,8 @@ export default function Ladder({ params }) {
             </div>`}
             ${!shown && html`<div class="tool-note">${list.loaded ? 'Pick an instrument to see its book.' : 'Loading instruments…'}</div>`}
             <div class=${`ladder-host${shown ? '' : ' hidden'}`} ref=${host}></div>
-            ${editing && html`<${SettingsDialog} settings=${settings} onSave=${saveSettings} onClose=${() => setEditing(false)} />`}
+            ${editing && html`<${SettingsDialog} settings=${settings} grid=${onGrid(shown)}
+                                                 onSave=${saveSettings} onClose=${() => setEditing(false)} />`}
             ${confirming && html`<${ConfirmDialog} order=${confirming} onClose=${() => setConfirming(null)}
                                                    onConfirm=${() => { setConfirming(null); send(confirming); }} />`}
             ${listed.length > 0 && html`<${WorkOrdersDialog} instrument=${shown} price=${listing} orders=${listed}

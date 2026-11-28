@@ -249,6 +249,11 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .tool-bar .pair { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .tool-bar label { color: var(--text-secondary); }
 .tool-bar input[type=number] { width: 96px; }
+/* One row however narrow: the picker shrinks but its list doesn't, and the buttons keep their size. */
+.tool-bar.one-row { flex-wrap: nowrap; }
+.tool-bar.one-row .picker { min-width: 0; }
+.tool-bar.one-row .picker-list { min-width: 140px; }
+.tool-bar.one-row > .btn { flex: none; }
 .tool-body { flex: 1; min-height: 0; overflow: auto; }
 .tool-note { padding: 16px; color: var(--text-secondary); }
 
@@ -288,6 +293,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .form-hint { font-size: 11px; color: var(--text-secondary); margin-top: -6px; }
 .check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .check input { padding: 0; accent-color: var(--accent-primary); }
+.checks { display: flex; gap: 16px; }
 
 /* Log */
 .log { font-family: var(--font-mono); font-size: 12px; padding: 6px 8px; }

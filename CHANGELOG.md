@@ -1,3 +1,23 @@
+# Unreleased
+
+## Added
+
+- A ladder's ⚙ can hide its Work and LTQ columns, under Show columns.
+
+## Changed
+
+- The ladder's TIF stays as you pick it from one order to the next. It used to go back to the
+  venue's default after each order. Hiding the qty, price and TIF boxes still puts it back, and a
+  switch to a crypto instrument turns DAY into GTC, since those brokers reject DAY.
+- The Empty price rows setting shows only on a CME or ICE ladder, as Show or Hide. Other venues
+  have no fixed grid of levels and never show empty rows now.
+- A ladder's instrument box shrinks in a narrow window, so ⚙ and ▾ stay on its row.
+
+## Fixed
+
+- On Windows, a right click on a ladder's Work cell opened the browser's menu over the orders
+  list. The menu comes after the click, and by then the list is under the mouse.
+
 # v0.8.0 - 11-27-2026
 
 ## Added
