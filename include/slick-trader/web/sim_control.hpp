@@ -1,0 +1,198 @@
+#pragma once
+
+#include <slick-trader/brokers/common/polled_link.hpp>
+#include <slick-trader/core/environment.hpp>
+#include <nlohmann/json.hpp>
+#include <bit>
+#include <cstddef>
+#include <cstdint>
+#include <memory>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+namespace slick::trader {
+
+// slick-sim's CLI wire format (its docs/cli.md): packed, little-endian, `length` the whole message.
+namespace sim_cli {
+
+static_assert(std::endian::native == std::endian::little);
+
+inline constexpr uint8_t REQUEST = 3;
+inline constexpr uint8_t REPLY = 4;
+inline constexpr uint8_t START_REPLAY = 7;
+inline constexpr uint8_t PCAP_STATUS = 8;
+inline constexpr uint8_t LIST_FEEDS = 9;
+inline constexpr uint8_t STATUS_OK = 0;
+
+#pragma pack(push, 1)
+struct Header {
+    uint16_t length;
+    uint8_t type;
+};
+struct Request {
+    Header header;
+    uint32_t request_id;   // echoed in the reply
+    uint8_t command;
+    uint8_t flag;
+    char target[32];       // NUL-padded, as is arg
+    char arg[64];
+};
+struct Reply {   // then UTF-8 text, a line per feed
+    Header header;
+    uint32_t request_id;
+    uint8_t status;
+};
+#pragma pack(pop)
+
+static_assert(sizeof(Header) == 3);
+static_assert(sizeof(Request) == 105);
+static_assert(sizeof(Reply) == 8);
+
+} // namespace sim_cli
+
+// A feed's state as slick-sim names it. FAILED is its ERROR, a macro of windows.h. UNKNOWN is a feed
+// that gave none.
+enum class SimFeedState : uint8_t { UNKNOWN, IDLE, LOADING, SYNCING, READY, REPLAYING, FINISHED, FAILED };
+
+std::string_view to_string(SimFeedState state) noexcept;
+
+// One pcap feed, as slick-sim's `status` reports it.
+struct SimFeed {
+    std::string name;       // "<venue>/<feed>"
+    SimFeedState state{SimFeedState::UNKNOWN};
+    uint32_t permille{0};   // through the window
+    std::string capture;    // the capture time reached, and the window, UTC
+    std::string begin;
+    std::string end;
+    std::string speed;
+    std::string message;    // the reason in ERROR, or what it said instead of a state
+};
+
+// The feeds in the text of a `status` reply, one a line. A line that names no feed is skipped.
+std::vector<SimFeed> parse_sim_feeds(std::string_view text);
+
+// The feeds slick-sim runs, as its `feeds` lists them.
+struct SimFeedList {
+    std::vector<std::string> live;   // "<venue>[/<instance or feed>]", each once
+    bool pcap{false};
+};
+
+// The text of a `feeds` reply. A line of neither kind is skipped.
+SimFeedList parse_sim_feed_list(std::string_view text);
+
+// The engine's end of slick-sim's CLI port, as PolledLink's session: asks which feeds it runs, then
+// each POLL_NS for its pcap feeds' status (the feeds again when it has none), and starts their replay.
+// Single-threaded: the WebServer's event loop owns it.
+class SimControl {
+public:
+    static constexpr uint64_t POLL_NS = 1'000'000'000;
+    // slick-sim answers within 2 s, even when a feed doesn't.
+    static constexpr uint64_t REPLY_TIMEOUT_NS = 5'000'000'000;
+    // How long a start it took may go without showing before another may be sent.
+    static constexpr uint64_t STARTING_NS = 5'000'000'000;
+
+    struct ReplayAnswer {
+        bool ok;
+        std::string text;
+    };
+
+    explicit SimControl(ByteTransport& transport) : transport_(transport) {}
+
+    // PolledLink's session.
+    void on_connected(uint64_t now_ns);
+    size_t on_data(const uint8_t* data, size_t size, uint64_t now_ns);
+    void on_timer(uint64_t now_ns);
+    void on_disconnected();
+    bool ready_to_connect(uint64_t) const noexcept { return true; }
+
+    // slick-sim has answered on this connection.
+    bool connected() const noexcept { return connected_; }
+    // What a Sim environment is with the feeds slick-sim runs, empty with none. Kept through a
+    // dropped link, so the environment doesn't change with it.
+    std::string_view environment() const noexcept {
+        return !list_.live.empty() ? LIVE_SIM_ENVIRONMENT : list_.pcap ? HISTORICAL_SIM_ENVIRONMENT : std::string_view();
+    }
+    const SimFeedList& list() const noexcept { return list_; }
+    // Its pcap feeds' status.
+    const std::vector<SimFeed>& feeds() const noexcept { return feeds_; }
+
+    // Why the replay can't be started now, empty when it can: every feed READY, or past it when one
+    // was started on its own.
+    std::string start_blocked() const;
+    // Sends the start. False, sending nothing, while start_blocked().
+    bool start_replay(uint64_t now_ns);
+
+    // Whether to_json() or environment() may have changed since the last call.
+    bool take_changed() noexcept { return std::exchange(changed_, false); }
+    // slick-sim's answer to a start, once.
+    std::optional<ReplayAnswer> take_replay_answer() { return std::exchange(replay_answer_, std::nullopt); }
+
+    nlohmann::json to_json() const;
+
+private:
+    struct Pending {
+        uint32_t request_id{0};   // 0: none waits for its reply
+        uint64_t sent_ns{0};
+
+        bool is(uint32_t id) const noexcept { return request_id != 0 && request_id == id; }
+        bool expired(uint64_t now_ns) const noexcept {
+            return request_id != 0 && now_ns - sent_ns >= REPLY_TIMEOUT_NS;
+        }
+    };
+
+    Pending send(uint8_t command, uint64_t now_ns);
+    void send_poll(uint64_t now_ns);
+    void on_poll(bool ok, std::string_view text, uint64_t now_ns);
+    void on_list(bool ok, std::string_view text, uint64_t now_ns);
+    void on_status(std::string_view text);
+    void on_replay(bool ok, std::string_view text, uint64_t now_ns);
+
+    ByteTransport& transport_;
+    uint32_t last_request_id_{0};
+    Pending poll_;
+    uint8_t poll_command_{0};   // what poll_ asks
+    uint8_t last_command_{0};   // and the last poll answered did
+    Pending replay_;
+    uint64_t next_poll_ns_{0};
+    uint64_t started_ns_{0};
+    bool starting_{false};
+    bool connected_{false};
+    bool listed_{false};   // the feeds, on this connection
+    bool changed_{false};
+    bool last_ok_{false};
+    std::string last_text_;   // the last poll's reply: the same again changes nothing
+    std::string error_;
+    SimFeedList list_;
+    std::vector<SimFeed> feeds_;
+    std::optional<ReplayAnswer> replay_answer_;
+};
+
+// The connection SimControl talks over, kept up while serviced. Single-threaded, as it is.
+class SimControlLink {
+public:
+    explicit SimControlLink(const SimControlConfig& config);
+    ~SimControlLink();
+
+    // Whether to call service() now, as every SERVICE_NS.
+    bool due(uint64_t now_ns) const noexcept { return now_ns >= next_service_ns_; }
+    // Connects, reads and polls.
+    void service(uint64_t now_ns);
+    void disconnect();
+
+    SimControl& control() noexcept;
+    const SimControl& control() const noexcept;
+    const std::string& address() const noexcept { return address_; }
+
+private:
+    static constexpr uint64_t SERVICE_NS = 10'000'000;
+
+    struct Impl;   // the socket, whose headers stay out of this one
+    std::unique_ptr<Impl> impl_;
+    std::string address_;   // "<addr>:<port>"
+    uint64_t next_service_ns_{0};
+};
+
+} // namespace slick::trader

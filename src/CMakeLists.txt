@@ -18,6 +18,7 @@ add_library(slick-trader-core STATIC
     web/web_server.cpp
     web/workspace_store.cpp
     web/browser_policy.cpp
+    web/sim_control.cpp
 )
 
 target_include_directories(slick-trader-core PUBLIC
@@ -34,6 +35,8 @@ target_link_libraries(slick-trader-core PUBLIC
     slick::stream_buffer_multiplexer
     unofficial::uwebsockets::uwebsockets
 )
+# The control link to slick-sim (web/sim_control.cpp).
+target_link_libraries(slick-trader-core PRIVATE slick::socket)
 
 if(SLICK_TRADER_DISABLE_CXX_MODULE_SCAN)
     set_target_properties(slick-trader-core PROPERTIES CXX_SCAN_FOR_MODULES OFF)

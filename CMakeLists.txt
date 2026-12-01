@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.28)
 
 project(SlickTrader 
-    VERSION 0.8.0
+    VERSION 0.9.0
     LANGUAGES CXX
 )
 
@@ -203,6 +203,9 @@ endif()
 
 # slick_trader_add_broker() / slick_trader_link_brokers()
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/slick_trader_broker.cmake)
+
+# The control link to slick-sim. 1.4.0 or later, for its caller-driven TCP client.
+slick_trader_require_slick_socket(1.4.0)
 
 add_subdirectory(src)
 if(SLICK_TRADER_BUILD_STRATEGIES)

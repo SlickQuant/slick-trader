@@ -1,11 +1,21 @@
-# Unreleased
+# v0.9.0 - 11-30-2026
 
 ## Added
 
+- In the `Sim` environment the engine keeps a link to slick-sim's CLI port, at the config's
+  `sim_control_addr` and `sim_control_port`. When slick-sim (newer than 0.9.0) has a live feed, the
+  environment becomes `Live Sim` in `/api/health` and every dashboard window. With only pcap feeds it
+  becomes `Historical Sim`. A Simulator panel in the main window names the live feeds and shows each
+  pcap feed's state and progress, and its Start replay button turns on once every feed is ready.
+  `GET /api/sim` and `POST /api/sim/replay` do the same over REST.
 - A ladder's ⚙ can hide its Work and LTQ columns, under Show columns.
 
 ## Changed
 
+- **Breaking**: `"environment": "Sim"` needs `sim_control_addr` and `sim_control_port`. Without them
+  startup stops with an error.
+- slick-socket (1.4.0 or later) is now a dependency of the engine, where only some out-of-tree brokers
+  needed it.
 - The ladder's TIF stays as you pick it from one order to the next. It used to go back to the
   venue's default after each order. Hiding the qty, price and TIF boxes still puts it back, and a
   switch to a crypto instrument turns DAY into GTC, since those brokers reject DAY.
@@ -15,6 +25,7 @@
 
 ## Fixed
 
+- A reject reason that isn't UTF-8, as one cut inside a character isn't, stopped the web server.
 - On Windows, a right click on a ladder's Work cell opened the browser's menu over the orders
   list. The menu comes after the click, and by then the list is under the mouse.
 

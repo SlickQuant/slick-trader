@@ -28,6 +28,7 @@ class ApiClient {
     getAllPnL() { return this.get('/api/pnl'); }
     getOpenOrders() { return this.get('/api/orders'); }
     getFills() { return this.get('/api/fills'); }
+    startReplay() { return this.post('/api/sim/replay', {}); }
     submitOrder(order) { return this.post('/api/orders', order); }
     controlStrategy(strategyId, action) {
         return this.post(`/api/strategies/${encodeURIComponent(strategyId)}/control`, { action });

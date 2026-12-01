@@ -22,7 +22,9 @@ and is checked in Edge.
 
 When the config's top-level `environment` isn't production (`Sim`, `Cert`, `NewRelease`, ...),
 every window, tool windows included, shows an amber bar naming it on top, and its title starts
-with `[Sim]` or the like.
+with `[Sim]` or the like. In `Sim` the main window also shows the link to slick-sim. Once slick-sim
+reports its feeds, the bar says Live Sim for any live feed, Historical Sim for only pcap feeds, and
+the panel lists them, with a Start replay button for pcap feeds.
 
 Each main window is a dashboard of its own. Two open on one host, in tabs or windows, keep their
 tool windows and logs apart, and a workspace saves and replaces only its own dashboard's windows.
@@ -98,8 +100,8 @@ css/main.css            the one stylesheet
 lib/                    preact 11.0.2, htm 3.1.1, chart.js 4.4.1 (vendored)
 js/main.js              toolbar, summary, the log the Log window shows
 js/tool.js              mounts one tool, picked from a fixed registry
-js/core/                api, websocket, connection hooks, health, windows, bus, instruments, log
-js/components/          picker, strategy control, workspaces menu, environment bar, icons
+js/core/                api, websocket, connection hooks, health, sim, windows, bus, instruments, log
+js/components/          picker, strategy control, workspaces menu, environment bar, simulator panel, icons
 js/tools/               ladder, order (the Ticket), orders, fills, positions, pnl, log
 js/slick-ladder.js      the ladder canvas (@slickquant/slick-ladder)
 ```
@@ -117,12 +119,15 @@ already open.
 ## API
 
 REST: `GET /api/health` (status, engine version, `environment` and `production`), `/api/brokers`, `/api/strategies`,
+`/api/sim` (`enabled` and `environment`, and in Sim `address`, `connected`, `live_feeds`, `pcap`,
+`can_start`, `start_blocked`, `starting`, `error` and `feeds`, which are the pcap ones),
 `/api/positions` and `/api/pnl` (each also per `/:strategy_id`), `/api/orders`, `/api/fills` (the
 last 1,000 fills, oldest first), `/api/ladder-config`, `/api/workspaces`
 (`{"last":<name>,"workspaces":{<name>:{"windows":[...]}}}`). `PUT /api/ladder-config`.
 `PUT /api/workspaces` (`{name, windows}`, which also makes it the last used),
 `DELETE /api/workspaces` (`{name}`), `PUT /api/workspaces/last` (`{name}`). Names are trimmed.
-`POST /api/orders`, `PUT`/`DELETE /api/orders/:strategy/:order_id`,
+`POST /api/sim/replay` starts every pcap feed: 202, 409 when one isn't ready, 503 when slick-sim isn't
+connected, 404 off Sim. `POST /api/orders`, `PUT`/`DELETE /api/orders/:strategy/:order_id`,
 `DELETE /api/orders/cancel-all`, `POST /api/strategies/:id/control`, `/halt` and `/resume`,
 `GET`/`PUT /api/strategies/:id/config` and `/risk`. See [CONTROLS_GUIDE.md](CONTROLS_GUIDE.md).
 
@@ -145,6 +150,8 @@ Server to client:
   `strategy_id`, `client_order_id` and `remaining_qty`. Fills carry `seq`, `strategy_id`,
   `fill_id`, `fee` and `timestamp_ns`.
 - `pnl_update`, `broker_status`.
+- `sim_status`, in Sim: `/api/sim`'s body, on connect and on each change. `sim_replay` `{"ok","message"}`:
+  slick-sim's answer to a start.
 - `subscription_error`: the server couldn't pass a ladder's subscribe on to MANUAL.
 
 ## Config

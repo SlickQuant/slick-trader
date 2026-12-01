@@ -11,7 +11,7 @@ crypto exchanges over WebSocket/REST, routes market data and order events throug
 messaging core, runs trading strategies as hot-loadable plugins, and exposes a real-time web
 dashboard for monitoring and manual control.
 
-> **Status**: 0.8.0. The Coinbase and Hyperliquid brokers are built in, and more
+> **Status**: 0.9.0. The Coinbase and Hyperliquid brokers are built in, and more
 > can be built in from their own repositories (see
 > [Brokers and out-of-tree brokers](#brokers-and-out-of-tree-brokers)). Order execution needs
 > broker credentials (see [Broker configuration](#broker-configuration)). The sample config is
@@ -110,7 +110,7 @@ dashboard for monitoring and manual control.
 - **CMake** ≥ 3.28
 - **[vcpkg](https://github.com/microsoft/vcpkg)** — provides `uWebSockets` and `nlohmann_json`
   (both `find_package(... REQUIRED)`, not auto-fetched). Configure with vcpkg's toolchain file.
-- `slick-logger`, `slick-orderbook`, `coinbase-advanced-cpp` and `hyperliquid-cpp` are used as
+- `slick-logger`, `slick-orderbook`, `slick-socket`, `coinbase-advanced-cpp` and `hyperliquid-cpp` are used as
   installed packages when found, and fetched with CMake `FetchContent` otherwise. A broker SDK is
   only looked up when its broker is enabled. `slick-net`, `slick-queue`, `slick-stream-buffer` and
   `slick-stream-buffer-multiplexer` come with the SDKs. With no broker built, `slick-net` isn't
@@ -263,6 +263,7 @@ Top-level keys in `config.json` ([example](config/config_example.json)):
 | Key | Purpose |
 |---|---|
 | `environment` | The venue environment, e.g. `Sim`, `Cert`, `NewRelease` (default `Production`). Venues don't report it, so set it to match the endpoints. Anything but `Production`/`Prod` puts an amber bar naming it across every dashboard window. A value that isn't a string stops startup |
+| `sim_control_addr`, `sim_control_port` | slick-sim's address and `cli.port`. Required when `environment` is `Sim`, where startup stops without them, and ignored otherwise. Use an IPv4 address: resolving a host name holds up the dashboard. See [Simulator](#simulator) |
 | `log_file_path`, `log_level` | Log output path and verbosity (`trace`/`debug`/`info`/...) |
 | `event_queue_size`, `order_request_queue_size`, `md_request_queue_size` | Lock-free queue capacities (entries). `md_request_queue_size` is per broker |
 | `brokers[]` | Per-broker `{name, enabled, market_data:{...}, order:{...}}` — see below |
@@ -282,7 +283,28 @@ Top-level keys in `config.json` ([example](config/config_example.json)):
 
 To run against [slick-sim](https://github.com/SlickQuant/slick-sim) instead, set Coinbase
 `order.rest_url` to `http://localhost:4000` and `order.websocket_url` to `ws://localhost:4001`
-(its default ports), and `"environment": "Sim"` so the dashboard shows it isn't production.
+(its default ports), and the keys under [Simulator](#simulator) so the dashboard shows it isn't
+production.
+
+### Simulator
+
+In the `Sim` environment the engine keeps a link to
+[slick-sim](https://github.com/SlickQuant/slick-sim)'s CLI port, given in slick-sim's own top-level
+`cli` block:
+
+```json
+"environment": "Sim",
+"sim_control_addr": "127.0.0.1",
+"sim_control_port": 17400
+```
+
+The engine asks slick-sim which market-data feeds it has, and only a slick-sim newer than 0.9.0
+answers. With a live feed the environment becomes `Live Sim`, with only pcap feeds `Historical Sim`,
+and with none it stays `Sim`. One exchange's feeds are all live or all pcap, but exchanges can differ,
+and then it says `Live Sim`. For pcap feeds the dashboard polls each one once a second and shows its
+state and progress, with a Start replay button that works once every one is `READY`.
+slick-sim may start after the engine or restart under it: the link retries every 5 s. With
+`web_service` off there is no link.
 
 ### Positions across restarts
 
@@ -409,6 +431,7 @@ adapter over `StrategyBase`.
 | [slick-orderbook](https://github.com/SlickQuant/slick-orderbook) | L2 order book maintenance |
 | [slick-stacker](https://github.com/SlickQuant/slick-stacker) | Header-only resting-order ladder engine (used by the `order_stacker` strategy plugin) |
 | [slick-net](https://github.com/SlickQuant/slick-net) | Networking (fetched transitively by the broker SDKs) |
+| [slick-socket](https://github.com/SlickQuant/slick-socket) | The TCP link to slick-sim |
 | [slick-queue](https://github.com/SlickQuant/slick-queue) / `stream_buffer_multiplexer` | Lock-free single-producer event queues, multiplexed for broadcast to strategies/web |
 | [coinbase-advanced-cpp](https://github.com/SlickQuant/coinbase-advanced-cpp) | Coinbase Advanced Trade API client |
 | [hyperliquid-cpp](https://github.com/SlickQuant/hyperliquid-cpp) | Hyperliquid API client |

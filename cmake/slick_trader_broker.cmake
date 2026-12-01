@@ -120,15 +120,22 @@ function(slick_trader_subproject_version out dir)
 endfunction()
 
 # slick-socket at `min_version` or later, for its caller-driven ("polled") sockets: an
-# installed package first, then a source tree next to the calling broker's
-# (SLICK_TRADER_SLICK_SOCKET_DIR), then its repository. GLOBAL: a broker's object library
+# installed package first, then a source tree next to the caller's
+# (SLICK_TRADER_SLICK_SOCKET_DIR), then its repository. The engine asks first, so a broker
+# that needs a later one than it took is refused. GLOBAL: a broker's object library
 # is linked from slick-trader's src/ and tests/ directories, which must see the target too.
 function(slick_trader_require_slick_socket min_version)
     if(TARGET slick::socket)
+        get_property(version GLOBAL PROPERTY SLICK_TRADER_SLICK_SOCKET_VERSION)
+        if(version AND version VERSION_LESS min_version)
+            message(FATAL_ERROR "slick-socket ${version} is in use, and ${CMAKE_CURRENT_SOURCE_DIR} needs "
+                "${min_version} or later")
+        endif()
         return()
     endif()
     find_package(slick-socket ${min_version} CONFIG QUIET GLOBAL)
     if(TARGET slick::socket)
+        set_property(GLOBAL PROPERTY SLICK_TRADER_SLICK_SOCKET_VERSION "${slick-socket_VERSION}")
         message(STATUS "slick-socket ${slick-socket_VERSION}: ${slick-socket_DIR}")
         return()
     endif()
@@ -142,7 +149,7 @@ function(slick_trader_require_slick_socket min_version)
         # Fetched only: SOURCE_SUBDIR names nothing, so it is not added here but below.
         FetchContent_Declare(slick_socket_source
             GIT_REPOSITORY ${SLICK_TRADER_SLICK_SOCKET_GIT_REPOSITORY}
-            GIT_TAG main
+            GIT_TAG v${min_version}
             SOURCE_SUBDIR not-a-directory
         )
         FetchContent_MakeAvailable(slick_socket_source)
@@ -161,4 +168,7 @@ function(slick_trader_require_slick_socket min_version)
     set(BUILD_SLICK_SOCKET_EXAMPLES OFF CACHE BOOL "" FORCE)
     set(BUILD_SLICK_SOCKET_TESTING OFF CACHE BOOL "" FORCE)
     add_subdirectory("${dir}" "${CMAKE_BINARY_DIR}/slick-socket")
+    slick_trader_subproject_version(version "${dir}")
+    string(STRIP "${version}" version)
+    set_property(GLOBAL PROPERTY SLICK_TRADER_SLICK_SOCKET_VERSION "${version}")
 endfunction()

@@ -1,5 +1,5 @@
 // Small hooks every view uses.
-import { useEffect, useMemo, useRef } from './html.js';
+import { useEffect, useMemo, useRef, useState } from './html.js';
 
 // Calls fn() every `ms` while mounted.
 export function useInterval(fn, ms) {
@@ -26,6 +26,26 @@ export function useCoalesced(fn, ms) {
             }, ms);
         }
     }, [ms]);
+}
+
+// One value shared by every view in this window: set() gives it to each that use()s it.
+export function shared(value) {
+    const listeners = new Set();
+    return {
+        set(next) {
+            value = next;
+            listeners.forEach(fn => fn(next));
+        },
+        use() {
+            const [current, setCurrent] = useState(value);
+            useEffect(() => {
+                listeners.add(setCurrent);
+                setCurrent(value);   // it may have come between the render and here
+                return () => listeners.delete(setCurrent);
+            }, []);
+            return current;
+        },
+    };
 }
 
 // The window's title: the environment bar's prefix off production, then the view's own.

@@ -39,3 +39,43 @@ TEST(EnvironmentTest, AnythingElseIsFlagged) {
         EXPECT_FALSE(is_production_environment(env)) << env;
     }
 }
+
+TEST(EnvironmentTest, SimIsMatchedInAnyCase) {
+    EXPECT_TRUE(is_sim_environment("Sim"));
+    EXPECT_TRUE(is_sim_environment("sim"));
+    EXPECT_TRUE(is_sim_environment("SIM"));
+    for (const char* env : {"", "Production", "Cert", "Simulator", "Sim ", "Historical Sim"}) {
+        EXPECT_FALSE(is_sim_environment(env)) << env;
+    }
+}
+
+TEST(EnvironmentTest, SimTakesBothControlKeys) {
+    SimControlConfig sim;
+    std::string error;
+    EXPECT_FALSE(sim.enabled());
+    ASSERT_TRUE(read_sim_control(json{{"sim_control_addr", "10.0.0.5"}, {"sim_control_port", 17400}}, sim, error));
+    EXPECT_TRUE(sim.enabled());
+    EXPECT_EQ(sim.addr, "10.0.0.5");
+    EXPECT_EQ(sim.port, 17400);
+    EXPECT_TRUE(read_sim_control(json{{"sim_control_addr", "a"}, {"sim_control_port", 65535}}, sim, error));
+}
+
+// No defaults: a Sim engine that guessed wrong would miss the pcap feeds and never say so.
+TEST(EnvironmentTest, AControlKeyMissingOrWrongIsRefusedByName) {
+    SimControlConfig sim;
+    std::string error;
+    for (const auto& addr : {json(""), json(1), json(nullptr), json::array({"127.0.0.1"})}) {
+        EXPECT_FALSE(read_sim_control(json{{"sim_control_addr", addr}, {"sim_control_port", 17400}}, sim, error)) << addr;
+        EXPECT_NE(error.find("sim_control_addr"), std::string::npos);
+    }
+    EXPECT_FALSE(read_sim_control(json{{"sim_control_port", 17400}}, sim, error));
+    EXPECT_NE(error.find("sim_control_addr"), std::string::npos);
+
+    for (const auto& port : {json(0), json(-1), json(65536), json(17400.0), json("17400"), json(true), json(UINT64_MAX)}) {
+        EXPECT_FALSE(read_sim_control(json{{"sim_control_addr", "127.0.0.1"}, {"sim_control_port", port}}, sim, error)) << port;
+        EXPECT_NE(error.find("sim_control_port"), std::string::npos);
+    }
+    EXPECT_FALSE(read_sim_control(json{{"sim_control_addr", "127.0.0.1"}}, sim, error));
+    EXPECT_NE(error.find("sim_control_port"), std::string::npos);
+    EXPECT_FALSE(sim.enabled());
+}

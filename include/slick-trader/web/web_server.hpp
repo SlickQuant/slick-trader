@@ -7,6 +7,7 @@
 #include <slick-trader/events/level2_update_event.hpp>
 #include <slick-trader/web/fill_history.hpp>
 #include <slick-trader/web/level2_book.hpp>
+#include <slick-trader/web/sim_control.hpp>
 #include <slick-trader/web/workspace_store.hpp>
 #include <slick-trader/core/broker_status.hpp>
 #include <slick-trader/core/environment.hpp>
@@ -71,8 +72,10 @@ public:
         stop();
     }
 
-    // Initialize with configuration. `environment` is the config's top-level one, for /api/health.
-    bool initialize(const json& config, std::string_view environment = PRODUCTION_ENVIRONMENT);
+    // Initialize with configuration. `environment` is the config's top-level one, for /api/health,
+    // and `sim_control` where slick-sim's CLI port is, in Sim.
+    bool initialize(const json& config, std::string_view environment = PRODUCTION_ENVIRONMENT,
+                    const SimControlConfig& sim_control = {});
 
     // Start web server thread. start() and stop() are for one controlling thread.
     void start();
@@ -134,6 +137,7 @@ private:
     // PUT /api/workspaces {name, windows}, DELETE /api/workspaces {name}, PUT /api/workspaces/last {name}.
     enum class WorkspaceChange { SAVE, REMOVE, USE };
     void handle_workspace_change(uWS::HttpResponse<false>* res, std::string_view body, WorkspaceChange change);
+    void handle_post_sim_replay(uWS::HttpResponse<false>* res);
 
     // Hand a parameter update to the StrategyManager worker over the event bus.
     // Returns false when the update could not be published at all.
@@ -182,7 +186,8 @@ private:
     void broadcast_level2_update(const Level2UpdateEvent& event);
     // A trade to the ladders watching its instrument, for their LTQ column.
     void broadcast_trade(const TradeEvent& event);
-    void broadcast_order_update(const std::string& message);
+    // To every client.
+    void broadcast(std::string_view message);
     // Keeps a fill in fills_ and sends it to every client.
     void broadcast_fill(json& message);
 
@@ -209,6 +214,14 @@ private:
 
     // Broker status broadcasting
     void check_and_broadcast_broker_status();
+
+    // The link to slick-sim, in Sim: keeps it up, and sends what changed to every client.
+    void service_sim(uint64_t now_ns);
+    // The config's environment, or what slick-sim's feeds make a Sim.
+    std::string_view environment() const;
+    // /api/sim's body, with "type" when given one, as a WebSocket message has.
+    std::string sim_json(std::string_view type = {}) const;
+    void make_health_json();
 
     StrategyManager& strategy_manager_;
     PositionTracker& position_tracker_;
@@ -307,8 +320,12 @@ private:
     // Ladder configuration
     nlohmann::json ladder_config_;
 
-    // /api/health's body: version and environment, made once in initialize().
+    // /api/health's body: version and environment. Made in initialize(), and again when environment() changes.
     std::string health_json_;
+    std::string environment_;   // the config's
+
+    // The link to slick-sim's CLI port, in Sim alone. The event loop thread's once started.
+    std::unique_ptr<SimControlLink> sim_;
 
     // The dashboard's saved window layouts, in web_server_workspaces_file.
     WorkspaceStore workspaces_;

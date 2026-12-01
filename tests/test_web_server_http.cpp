@@ -12,6 +12,7 @@
 #include <slick-trader/strategy/manual_strategy.hpp>
 #include <slick-trader/web/web_server.hpp>
 
+#include "fake_sim.hpp"
 #include "raw_client.hpp"
 
 #include <atomic>
@@ -25,6 +26,7 @@
 #include <vector>
 
 using namespace slick::trader;
+using test::FakeSim;
 using test::free_port;
 using test::RawClient;
 
@@ -49,7 +51,7 @@ protected:
                                                       {"web_server_static_path", static_dir_.string()},
                                                       {"web_server_ladder_release_ms", release_ms_},
                                                       {"web_server_workspaces_file", (static_dir_ / "workspaces.json").string()}},
-                                       environment_));
+                                       environment_, sim_control_));
         server_.start();
         ASSERT_TRUE(wait_until_listening());
     }
@@ -205,6 +207,7 @@ protected:
     uint16_t port_ = 0;
     uint64_t release_ms_ = 50;   // web_server_ladder_release_ms
     std::string environment_{PRODUCTION_ENVIRONMENT};   // the config's top-level "environment"
+    SimControlConfig sim_control_;
     std::filesystem::path static_dir_ = std::filesystem::temp_directory_path() /
         ("slick-trader-http-test-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
     test::StrategyManagerFixture env_;
@@ -417,6 +420,226 @@ TEST_F(WebServerSimTest, HealthNamesAnEnvironmentThatIsNotProduction) {
     const auto health = nlohmann::json::parse(client.body());
     EXPECT_EQ(health.value("environment", ""), "Sim");
     EXPECT_EQ(health.value("production", true), false);
+}
+
+namespace {
+
+constexpr const char* FEED_READY =
+    "pcap/cme/310: READY 0.0%, capture 2026-11-06T00:30:00.000Z, window 2026-11-06T00:30:00.000Z.."
+    "2026-11-06T01:30:00.000Z, speed 1";
+
+// In Sim, with slick-sim's CLI port at sim_port_: nothing is on it until a test makes sim_.
+class WebServerSimControlTest : public WebServerSimTest {
+protected:
+    void SetUp() override {
+        ASSERT_NO_FATAL_FAILURE(free_port(sim_port_));
+        sim_control_ = {"127.0.0.1", sim_port_};
+        start_sim();
+        WebServerSimTest::SetUp();
+    }
+    virtual void start_sim() { sim_.emplace(sim_port_); }
+
+    nlohmann::json get(const std::string& path) const {
+        RawClient client(port_);
+        EXPECT_TRUE(client.get(path, "HTTP/1.1 200")) << client.head();
+        return nlohmann::json::parse(client.body());
+    }
+    // POSTs a start, and returns the status line's code.
+    std::string post_replay() const {
+        RawClient client(port_);
+        (void)client.post("/api/sim/replay", "{}", "");
+        return client.head().substr(0, std::string_view("HTTP/1.1 200").size());
+    }
+    // /api/sim, once `done` of it, or as it is after 10 s: one that came before the server's first
+    // connection, or the link's retry, takes a while.
+    template <typename Done>
+    nlohmann::json wait_for(Done&& done) const {
+        auto sim = get("/api/sim");
+        for (int i = 0; i < 200 && !done(sim); ++i) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            sim = get("/api/sim");
+        }
+        return sim;
+    }
+    nlohmann::json wait_connected() const {
+        return wait_for([](const auto& sim) { return sim["connected"] == true; });
+    }
+    nlohmann::json wait_state(const char* state) const {
+        return wait_for([&](const auto& sim) { return !sim["feeds"].empty() && sim["feeds"][0]["state"] == state; });
+    }
+    // The next message of `type` `browser` is sent, or null.
+    static nlohmann::json next_of(RawClient& browser, const char* type) {
+        auto message = next(browser);
+        while (message.is_object() && message["type"] != type) {
+            message = next(browser);
+        }
+        return message;
+    }
+
+    uint16_t sim_port_ = 0;
+    std::optional<FakeSim> sim_;
+};
+
+class WebServerNoSimTest : public WebServerSimControlTest {
+protected:
+    void start_sim() override {}
+};
+
+} // namespace
+
+// slick-sim with no feed is a plain Sim.
+TEST_F(WebServerSimControlTest, WithNoFeedItStaysSim) {
+    const auto sim = wait_connected();
+    EXPECT_EQ(sim["enabled"], true);
+    EXPECT_EQ(sim["connected"], true);
+    EXPECT_EQ(sim["pcap"], false);
+    EXPECT_TRUE(sim["live_feeds"].empty());
+    EXPECT_EQ(sim["can_start"], false);
+    EXPECT_EQ(sim["environment"], "Sim");
+    EXPECT_EQ(sim["address"], "127.0.0.1:" + std::to_string(sim_port_));
+    EXPECT_EQ(get("/api/health")["environment"], "Sim");
+    EXPECT_EQ(post_replay(), "HTTP/1.1 409");
+    EXPECT_EQ(sim_->starts(), 0);
+}
+
+// Once it has one, the environment is Historical Sim, and every window hears.
+TEST_F(WebServerSimControlTest, PcapFeedsMakeItHistoricalSim) {
+    ASSERT_EQ(wait_connected()["connected"], true);
+    RawClient browser(port_);
+    ASSERT_TRUE(browser.upgrade());
+    EXPECT_EQ(next_of(browser, "sim_status")["environment"], "Sim");   // as it connects
+
+    sim_->set_status(true, FEED_READY);
+    auto status = next_of(browser, "sim_status");
+    ASSERT_TRUE(status.is_object());
+    EXPECT_EQ(status["environment"], "Historical Sim");   // from the list on, a round trip before the status
+    if (status["feeds"].empty()) {
+        status = next_of(browser, "sim_status");
+        ASSERT_TRUE(status.is_object());
+        EXPECT_EQ(status["environment"], "Historical Sim");
+    }
+    EXPECT_EQ(status["can_start"], true);
+    ASSERT_EQ(status["feeds"].size(), 1u);
+    EXPECT_EQ(status["feeds"][0]["name"], "cme/310");
+    EXPECT_EQ(status["feeds"][0]["state"], "READY");
+    const auto health = get("/api/health");
+    EXPECT_EQ(health["environment"], "Historical Sim");
+    EXPECT_EQ(health["production"], false);
+}
+
+// A live feed makes it Live Sim, which another exchange's pcap feeds don't change: they still replay.
+TEST_F(WebServerSimControlTest, LiveFeedsMakeItLiveSim) {
+    ASSERT_EQ(wait_connected()["connected"], true);
+    sim_->set_live("live coinbase\nlive cme/equity\nlive cme/equity");
+    const auto live = wait_for([](const auto& sim) { return sim["environment"] != "Sim"; });
+    EXPECT_EQ(live["environment"], "Live Sim");
+    EXPECT_EQ(live["live_feeds"], (nlohmann::json{"coinbase", "cme/equity"}));
+    EXPECT_EQ(live["pcap"], false);
+    EXPECT_EQ(get("/api/health")["environment"], "Live Sim");
+    EXPECT_EQ(get("/api/health")["production"], false);
+    EXPECT_EQ(post_replay(), "HTTP/1.1 409");
+
+    sim_->set_status(true, FEED_READY);
+    const auto both = wait_state("READY");
+    EXPECT_EQ(both["environment"], "Live Sim");
+    EXPECT_EQ(both["pcap"], true);
+    EXPECT_EQ(post_replay(), "HTTP/1.1 202");
+}
+
+TEST_F(WebServerSimControlTest, ASlickSimTooOldToListItsFeedsSaysSo) {
+    sim_->set_too_old();
+    const auto sim = wait_for([](const auto& sim) { return sim.value("error", "") != ""; });
+    EXPECT_EQ(sim["error"], "too old to list its feeds, update it");
+    EXPECT_EQ(sim["environment"], "Sim");
+    EXPECT_EQ(post_replay(), "HTTP/1.1 409");
+}
+
+TEST_F(WebServerSimControlTest, TheReplayStartsOnceAndEveryWindowHears) {
+    sim_->set_status(true, FEED_READY);
+    ASSERT_EQ(wait_state("READY")["can_start"], true);
+    RawClient browser(port_);
+    ASSERT_TRUE(browser.upgrade());
+    EXPECT_EQ(post_replay(), "HTTP/1.1 202");
+    EXPECT_EQ(post_replay(), "HTTP/1.1 409");   // a double click
+    const auto answer = next_of(browser, "sim_replay");
+    ASSERT_TRUE(answer.is_object());
+    EXPECT_EQ(answer["ok"], true);
+    const auto sim = wait_state("REPLAYING");
+    EXPECT_EQ(sim["feeds"][0]["state"], "REPLAYING");
+    EXPECT_EQ(sim["start_blocked"], "Replaying");
+    EXPECT_EQ(sim_->starts(), 1);
+}
+
+TEST_F(WebServerSimControlTest, AFeedNotReadyRefusesTheStart) {
+    std::string loading(FEED_READY);
+    loading.replace(loading.find("READY"), 5, "SYNCING");
+    sim_->set_status(true, std::string(FEED_READY) + "\n" + loading.replace(loading.find("310"), 3, "320"));
+    ASSERT_EQ(wait_state("READY")["start_blocked"], "1 of 2 feeds ready");
+    EXPECT_EQ(post_replay(), "HTTP/1.1 409");
+    EXPECT_EQ(sim_->starts(), 0);
+}
+
+// slick-sim cuts a long answer at a byte count, inside a character when one is there: dump() threw
+// on it in a uWS callback, where nothing catches.
+TEST_F(WebServerSimControlTest, AnAnswerCutInsideACharacterIsServed) {
+    sim_->set_status(true, std::string(FEED_READY) + " - caf\xC3");
+    EXPECT_EQ(wait_state("READY")["feeds"][0]["message"], "caf\xEF\xBF\xBD");
+    sim_->set_status(false, "broken \xC3");
+    EXPECT_EQ(wait_for([](const auto& sim) { return sim["error"] != ""; })["error"], "broken \xEF\xBF\xBD");
+    EXPECT_EQ(post_replay(), "HTTP/1.1 409");
+}
+
+// A slick-sim that goes keeps the environment it made, and one that comes back is found again.
+TEST_F(WebServerSimControlTest, TheLinkComesBackAfterSlickSimDoes) {
+    sim_->set_status(true, FEED_READY);
+    ASSERT_EQ(wait_state("READY")["connected"], true);
+    sim_.reset();
+    const auto gone = wait_for([](const auto& sim) { return sim["connected"] == false; });
+    EXPECT_EQ(gone["connected"], false);
+    EXPECT_TRUE(gone["feeds"].empty());
+    EXPECT_EQ(gone["environment"], "Historical Sim");
+    EXPECT_EQ(post_replay(), "HTTP/1.1 503");
+
+    sim_.emplace(sim_port_);   // with no feed this time
+    const auto back = wait_for([](const auto& sim) { return sim["connected"] == true; });
+    EXPECT_EQ(back["connected"], true);
+    EXPECT_EQ(back["environment"], "Sim");
+    EXPECT_EQ(get("/api/health")["environment"], "Sim");
+}
+
+TEST_F(WebServerNoSimTest, WithNoSlickSimThereItServesAndStops) {
+    const auto sim = get("/api/sim");
+    EXPECT_EQ(sim["enabled"], true);
+    EXPECT_EQ(sim["connected"], false);
+    EXPECT_EQ(get("/api/health")["environment"], "Sim");
+    EXPECT_EQ(post_replay(), "HTTP/1.1 503");
+    server_.stop();
+    EXPECT_FALSE(server_.is_running());
+}
+
+// Off Sim there is no link: nothing to show, and nothing to start.
+TEST_F(WebServerHttpTest, OffSimThereIsNoSimControl) {
+    RawClient client(port_);
+    ASSERT_TRUE(client.get("/api/sim", "HTTP/1.1 200")) << client.head();
+    EXPECT_EQ(nlohmann::json::parse(client.body()),
+              (nlohmann::json{{"enabled", false}, {"environment", "Production"}}));
+    EXPECT_TRUE(client.post("/api/sim/replay", "{}", "HTTP/1.1 404")) << client.head();
+}
+
+// A broker's reason is cut at a byte count, and may not be UTF-8 at all: dump() threw on it, which ended
+// the server's thread, and the process in a debug build.
+TEST_F(WebServerHttpTest, ARejectReasonThatIsNotUtf8ReachesTheBrowser) {
+    RawClient browser(port_);
+    ASSERT_TRUE(browser.upgrade());
+    EventSerializer::publish<OrderRejectEvent>(*producer_, [](OrderRejectEvent& event) {
+        event.broker_id = BROKER;
+        event.set_client_order_id("r1");
+        event.set_reason("caf\xC3");
+    });
+    const auto updates = order_updates(browser, 1);
+    ASSERT_EQ(updates.size(), 1u);
+    EXPECT_EQ(updates[0]["event"], "reject");
+    EXPECT_EQ(updates[0]["reason"], "caf\xEF\xBF\xBD");
 }
 
 // The dashboard saves, lists, opens and deletes workspaces by name, and each change reaches the file.

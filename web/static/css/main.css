@@ -194,6 +194,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
     border-bottom: 1px solid var(--border-color);
 }
 .panel-header h3 { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+.panel-header .spacer { flex: 1; }
 .panel-body { padding: 8px 12px; }
 
 .brokers { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -231,6 +232,18 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .status-stopped { color: var(--text-secondary); }
 .status-paused { color: var(--warning); }
 .status-halted { color: var(--danger); }
+
+/* slick-sim's pcap feeds */
+.feed-ready, .feed-replaying { color: var(--success); }
+.feed-loading, .feed-syncing, .feed-unknown { color: var(--warning); }
+.feed-error { color: var(--danger); }
+.feed-idle, .feed-finished { color: var(--text-secondary); }
+.feed-progress { display: flex; align-items: center; gap: 8px; }
+.feed-progress progress { appearance: none; width: 120px; height: 6px; border: none; border-radius: 3px; overflow: hidden; background: var(--bg-hover); }
+.feed-progress progress::-webkit-progress-bar { background: var(--bg-hover); }
+.feed-progress progress::-webkit-progress-value { background: var(--accent-primary); }
+.feed-progress progress::-moz-progress-bar { background: var(--accent-primary); }
+.data-table td.feed-message { white-space: normal; }
 
 /* Tool windows: the component fills the window, under the environment bar if there is one */
 .tool-shell { display: flex; flex-direction: column; height: 100%; }

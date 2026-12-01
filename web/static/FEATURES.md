@@ -1,7 +1,8 @@
 # Dashboard Windows
 
 Off production, an amber bar on top of every window names the config's `environment` (Sim, Cert,
-NewRelease, ...), and the window title starts with it, as in `[Sim] Ladder`.
+NewRelease, ...), and the window title starts with it, as in `[Sim] Ladder`. A Sim whose slick-sim
+has a live feed shows as Live Sim, and one with only pcap feeds as Historical Sim.
 
 ## Main window
 
@@ -15,6 +16,10 @@ NewRelease, ...), and the window title starts with it, as in `[Sim] Ladder`.
   Where the browser blocks windows (popups not allowed for the site), a dialog opens the rest, one
   per click.
 - **Venues**: market data and order connection of each broker, live.
+- **Simulator**: only in Sim. The link to slick-sim, its live feeds' names and each pcap feed's
+  state, progress, capture time, window and speed, with the reason when one is in ERROR. Start replay
+  turns on once every feed is READY, and until then the text beside it says what it waits for. Feed
+  state changes go to the log.
 - **P&L totals**: total, realized and unrealized across strategies.
 - **Strategies**: status (with the halt reason), P&L, start, stop, and a JSON editor for parameters.
   MANUAL, which always runs, has none of the buttons. A halt or pause shows within 5 s.

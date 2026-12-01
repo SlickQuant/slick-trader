@@ -68,6 +68,12 @@ void write_instruments(std::string& out, std::string_view type, ForEach&& for_ea
     out += "}}";
 }
 
+// For JSON with text from elsewhere in it: dump() throws on what isn't UTF-8, as a broker's reason or
+// slick-sim's reply cut inside a character isn't, and nothing catches in a uWS callback.
+std::string dump_lossy(const json& value) {
+    return value.dump(-1, ' ', false, json::error_handler_t::replace);
+}
+
 // What uWS writes after "HTTP/1.1 ": the code and its reason phrase, which a status line needs.
 std::string_view status_line(int status) {
     switch (status) {
@@ -76,6 +82,7 @@ std::string_view status_line(int status) {
     case 400: return "400 Bad Request";
     case 403: return "403 Forbidden";
     case 404: return "404 Not Found";
+    case 409: return "409 Conflict";
     case 422: return "422 Unprocessable Content";
     case 503: return "503 Service Unavailable";
     default:
@@ -86,12 +93,14 @@ std::string_view status_line(int status) {
 
 } // namespace
 
-bool WebServer::initialize(const json& config, std::string_view environment) {
-    // Set before start() makes the thread that reads it, and never after.
-    health_json_ = json{{"status", "ok"},
-                        {"version", SLICK_TRADER_VERSION},
-                        {"environment", environment},
-                        {"production", is_production_environment(environment)}}.dump();
+bool WebServer::initialize(const json& config, std::string_view environment, const SimControlConfig& sim_control) {
+    // Set before start() makes the thread that reads them.
+    environment_ = environment;
+    sim_ = sim_control.enabled() ? std::make_unique<SimControlLink>(sim_control) : nullptr;
+    if (sim_) {
+        LOG_INFO("WebServer: slick-sim control at {}", sim_->address());
+    }
+    make_health_json();
 
     config_.port = config.value("web_server_port", 8080);
     config_.enable_cors = config.value("web_server_cors", true);
@@ -273,6 +282,10 @@ void WebServer::run() {
         LOG_ERROR("WebServer: Exception in worker thread: {}", e.what());
     }
 
+    if (sim_) {
+        sim_->disconnect();
+    }
+
     // Wait out a stop() that is inside defer() on this loop. The loop is freed when this
     // thread exits, just after this, so no one may use the pointer past this point.
     {
@@ -303,6 +316,14 @@ void WebServer::setup_routes(uWS::App &app) {
     // Health check
     app.get("/api/health", [this](auto* res, auto* req) {
         send_json_response(res, health_json_);
+    });
+
+    // slick-sim's feeds, in Sim, and starting the replay of its pcap ones
+    app.get("/api/sim", [this](auto* res, auto* req) {
+        send_json_response(res, sim_json());
+    });
+    app.post("/api/sim/replay", [this](auto* res, auto* req) {
+        read_body(res, [this, res](std::string_view) { handle_post_sim_replay(res); });
     });
 
     // Broker status
@@ -706,6 +727,11 @@ void WebServer::handle_ws_open(uWS::WebSocket<false, true, void*>* ws) {
     // list runs to megabytes, and a window with no ladder has no use for it.
     std::string welcome = R"({"type":"welcome","message":"Connected to SlickTrader"})";
     send_text(ws, welcome);
+
+    // On the socket, not over REST: an answer there could come after a later change here.
+    if (sim_) {
+        send_text(ws, sim_json("sim_status"));
+    }
 }
 
 void WebServer::handle_ws_message(uWS::WebSocket<false, true, void*>* ws, std::string_view message) {
@@ -842,7 +868,7 @@ void WebServer::send_error_response(uWS::HttpResponse<false>* res, const std::st
     json response = {
         {"error", error}
     };
-    send_json_response(res, response.dump(), status);
+    send_json_response(res, dump_lossy(response), status);
 }
 
 void WebServer::add_cors_headers(uWS::HttpResponse<false>* res) {
@@ -1479,7 +1505,8 @@ void WebServer::process_events() {
 
     // The bus until it is empty, or PROCESS_EVENTS_BUDGET_NS is spent, so ladders keep up with a
     // busy feed and the loop still gets back to its sockets. The clock is read every 64 events.
-    const uint64_t deadline = get_timestamp_ns() + PROCESS_EVENTS_BUDGET_NS;
+    const uint64_t start_ns = get_timestamp_ns();
+    const uint64_t deadline = start_ns + PROCESS_EVENTS_BUDGET_NS;
     for (uint32_t n = 1;; ++n) {
         auto record = event_mux_.read(event_cursor_);
         if (!record) {
@@ -1551,6 +1578,9 @@ void WebServer::process_events() {
     }
 
     check_and_broadcast_broker_status();
+    if (sim_ && sim_->due(start_ns)) [[unlikely]] {
+        service_sim(start_ns);
+    }
     close_lagging();
 
     uWS::Loop::get()->defer([this]() { process_events(); });
@@ -1600,6 +1630,67 @@ void WebServer::check_and_broadcast_broker_status() {
     for (auto* ws : all_ws_clients_) {
         send_text(ws, msg);
     }
+}
+
+std::string_view WebServer::environment() const {
+    const std::string_view sim = sim_ ? sim_->control().environment() : std::string_view();
+    return sim.empty() ? std::string_view(environment_) : sim;
+}
+
+void WebServer::make_health_json() {
+    health_json_ = json{{"status", "ok"},
+                        {"version", SLICK_TRADER_VERSION},
+                        {"environment", environment()},
+                        {"production", is_production_environment(environment())}}.dump();
+}
+
+std::string WebServer::sim_json(std::string_view type) const {
+    json out = sim_ ? sim_->control().to_json() : json::object();
+    out["enabled"] = sim_ != nullptr;
+    out["environment"] = environment();
+    if (sim_) {
+        out["address"] = sim_->address();
+    }
+    if (!type.empty()) {
+        out["type"] = type;
+    }
+    return dump_lossy(out);
+}
+
+void WebServer::service_sim(uint64_t now_ns) {
+    auto& control = sim_->control();
+    const std::string_view was = environment();
+    sim_->service(now_ns);
+    if (environment() != was) {
+        LOG_WARN("Environment: {} (not production)", environment());
+        make_health_json();
+    }
+
+    const bool changed = control.take_changed();
+    const auto answer = control.take_replay_answer();
+    if (all_ws_clients_.empty()) {
+        return;
+    }
+    if (changed) {
+        broadcast(sim_json("sim_status"));
+    }
+    if (answer) {
+        broadcast(dump_lossy(json{{"type", "sim_replay"}, {"ok", answer->ok}, {"message", answer->text}}));
+    }
+}
+
+void WebServer::handle_post_sim_replay(uWS::HttpResponse<false>* res) {
+    if (!sim_) {
+        send_error_response(res, "Not a Sim environment", 404);
+        return;
+    }
+    auto& control = sim_->control();
+    if (!control.start_replay(get_timestamp_ns())) {
+        send_error_response(res, control.start_blocked(), control.connected() ? 409 : 503);
+        return;
+    }
+    LOG_INFO("WebServer: Replay start sent to slick-sim at {}", sim_->address());
+    send_json_response(res, R"({"success":true,"message":"Replay start sent"})", 202);
 }
 
 void WebServer::broadcast_level2_update(const Level2UpdateEvent& event) {
@@ -1781,7 +1872,7 @@ void WebServer::handle_order_ack(const OrderAckEvent& ack) {
     msg["status"]          = status;
     msg["strategy_id"]     = strategy_id;
     msg["client_order_id"] = cid;
-    broadcast_order_update(msg.dump());
+    broadcast(msg.dump());
 }
 
 void WebServer::handle_order_fill(const OrderFillEvent& fill) {
@@ -1897,7 +1988,7 @@ void WebServer::handle_order_cancel(const OrderCancelEvent& cancel) {
     msg["side"]       = side;
     msg["price"]      = price;
     msg["qty"]        = qty;
-    broadcast_order_update(msg.dump());
+    broadcast(msg.dump());
 }
 
 void WebServer::handle_order_reject(const OrderRejectEvent& reject) {
@@ -1929,7 +2020,7 @@ void WebServer::handle_order_reject(const OrderRejectEvent& reject) {
     msg["price"]      = price;
     msg["qty"]        = qty;
     msg["reason"]     = std::string(reject.reason);
-    broadcast_order_update(msg.dump());
+    broadcast(dump_lossy(msg));   // the broker's text, cut to fit
 }
 
 void WebServer::broadcast_fill(json& message) {
@@ -2076,7 +2167,7 @@ bool WebServer::publish_ladder_subscription(BrokerId broker, std::string_view in
         });
 }
 
-void WebServer::broadcast_order_update(const std::string& message) {
+void WebServer::broadcast(std::string_view message) {
     for (auto* ws : all_ws_clients_) {
         send_text(ws, message);
     }

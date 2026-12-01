@@ -10,6 +10,7 @@ import { LogRing, formatOrderLog, orderLogLevel } from './core/log.js';
 import { TOOLS, openTool, registerMainWindow } from './core/windows.js';
 import { EnvBar } from './components/env-bar.js';
 import { Icon } from './components/icons.js';
+import { SimPanel } from './components/sim-panel.js';
 import { Strategies } from './components/strategies.js';
 import { Workspaces } from './components/workspaces.js';
 
@@ -152,6 +153,7 @@ function Main() {
             </div>
             <main class="summary">
                 <${BrokerStatus} />
+                <${SimPanel} log=${log} />
                 <${PnlTotals} pnl=${pnl} />
                 <${Strategies} pnl=${pnl} log=${log} />
             </main>

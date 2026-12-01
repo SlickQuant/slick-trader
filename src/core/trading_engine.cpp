@@ -83,6 +83,19 @@ bool TradingEngine::initialize(const std::string& config_path) {
         LOG_WARN("Environment: {} (not production)", environment);
     }
 
+    // Where slick-sim is, required in Sim: the web server asks it for its feeds.
+    SimControlConfig sim_control;
+    if (is_sim_environment(environment)) {
+        std::string error;
+        if (!read_sim_control(config, sim_control, error)) {
+            LOG_ERROR("Environment Sim: config {}", error);
+            return false;
+        }
+    } else if (config.contains(SimControlConfig::ADDR_KEY) || config.contains(SimControlConfig::PORT_KEY)) {
+        LOG_WARN("Config '{}' and '{}' are for environment Sim alone: ignored", SimControlConfig::ADDR_KEY,
+                 SimControlConfig::PORT_KEY);
+    }
+
 #ifdef SLICK_TRADER_HAS_SLICK_NET
     // Route slick-net logs to slick-logger. The Coinbase and Hyperliquid SDKs use it for networking.
     slick::net::set_log_handler(
@@ -235,7 +248,7 @@ bool TradingEngine::initialize(const std::string& config_path) {
         LOG_INFO("          Initialize Web Service...");
         LOG_INFO("==================================================");
         web_server_ = std::make_unique<WebServer>(config_path, *strategy_manager_, position_tracker_, pnl_calculator_, risk_manager_, *event_mux_);
-        if (!web_server_->initialize(config["web_service"], environment)) {
+        if (!web_server_->initialize(config["web_service"], environment, sim_control)) {
             LOG_ERROR("Failed to initialize web server");
             return false;
         }

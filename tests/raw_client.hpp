@@ -59,6 +59,14 @@ inline int poll_socket(pollfd& p, int timeout_ms) { return ::poll(&p, 1, timeout
 inline void start_sockets() {}
 #endif
 
+/// A send to a closed connection fails rather than raising SIGPIPE, on macOS too, where it is per socket.
+inline void suppress_sigpipe([[maybe_unused]] socket_t fd) {
+#ifdef SO_NOSIGPIPE
+    const int on = 1;
+    ::setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &on, sizeof(on));
+#endif
+}
+
 /// Asks the system for an unused port. On failure the test fails fatally and `port` stays 0,
 /// which a server would take to mean "any port" and which no client could find.
 inline void free_port(uint16_t& port) {
@@ -90,13 +98,9 @@ public:
             ::setsockopt(fd_, SOL_SOCKET, SO_RCVBUF, reinterpret_cast<const char*>(&receive_buffer),
                          sizeof(receive_buffer));
         }
-#ifdef SO_NOSIGPIPE
-        // macOS: a send to a closed connection fails rather than raising SIGPIPE.
         if (fd_ != NO_SOCKET) {
-            const int on = 1;
-            ::setsockopt(fd_, SOL_SOCKET, SO_NOSIGPIPE, &on, sizeof(on));
+            suppress_sigpipe(fd_);
         }
-#endif
         sockaddr_in addr{};
         addr.sin_family = AF_INET;
         addr.sin_port = htons(port);

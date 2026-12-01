@@ -92,6 +92,7 @@ jobs:
           slick-net \
           slick-queue \
           slick-shm \
+          slick-socket \
           slick-stream-buffer \
           slick-stream-buffer-multiplexer \
           slick-dynamic-buffer \
@@ -248,6 +249,7 @@ jobs:
           slick-logger \
           slick-queue \
           slick-shm \
+          slick-socket \
           slick-stream-buffer \
           slick-stream-buffer-multiplexer \
           slick-dynamic-buffer \
