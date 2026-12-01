@@ -11,7 +11,7 @@ crypto exchanges over WebSocket/REST, routes market data and order events throug
 messaging core, runs trading strategies as hot-loadable plugins, and exposes a real-time web
 dashboard for monitoring and manual control.
 
-> **Status**: 0.9.0. The Coinbase and Hyperliquid brokers are built in, and more
+> **Status**: 0.10.0. The Coinbase and Hyperliquid brokers are built in, and more
 > can be built in from their own repositories (see
 > [Brokers and out-of-tree brokers](#brokers-and-out-of-tree-brokers)). Order execution needs
 > broker credentials (see [Broker configuration](#broker-configuration)). The sample config is
@@ -298,11 +298,12 @@ In the `Sim` environment the engine keeps a link to
 "sim_control_port": 17400
 ```
 
-The engine asks slick-sim which market-data feeds it has, and only a slick-sim newer than 0.9.0
+The engine asks slick-sim which market-data feeds it has, and only slick-sim 0.10.0 or later
 answers. With a live feed the environment becomes `Live Sim`, with only pcap feeds `Historical Sim`,
 and with none it stays `Sim`. One exchange's feeds are all live or all pcap, but exchanges can differ,
-and then it says `Live Sim`. For pcap feeds the dashboard polls each one once a second and shows its
-state and progress, with a Start replay button that works once every one is `READY`.
+and then it says `Live Sim`. The dashboard shows slick-sim's version, which the 0.10.0 release
+doesn't give. For pcap feeds it polls each one once a second and shows its state and progress, with a
+Start replay button that works once every one is `READY`; with no feed it asks nothing more.
 slick-sim may start after the engine or restart under it: the link retries every 5 s. With
 `web_service` off there is no link.
 

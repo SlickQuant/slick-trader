@@ -22,9 +22,9 @@ and is checked in Edge.
 
 When the config's top-level `environment` isn't production (`Sim`, `Cert`, `NewRelease`, ...),
 every window, tool windows included, shows an amber bar naming it on top, and its title starts
-with `[Sim]` or the like. In `Sim` the main window also shows the link to slick-sim. Once slick-sim
-reports its feeds, the bar says Live Sim for any live feed, Historical Sim for only pcap feeds, and
-the panel lists them, with a Start replay button for pcap feeds.
+with `[Sim]` or the like. In `Sim` the main window also shows the link to slick-sim and its version.
+Once slick-sim reports its feeds, the bar says Live Sim for any live feed, Historical Sim for only
+pcap feeds, and the panel lists them, with a Start replay button for pcap feeds.
 
 Each main window is a dashboard of its own. Two open on one host, in tabs or windows, keep their
 tool windows and logs apart, and a workspace saves and replaces only its own dashboard's windows.
@@ -119,7 +119,7 @@ already open.
 ## API
 
 REST: `GET /api/health` (status, engine version, `environment` and `production`), `/api/brokers`, `/api/strategies`,
-`/api/sim` (`enabled` and `environment`, and in Sim `address`, `connected`, `live_feeds`, `pcap`,
+`/api/sim` (`enabled` and `environment`, and in Sim `address`, `connected`, `version`, `live_feeds`, `pcap`,
 `can_start`, `start_blocked`, `starting`, `error` and `feeds`, which are the pcap ones),
 `/api/positions` and `/api/pnl` (each also per `/:strategy_id`), `/api/orders`, `/api/fills` (the
 last 1,000 fills, oldest first), `/api/ladder-config`, `/api/workspaces`

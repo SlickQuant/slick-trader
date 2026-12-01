@@ -154,7 +154,7 @@ SimControl::Pending SimControl::send(uint8_t command, uint64_t now_ns) {
     request.header = {static_cast<uint16_t>(sizeof(request)), sim_cli::REQUEST};
     request.request_id = last_request_id_;
     request.command = command;
-    if (command != sim_cli::LIST_FEEDS) {   // which has no target
+    if (command == sim_cli::PCAP_STATUS || command == sim_cli::START_REPLAY) {   // the others have no target
         std::memcpy(request.target, TARGET.data(), TARGET.size());
     }
     transport_.send(reinterpret_cast<const uint8_t*>(&request), sizeof(request));
@@ -168,6 +168,8 @@ void SimControl::send_poll(uint64_t now_ns) {
 }
 
 void SimControl::on_connected(uint64_t now_ns) {
+    held_ = false;
+    version_request_ = send(sim_cli::GET_VERSION, now_ns);   // first, to be known once connected
     send_poll(now_ns);
 }
 
@@ -194,6 +196,12 @@ size_t SimControl::on_data(const uint8_t* data, size_t size, uint64_t now_ns) {
         } else if (replay_.is(reply.request_id)) {
             replay_ = {};
             on_replay(ok, text, now_ns);
+        } else if (version_request_.is(reply.request_id)) {
+            version_request_ = {};
+            if (const auto version = ok ? text : std::string_view(); version != version_) {
+                version_ = version;
+                changed_ = true;
+            }
         }
         used += length;
     }
@@ -206,7 +214,7 @@ void SimControl::on_timer(uint64_t now_ns) {
         transport_.close();
         return;
     }
-    if (poll_.request_id == 0 && now_ns >= next_poll_ns_) {
+    if (poll_.request_id == 0 && now_ns >= next_poll_ns_ && !settled()) {
         send_poll(now_ns);
     }
     if (starting_ && replay_.request_id == 0 && now_ns - started_ns_ >= STARTING_NS) {
@@ -216,19 +224,31 @@ void SimControl::on_timer(uint64_t now_ns) {
 }
 
 void SimControl::on_disconnected() {
+    held_ = settled() && poll_.request_id == 0;
     if (replay_.request_id != 0) {
         replay_answer_ = ReplayAnswer{false, "the link to slick-sim dropped before it answered"};
     }
     poll_ = {};
     replay_ = {};
+    version_request_ = {};
     starting_ = false;
     listed_ = false;
     feeds_.clear();
-    error_.clear();
+    last_command_ = 0;
     last_text_.clear();
-    if (std::exchange(connected_, false)) {
+    if (!held_) {
+        on_lost();
+    }
+}
+
+void SimControl::on_lost() {
+    if (connected_ || !version_.empty()) {
         changed_ = true;
     }
+    held_ = false;
+    connected_ = false;
+    error_.clear();
+    version_.clear();
 }
 
 void SimControl::on_poll(bool ok, std::string_view text, uint64_t now_ns) {
@@ -251,7 +271,8 @@ void SimControl::on_list(bool ok, std::string_view text, uint64_t now_ns) {
     if (!ok) {
         connected_ = true;
         list_ = {};   // this one's aren't known, whatever the one before it had
-        error_ = text.starts_with(NO_COMMAND) ? std::string_view("too old to list its feeds, update it") : text;
+        listed_ = text.starts_with(NO_COMMAND);
+        error_ = listed_ ? std::string_view("too old to list its feeds, update it") : text;
         return;
     }
     listed_ = true;
@@ -343,6 +364,7 @@ nlohmann::json SimControl::to_json() const {
     const std::string blocked = start_blocked();
     return {
         {"connected", connected_},
+        {"version", version_},
         {"live_feeds", list_.live},
         {"pcap", list_.pcap},
         {"can_start", blocked.empty()},
@@ -383,12 +405,22 @@ SimControlLink::~SimControlLink() = default;
 
 void SimControlLink::service(uint64_t now_ns) {
     next_service_ns_ = now_ns + SERVICE_NS;
-    impl_->link.service(impl_->control, now_ns, impl_->buffer);
+    auto& [link, control, buffer] = *impl_;
+    const bool was_connected = link.connected();
+    link.service(control, now_ns, buffer);
+    if (control.held()) [[unlikely]] {
+        if (was_connected) {
+            link.connect_now();
+        } else if (link.client().state() == Impl::Client::State::Disconnected) {
+            control.on_lost();   // tried, and failed
+        }
+    }
 }
 
 void SimControlLink::disconnect() {
     impl_->link.disconnect();
     impl_->control.on_disconnected();
+    impl_->control.on_lost();
 }
 
 SimControl& SimControlLink::control() noexcept { return impl_->control; }

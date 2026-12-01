@@ -480,6 +480,14 @@ protected:
     std::optional<FakeSim> sim_;
 };
 
+class WebServerSimVersionTest : public WebServerSimControlTest {
+protected:
+    void start_sim() override {
+        WebServerSimControlTest::start_sim();
+        sim_->set_version("0.11.0");
+    }
+};
+
 class WebServerNoSimTest : public WebServerSimControlTest {
 protected:
     void start_sim() override {}
@@ -492,6 +500,7 @@ TEST_F(WebServerSimControlTest, WithNoFeedItStaysSim) {
     const auto sim = wait_connected();
     EXPECT_EQ(sim["enabled"], true);
     EXPECT_EQ(sim["connected"], true);
+    EXPECT_EQ(sim["version"], "");   // too old to say
     EXPECT_EQ(sim["pcap"], false);
     EXPECT_TRUE(sim["live_feeds"].empty());
     EXPECT_EQ(sim["can_start"], false);
@@ -544,6 +553,49 @@ TEST_F(WebServerSimControlTest, LiveFeedsMakeItLiveSim) {
     EXPECT_EQ(both["environment"], "Live Sim");
     EXPECT_EQ(both["pcap"], true);
     EXPECT_EQ(post_replay(), "HTTP/1.1 202");
+}
+
+TEST_F(WebServerSimVersionTest, ServesSlickSimsVersion) {
+    EXPECT_EQ(wait_connected()["version"], "0.11.0");
+    RawClient browser(port_);
+    ASSERT_TRUE(browser.upgrade());
+    EXPECT_EQ(next_of(browser, "sim_status")["version"], "0.11.0");
+}
+
+// With no pcap feed it's asked once a connection. A link slick-sim closes for its silence is made again
+// at once, so no window hears of it; one that can't be is shown as dropped.
+TEST_F(WebServerSimVersionTest, WithNoPcapFeedItIsAskedOnce) {
+    sim_->set_live("live coinbase");
+    const auto live = wait_for([](const auto& sim) { return sim["environment"] == "Live Sim"; });
+    ASSERT_EQ(live["connected"], true);
+    EXPECT_EQ(live["version"], "0.11.0");
+    const int lists = sim_->lists();
+    const int connections = sim_->connections();
+    std::this_thread::sleep_for(std::chrono::milliseconds(2500));
+    EXPECT_EQ(sim_->lists(), lists);
+    EXPECT_EQ(sim_->statuses(), 0);
+
+    RawClient browser(port_);
+    ASSERT_TRUE(browser.upgrade());
+    EXPECT_EQ(next_of(browser, "sim_status")["connected"], true);
+    sim_->drop_client();
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(4);   // before a paced retry
+    while (sim_->lists() == lists && std::chrono::steady_clock::now() < deadline) {
+        EXPECT_EQ(get("/api/sim")["connected"], true);
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+    EXPECT_EQ(sim_->lists(), lists + 1);
+    EXPECT_EQ(sim_->connections(), connections + 1);
+    EXPECT_EQ(next_of(browser, "sim_status")["connected"], true);   // the list's, with no drop before it
+
+    sim_.reset();
+    const auto gone = next_of(browser, "sim_status");
+    ASSERT_TRUE(gone.is_object());
+    EXPECT_EQ(gone["connected"], false);
+    EXPECT_EQ(gone["version"], "");
+    EXPECT_EQ(gone["environment"], "Live Sim");
+    sim_.emplace(sim_port_);
+    EXPECT_EQ(wait_connected()["environment"], "Sim");
 }
 
 TEST_F(WebServerSimControlTest, ASlickSimTooOldToListItsFeedsSaysSo) {

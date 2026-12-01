@@ -25,6 +25,7 @@ inline constexpr uint8_t REPLY = 4;
 inline constexpr uint8_t START_REPLAY = 7;
 inline constexpr uint8_t PCAP_STATUS = 8;
 inline constexpr uint8_t LIST_FEEDS = 9;
+inline constexpr uint8_t GET_VERSION = 10;
 inline constexpr uint8_t STATUS_OK = 0;
 
 #pragma pack(push, 1)
@@ -83,8 +84,9 @@ struct SimFeedList {
 // The text of a `feeds` reply. A line of neither kind is skipped.
 SimFeedList parse_sim_feed_list(std::string_view text);
 
-// The engine's end of slick-sim's CLI port, as PolledLink's session: asks which feeds it runs, then
-// each POLL_NS for its pcap feeds' status (the feeds again when it has none), and starts their replay.
+// The engine's end of slick-sim's CLI port, as PolledLink's session: asks its version and which feeds
+// it runs, then each POLL_NS for its pcap feeds' status, and starts their replay. With no pcap feed
+// nothing more is asked: the feeds don't change while slick-sim is up.
 // Single-threaded: the WebServer's event loop owns it.
 class SimControl {
 public:
@@ -108,8 +110,18 @@ public:
     void on_disconnected();
     bool ready_to_connect(uint64_t) const noexcept { return true; }
 
-    // slick-sim has answered on this connection.
+    // The link dropped with nothing left to ask, as slick-sim closes a silent one after its
+    // cli.idle_timeout. SimControlLink makes it again at once, and shows the drop only if that fails.
+    bool held() const noexcept { return held_; }
+    // A held link couldn't be made again, or won't be.
+    void on_lost();
+
+    // slick-sim has answered on this connection what feeds it has, and their status when it has pcap
+    // ones. Its version alone doesn't count. Kept while held().
     bool connected() const noexcept { return connected_; }
+    // slick-sim's version on this connection, known by connected(). Empty from one too old to say
+    // (0.10.0 and before).
+    const std::string& version() const noexcept { return version_; }
     // What a Sim environment is with the feeds slick-sim runs, empty with none. Kept through a
     // dropped link, so the environment doesn't change with it.
     std::string_view environment() const noexcept {
@@ -143,6 +155,8 @@ private:
         }
     };
 
+    // Nothing is left to ask.
+    bool settled() const noexcept { return listed_ && !list_.pcap; }
     Pending send(uint8_t command, uint64_t now_ns);
     void send_poll(uint64_t now_ns);
     void on_poll(bool ok, std::string_view text, uint64_t now_ns);
@@ -156,15 +170,18 @@ private:
     uint8_t poll_command_{0};   // what poll_ asks
     uint8_t last_command_{0};   // and the last poll answered did
     Pending replay_;
+    Pending version_request_;
     uint64_t next_poll_ns_{0};
     uint64_t started_ns_{0};
     bool starting_{false};
     bool connected_{false};
-    bool listed_{false};   // the feeds, on this connection
+    bool listed_{false};   // the feeds, on this connection, or slick-sim can't
+    bool held_{false};
     bool changed_{false};
     bool last_ok_{false};
     std::string last_text_;   // the last poll's reply: the same again changes nothing
     std::string error_;
+    std::string version_;
     SimFeedList list_;
     std::vector<SimFeed> feeds_;
     std::optional<ReplayAnswer> replay_answer_;

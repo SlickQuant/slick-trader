@@ -43,28 +43,51 @@ public:
     FakeSim& operator=(const FakeSim&) = delete;
 
     /// What every status is answered with from now on. One that names a pcap feed puts one in the
-    /// list of feeds too.
+    /// list of feeds for good.
     void set_status(bool ok, std::string text) {
         const std::lock_guard lock(mutex_);
         ok_ = ok;
         text_ = std::move(text);
+        if (text_.find("pcap/") != std::string::npos) {
+            set_listed(pcap_, true);
+        }
     }
     /// The live feeds' lines in the list of feeds.
     void set_live(std::string lines) {
         const std::lock_guard lock(mutex_);
-        live_ = std::move(lines);
+        set_listed(live_, std::move(lines));
     }
     /// Refuses the list of feeds, as a slick-sim without the command does.
     void set_too_old() {
         const std::lock_guard lock(mutex_);
-        too_old_ = true;
+        set_listed(too_old_, true);
+    }
+    /// Its version. Empty makes it refuse to say, as a slick-sim without the command does.
+    void set_version(std::string version) {
+        const std::lock_guard lock(mutex_);
+        version_ = std::move(version);
     }
     /// How many starts came. One makes every READY in the status REPLAYING.
     [[nodiscard]] int starts() const { return starts_; }
     [[nodiscard]] int statuses() const { return statuses_; }
+    /// How often it was asked what feeds it has, and how many connections came.
+    [[nodiscard]] int lists() const { return lists_; }
+    [[nodiscard]] int connections() const { return connections_; }
+    /// Closes the connection there is, as slick-sim does with a silent one.
+    void drop_client() { drop_ = true; }
 
 private:
     static constexpr size_t REQUEST_SIZE = 105;
+
+    // Sets one of the values the list of feeds is made of. A change closes the connection there is,
+    // which was told the old one: another slick-sim has taken its place.
+    template <typename T>
+    void set_listed(T& value, T to) {
+        if (value != to) {
+            value = std::move(to);
+            drop_ = listed_;
+        }
+    }
 
     static bool readable(socket_t fd) {
         pollfd p{};
@@ -83,6 +106,12 @@ private:
                 continue;
             }
             suppress_sigpipe(client);   // the engine may close between a request and its reply
+            ++connections_;
+            {
+                const std::lock_guard lock(mutex_);
+                listed_ = false;
+                drop_ = false;   // meant for the one before
+            }
             serve(client);
             close_socket(client);
         }
@@ -90,7 +119,7 @@ private:
 
     void serve(socket_t client) {
         std::string buffer;
-        while (!stop_) {
+        while (!stop_ && !drop_.exchange(false)) {
             if (!readable(client)) {
                 continue;
             }
@@ -118,11 +147,16 @@ private:
                 text_.replace(at, 5, "REPLAYING");
             }
         } else if (request[7] == 9) {   // feeds
+            ++lists_;
+            listed_ = true;
             ok = !too_old_;
             text = too_old_ ? "unknown command 9" : live_;
-            if (ok && text_.find("pcap/") != std::string::npos) {
+            if (ok && pcap_) {
                 text += std::string(text.empty() ? "" : "\n") + "pcap cme/310";
             }
+        } else if (request[7] == 10) {   // version
+            ok = !version_.empty();
+            text = ok ? version_ : "unknown command 10";
         } else {
             ++statuses_;
         }
@@ -138,11 +172,17 @@ private:
     std::atomic<bool> stop_{false};
     std::atomic<int> starts_{0};
     std::atomic<int> statuses_{0};
+    std::atomic<int> lists_{0};
+    std::atomic<int> connections_{0};
+    std::atomic<bool> drop_{false};
     std::mutex mutex_;
     bool ok_ = false;
     std::string text_ = "unknown target 'pcap'; ask for the targets";
     std::string live_;
+    bool pcap_ = false;
     bool too_old_ = false;
+    bool listed_ = false;   // to the connection there is
+    std::string version_;
 };
 
 } // namespace slick::trader::test

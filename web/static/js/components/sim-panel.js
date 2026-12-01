@@ -77,7 +77,9 @@ export function SimPanel({ log }) {
             <div class="panel-header">
                 <h3>Simulator</h3>
                 <span class="connector" title=${connected ? 'Connected' : 'Disconnected'}>
-                    <span class=${`dot ${connected ? 'connected' : 'disconnected'}`}></span>slick-sim ${sim.address}
+                    <span class=${`dot ${connected ? 'connected' : 'disconnected'}`}></span>slick-sim ${connected && sim.version && html`
+                        <span class="version" title="slick-sim version">v${sim.version}</span>`}
+                    ${sim.address}
                 </span>
                 <span class="spacer"></span>
                 ${pcap && html`

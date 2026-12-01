@@ -10,7 +10,8 @@ const sim = shared(null);
 ws.on('welcome', () => sim.set(null));
 ws.on('sim_status', sim.set);
 
-// { enabled, address, environment, connected, live_feeds: [name], pcap, can_start, start_blocked,
-// starting, error, feeds: [{ name, state, progress, capture, begin, end, speed, message }] }, or null
-// off Sim. `feeds` are the pcap ones, and `pcap` whether it has any, known while disconnected too.
+// { enabled, address, environment, connected, version, live_feeds: [name], pcap, can_start,
+// start_blocked, starting, error, feeds: [{ name, state, progress, capture, begin, end, speed,
+// message }] }, or null off Sim. `version` is slick-sim's, empty off the link or when it's too old to
+// say. `feeds` are the pcap ones, and `pcap` whether it has any, known while disconnected too.
 export const useSim = sim.use;

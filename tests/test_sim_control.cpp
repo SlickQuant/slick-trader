@@ -15,6 +15,7 @@ namespace {
 constexpr uint8_t STATUS = 8;   // slick-sim's command codes, as its docs/cli.md has them
 constexpr uint8_t REPLAY = 7;
 constexpr uint8_t FEEDS = 9;
+constexpr uint8_t VERSION = 10;
 constexpr uint64_t SECOND = 1'000'000'000;
 
 struct FakeTransport : ByteTransport {
@@ -52,7 +53,7 @@ std::string feed(const std::string& name, const std::string& state, const std::s
            (message.empty() ? "" : " - " + message);
 }
 
-// Connected, and slick-sim not yet asked what feeds it has.
+// Connected, and slick-sim asked its version and what feeds it has, neither answered.
 class SimControlListTest : public ::testing::Test {
 protected:
     void SetUp() override { control_.on_connected(now_); }
@@ -80,6 +81,46 @@ protected:
     SimControl control_{transport_};
 };
 
+// Settled, and dropped: slick-sim closes a connection that stays silent. That isn't shown unless the
+// link fails to come back.
+class SimControlSettledTest : public SimControlListTest {
+protected:
+    void SetUp() override {
+        SimControlListTest::SetUp();
+        version(true, "0.11.0");
+        answer(true, "live coinbase");
+        (void)control_.take_changed();
+        control_.on_disconnected();
+        EXPECT_FALSE(control_.take_changed());
+        expect_held();
+    }
+    void expect_held() const {
+        EXPECT_TRUE(control_.held());
+        expect_connected();
+    }
+    void expect_connected() const {
+        EXPECT_TRUE(control_.connected());
+        EXPECT_EQ(control_.version(), "0.11.0");
+        EXPECT_EQ(control_.start_blocked(), "slick-sim has no pcap feed");
+    }
+    void expect_lost() {
+        EXPECT_FALSE(control_.held());
+        EXPECT_FALSE(control_.connected());
+        EXPECT_EQ(control_.version(), "");
+        EXPECT_EQ(control_.environment(), "Live Sim");
+        EXPECT_TRUE(control_.take_changed());
+    }
+    void reconnect() {
+        control_.on_connected(now_);
+        EXPECT_FALSE(control_.held());
+        ASSERT_EQ(transport_.sent.back()[7], FEEDS);
+    }
+    // Answers the version, asked just before the list.
+    void version(bool ok, const std::string& text) {
+        receive(reply(request_id(*(transport_.sent.end() - 2)), ok, text));
+    }
+};
+
 // It has a pcap feed, whose first status is asked for and not yet answered.
 class SimControlTest : public SimControlListTest {
 protected:
@@ -87,17 +128,17 @@ protected:
         SimControlListTest::SetUp();
         answer(true, "pcap cme/310");
         ASSERT_EQ(transport_.sent.back()[7], STATUS);
-        transport_.sent.erase(transport_.sent.begin());
+        transport_.sent.erase(transport_.sent.begin(), transport_.sent.end() - 1);
         (void)control_.take_changed();
     }
 };
 
 } // namespace
 
-TEST_F(SimControlListTest, AsksWhichFeedsItHasAsSoonAsItConnectsThenForThePcapOnesStatus) {
-    ASSERT_EQ(transport_.sent.size(), 1u);
-    answer(true, "pcap cme/310");
+TEST_F(SimControlListTest, AsksItsVersionAndFeedsAsSoonAsItConnectsThenForThePcapOnesStatus) {
     ASSERT_EQ(transport_.sent.size(), 2u);
+    answer(true, "pcap cme/310");
+    ASSERT_EQ(transport_.sent.size(), 3u);
     for (const std::string& request : transport_.sent) {
         ASSERT_EQ(request.size(), 105u);
         EXPECT_EQ(static_cast<uint8_t>(request[0]), 105);   // length, little-endian
@@ -107,11 +148,48 @@ TEST_F(SimControlListTest, AsksWhichFeedsItHasAsSoonAsItConnectsThenForThePcapOn
         EXPECT_EQ(request[8], 0);   // flag
         EXPECT_EQ(request.substr(41), std::string(64, '\0'));
     }
-    EXPECT_EQ(transport_.sent[0][7], FEEDS);
+    EXPECT_EQ(transport_.sent[0][7], VERSION);
     EXPECT_EQ(transport_.sent[0].substr(9, 32), std::string(32, '\0'));
-    EXPECT_EQ(transport_.sent[1][7], STATUS);
-    EXPECT_EQ(transport_.sent[1].substr(9, 32), std::string("pcap") + std::string(28, '\0'));
+    EXPECT_EQ(transport_.sent[1][7], FEEDS);
+    EXPECT_EQ(transport_.sent[1].substr(9, 32), std::string(32, '\0'));
+    EXPECT_EQ(transport_.sent[2][7], STATUS);
+    EXPECT_EQ(transport_.sent[2].substr(9, 32), std::string("pcap") + std::string(28, '\0'));
     EXPECT_NE(request_id(transport_.sent[0]), request_id(transport_.sent[1]));
+    EXPECT_NE(request_id(transport_.sent[1]), request_id(transport_.sent[2]));
+}
+
+// Asked once a connection: the slick-sim that comes back may be another.
+TEST_F(SimControlListTest, KnowsTheVersionOfTheOneConnected) {
+    const auto version = [this](bool ok, const std::string& text) {
+        receive(reply(request_id(*(transport_.sent.end() - 2)), ok, text));
+    };
+    EXPECT_EQ(control_.version(), "");
+    version(true, "0.11.0");
+    EXPECT_EQ(control_.version(), "0.11.0");
+    EXPECT_FALSE(control_.connected());   // until it lists its feeds
+    answer(true, "live coinbase");
+    EXPECT_EQ(control_.to_json()["version"], "0.11.0");
+    EXPECT_EQ(sent(VERSION), 1);
+
+    control_.on_disconnected();
+    control_.on_lost();
+    EXPECT_EQ(control_.to_json()["version"], "");
+    control_.on_connected(now_);
+    EXPECT_EQ(sent(VERSION), 2);
+    version(false, "unknown command 10");   // too old to say, which breaks nothing
+    answer(true, "live coinbase");
+    EXPECT_TRUE(control_.connected());
+    EXPECT_EQ(control_.version(), "");
+    EXPECT_EQ(control_.to_json()["error"], "");
+}
+
+// One that drops before it lists its feeds takes its version with it, and the windows hear.
+TEST_F(SimControlListTest, AVersionLostBeforeTheListIsAChange) {
+    receive(reply(request_id(transport_.sent.front()), true, "0.11.0"));
+    EXPECT_TRUE(control_.take_changed());
+    control_.on_disconnected();
+    EXPECT_TRUE(control_.take_changed());
+    EXPECT_EQ(control_.version(), "");
 }
 
 TEST_F(SimControlListTest, ReadsTheListOfFeeds) {
@@ -132,6 +210,7 @@ TEST_F(SimControlListTest, TheFeedsSayWhatASimIs) {
     EXPECT_EQ(control_.start_blocked(), "slick-sim has no pcap feed");
     const auto reconnect = [this](const std::string& feeds) {
         control_.on_disconnected();
+        control_.on_lost();
         control_.on_connected(now_);
         ASSERT_EQ(transport_.sent.back()[7], FEEDS);
         answer(true, feeds);
@@ -159,19 +238,100 @@ TEST_F(SimControlListTest, TheFeedsSayWhatASimIs) {
     EXPECT_EQ(control_.environment(), "");
 }
 
-// With no pcap feed, the list keeps the link checked, and what it says isn't new.
-TEST_F(SimControlListTest, WithNoPcapFeedTheListIsAskedForAgain) {
-    answer(true, "live coinbase");
-    EXPECT_TRUE(control_.take_changed());
-    for (int i = 0; i < 3; ++i) {
-        now_ += SECOND;
-        control_.on_timer(now_);
-        ASSERT_EQ(transport_.sent.back()[7], FEEDS);
-        answer(true, "live coinbase");
-        EXPECT_FALSE(control_.take_changed());
+// Every second's answer was the same, so it isn't asked again.
+TEST_F(SimControlListTest, WithNoPcapFeedNothingMoreIsAsked) {
+    for (const auto& [ok, text] : {std::pair{true, "live coinbase"}, {true, ""}, {false, "unknown command 9"}}) {
+        SCOPED_TRACE(text);
+        const size_t before = transport_.sent.size();
+        answer(ok, text);
+        for (int i = 0; i < 600; ++i) {
+            now_ += SECOND;
+            control_.on_timer(now_);
+        }
+        EXPECT_EQ(transport_.sent.size(), before);
+        EXPECT_EQ(transport_.closes, 0);
+        EXPECT_TRUE(control_.connected());
+        control_.on_disconnected();
+        control_.on_connected(now_);
     }
     EXPECT_EQ(sent(STATUS), 0);
+}
+
+// Refused for another reason, which may pass.
+TEST_F(SimControlListTest, AListThatFailedIsAskedForAgain) {
+    answer(false, "busy");
+    EXPECT_EQ(control_.start_blocked(), "busy");
+    now_ += SECOND;
+    control_.on_timer(now_);
+    EXPECT_EQ(sent(FEEDS), 2);
+    control_.on_disconnected();
+    EXPECT_FALSE(control_.held());
+}
+
+TEST_F(SimControlListTest, ALinkDroppedBeforeTheListIsLost) {
+    receive(reply(request_id(transport_.sent.front()), true, "0.11.0"));
+    (void)control_.take_changed();
+    control_.on_disconnected();
+    EXPECT_TRUE(control_.take_changed());
+    EXPECT_EQ(control_.version(), "");
+}
+
+TEST_F(SimControlSettledTest, TheLinkComesBackUnseen) {
+    for (int i = 0; i < 3; ++i) {
+        reconnect();
+        expect_connected();
+        version(true, "0.11.0");
+        answer(true, "live coinbase");
+        expect_connected();
+        now_ += 60 * SECOND;
+        control_.on_timer(now_);
+        control_.on_disconnected();
+        expect_held();
+    }
     EXPECT_EQ(sent(FEEDS), 4);
+    EXPECT_EQ(sent(VERSION), 4);
+}
+
+TEST_F(SimControlSettledTest, AFailedTryLosesIt) {
+    control_.on_lost();
+    expect_lost();
+    reconnect();
+    EXPECT_FALSE(control_.connected());
+    answer(true, "live coinbase");
+    EXPECT_TRUE(control_.connected());
+}
+
+TEST_F(SimControlSettledTest, OneThatDropsAgainUnansweredIsLost) {
+    reconnect();
+    control_.on_disconnected();
+    expect_lost();
+}
+
+// Another slick-sim may have taken its place.
+TEST_F(SimControlSettledTest, WhatComesBackIsAskedAnew) {
+    reconnect();
+    version(false, "unknown command 10");
+    EXPECT_EQ(control_.version(), "");
+    answer(true, "");
+    EXPECT_EQ(control_.environment(), "");
+    control_.on_disconnected();
+    EXPECT_TRUE(control_.connected());
+    reconnect();
+    answer(true, "");   // the same empty list, which still settles it
+    now_ += SECOND;
+    control_.on_timer(now_);
+    EXPECT_EQ(sent(FEEDS), 3);
+    control_.on_disconnected();
+    reconnect();
+    answer(true, "pcap cme/310");
+    EXPECT_EQ(control_.environment(), "Historical Sim");
+    EXPECT_EQ(control_.start_blocked(), "Waiting for the feeds' status");
+    ASSERT_EQ(transport_.sent.back()[7], STATUS);
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_EQ(control_.start_blocked(), "");
+    control_.on_disconnected();   // with pcap feeds it's never silent, so a drop is one
+    EXPECT_FALSE(control_.held());
+    EXPECT_FALSE(control_.connected());
 }
 
 TEST_F(SimControlListTest, ASlickSimThatCannotListItsFeedsSaysSo) {
@@ -183,9 +343,9 @@ TEST_F(SimControlListTest, ASlickSimThatCannotListItsFeedsSaysSo) {
     EXPECT_TRUE(control_.connected());
     EXPECT_EQ(control_.environment(), "");
     EXPECT_EQ(control_.start_blocked(), "too old to list its feeds, update it");
-    now_ += SECOND;
-    control_.on_timer(now_);
-    ASSERT_EQ(transport_.sent.back()[7], FEEDS);
+    control_.on_disconnected();
+    EXPECT_EQ(control_.start_blocked(), "too old to list its feeds, update it");   // while it's made again
+    control_.on_connected(now_);
     answer(true, "");
     EXPECT_EQ(control_.to_json()["error"], "");
 }

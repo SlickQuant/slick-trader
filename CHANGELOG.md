@@ -1,3 +1,16 @@
+# v0.10.0 - 12-01-2026
+
+## Added
+
+- The Simulator panel shows slick-sim's version, and `/api/sim` has it as `version`; slick-sim 0.10.0
+  doesn't give one.
+
+## Changed
+
+- When slick-sim has no pcap feed, the engine no longer asks it for its feeds every second. slick-sim
+  closes the idle link each `cli.idle_timeout`, and the engine makes it again without the dashboard
+  showing a drop.
+
 # v0.9.0 - 11-30-2026
 
 ## Added
