@@ -1,0 +1,2516 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard">
+      
+      
+      
+        <link rel="canonical" href="https://slickquant.github.io/slick-trader/configuration/">
+      
+      
+        <link rel="prev" href="../extending/">
+      
+      
+        <link rel="next" href="../web-api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Configuration - Slick Trader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configuration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Slick Trader" class="md-header__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Slick Trader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configuration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Slick Trader" class="md-nav__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Slick Trader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Order lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../market-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../positions-pnl-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brokers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running the engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#top-level-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Top-level keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#queues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queues
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#position_store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        position_store
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brokers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        brokers[]
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="brokers[]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shm_name-and-callback_shm_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shm_name and callback_shm_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coinbase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coinbase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hyperliquid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hyperliquid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        strategies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="strategies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#strategy-config-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strategy config files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web_service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        web_service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment-and-sim-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment and sim keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credentials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and test
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build and test
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://slickquant.github.io/slick-trader/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running the engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#top-level-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Top-level keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#queues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queues
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#position_store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        position_store
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brokers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        brokers[]
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="brokers[]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shm_name-and-callback_shm_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shm_name and callback_shm_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coinbase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coinbase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hyperliquid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hyperliquid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        strategies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="strategies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#strategy-config-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strategy config files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web_service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        web_service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment-and-sim-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment and sim keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credentials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SlickQuant/slick-trader/edit/master/docs/configuration.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h1>
+<p><code>slick-trader</code> takes one JSON file as its only argument. This page lists every key the code reads,
+with its default and where it is read. Keys not listed here are ignored. The checked-in template is
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/config/config_example.json"><code>config/config_example.json</code></a>.
+Copy it and edit the copy (everything else under <code>config/</code> is gitignored).</p>
+<h2 id="running-the-engine">Running the engine<a class="headerlink" href="#running-the-engine" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>slick-trader<span class="w"> </span>config/my_config.json
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arguments</td>
+<td>One: the config path. With none the binary prints <code>Usage: &lt;exe&gt; &lt;config.json&gt;</code> and exits with 1. Extra arguments are ignored</td>
+</tr>
+<tr>
+<td>Exit codes</td>
+<td><code>0</code> after a signal-driven shutdown. <code>1</code> for a missing argument, an unreadable or unparsable config, or any startup error that <code>TradingEngine::initialize</code> reports. An exception that escapes (a wrong JSON type, a queue size that is not a power of two) ends the process through <code>std::terminate</code></td>
+</tr>
+<tr>
+<td>Signals</td>
+<td><code>SIGINT</code> and <code>SIGTERM</code> start a graceful shutdown. The handlers are installed after <code>start()</code> returns, so a signal during startup has the default effect and ends the process</td>
+</tr>
+<tr>
+<td>Banner</td>
+<td><code>SlickTrader &lt;version&gt; is now RUNNING...</code> once everything has started. The version is the one in the root <code>CMakeLists.txt</code> and is also reported by <code>GET /api/health</code></td>
+</tr>
+<tr>
+<td>Shutdown order</td>
+<td>Brokers get <code>begin_stop()</code>, then strategies stop (so their cancels still reach the brokers), then brokers stop, then the web server stops</td>
+</tr>
+<tr>
+<td>Working directory</td>
+<td>Every relative path below (the log file, <code>state/</code>, the strategy folders, <code>web/static</code>) is resolved against the process's current directory, not the config file's. Run from the directory the paths assume</td>
+</tr>
+<tr>
+<td>Environment variables</td>
+<td>The engine reads none. Coinbase credentials are read by its SDK, see <a href="#credentials">Credentials</a></td>
+</tr>
+</tbody>
+</table>
+<p>The startup sequence in <a href="https://github.com/SlickQuant/slick-trader/blob/master/src/core/trading_engine.cpp"><code>TradingEngine::initialize</code></a>
+runs in this order: logger, <code>environment</code>, the sim control link, <code>position_store</code>, the queues,
+<code>brokers</code>, <code>strategies</code>, <code>web_service</code>, then a wait for broker registration.
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/src/main.cpp"><code>main.cpp</code></a> then calls <code>start()</code>.
+Brokers start first, then the strategy manager, then the web server.</p>
+<div class="admonition note">
+<p class="admonition-title">Console output needs a Debug build</p>
+<p>The logger always writes <code>log_file_path</code>. A console sink is added only when the binary was built with
+<code>CMAKE_BUILD_TYPE=Debug</code> (the <code>DEBUG</code> define). Visual Studio generators leave <code>CMAKE_BUILD_TYPE</code>
+empty, so those builds never print to the console. See <a href="../building/">Building</a>.</p>
+</div>
+<h2 id="top-level-keys">Top-level keys<a class="headerlink" href="#top-level-keys" title="Permanent link">&para;</a></h2>
+<p>Read in <code>TradingEngine::initialize</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>environment</code></td>
+<td>string</td>
+<td><code>"Production"</code></td>
+<td>Names the venue environment. <code>""</code>, <code>Production</code> and <code>Prod</code> (any case) count as production. Anything else puts a warning bar on every dashboard window. A non-string value stops startup. See <a href="#environment-and-sim-keys">Environment and sim keys</a></td>
+</tr>
+<tr>
+<td><code>sim_control_addr</code></td>
+<td>string</td>
+<td>none</td>
+<td>Required when <code>environment</code> is <code>Sim</code>, ignored (with a warning) otherwise</td>
+</tr>
+<tr>
+<td><code>sim_control_port</code></td>
+<td>int</td>
+<td>none</td>
+<td>Required when <code>environment</code> is <code>Sim</code>, 1 to 65535</td>
+</tr>
+<tr>
+<td><code>log_file_path</code></td>
+<td>string</td>
+<td><code>"logs/slick_trader.log"</code></td>
+<td>The logger creates the folder if it is missing</td>
+</tr>
+<tr>
+<td><code>log_level</code></td>
+<td>string</td>
+<td><code>"info"</code></td>
+<td><code>trace</code>, <code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code> or <code>fatal</code>, parsed by <code>slick::logger::to_log_level</code>. It must be a string: a number throws at startup</td>
+</tr>
+<tr>
+<td><code>waiting_time_out</code></td>
+<td>int (s)</td>
+<td><code>30</code></td>
+<td>How long the engine waits for broker registration. See the warning in <a href="#queues">Queues</a></td>
+</tr>
+<tr>
+<td><code>brokers</code></td>
+<td>array</td>
+<td>none</td>
+<td>See <a href="#brokers"><code>brokers[]</code></a>. Without it the engine logs a warning and runs with no market data or orders</td>
+</tr>
+<tr>
+<td><code>strategies</code></td>
+<td>object</td>
+<td>none</td>
+<td>See <a href="#strategies"><code>strategies</code></a>. Required when <code>web_service</code> is present</td>
+</tr>
+<tr>
+<td><code>position_store</code></td>
+<td>object</td>
+<td>none</td>
+<td>See <a href="#position_store"><code>position_store</code></a></td>
+</tr>
+<tr>
+<td><code>web_service</code></td>
+<td>object</td>
+<td>none</td>
+<td>See <a href="#web_service"><code>web_service</code></a>. Absent means no web server</td>
+</tr>
+</tbody>
+</table>
+<h2 id="queues">Queues<a class="headerlink" href="#queues" title="Permanent link">&para;</a></h2>
+<p>Each is a lock-free queue. Sizes are bytes of a <code>uint8_t</code> ring, except <code>event_queue_size</code>, which counts
+16-byte records. A <code>slick::queue</code> throws <code>std::invalid_argument</code> for a size that is not a power of two,
+so use powers of two for all of them.
+A <code>*_shm_name</code> key backs the queue with a named shared-memory segment so another process can attach.
+Without it the queue lives in process memory.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event_queue_size</code></td>
+<td>uint</td>
+<td><code>16777216</code> (1&lt;&lt;24)</td>
+<td>Number of 16-byte records in the multiplexer's one shared queue, which the strategy manager and web server read. It does not size a producer buffer: each producer sets its own capacity (<code>queue_size</code> and <code>control_size</code> in a connector block, <code>TOB_queue_size</code>, <code>config_queue_size</code>)</td>
+</tr>
+<tr>
+<td><code>event_queue_shm_name</code></td>
+<td>string</td>
+<td>none</td>
+<td>Shared memory name for the multiplexer</td>
+</tr>
+<tr>
+<td><code>control_queue_size</code></td>
+<td>uint</td>
+<td><code>1048576</code> (1&lt;&lt;20)</td>
+<td>Startup registration queue (broker <code>REGISTER</code> events)</td>
+</tr>
+<tr>
+<td><code>control_queue_shm_name</code></td>
+<td>string</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td><code>md_request_queue_size</code></td>
+<td>uint</td>
+<td><code>1048576</code> (1&lt;&lt;20)</td>
+<td>Market data requests, one queue per broker, each of this size</td>
+</tr>
+<tr>
+<td><code>md_request_queue_shm_name</code></td>
+<td>string</td>
+<td>none</td>
+<td>Each queue is named <code>&lt;name&gt;_&lt;BROKER&gt;</code>, for example <code>md_COINBASE</code></td>
+</tr>
+<tr>
+<td><code>order_request_queue_size</code></td>
+<td>uint</td>
+<td><code>16777216</code> (1&lt;&lt;24)</td>
+<td>The one shared order request queue. Each connector filters it for its own broker</td>
+</tr>
+<tr>
+<td><code>order_request_queue_shm_name</code></td>
+<td>string</td>
+<td>none</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/config/config_example.json"><code>config_example.json</code></a>
+overrides three of these: <code>order_request_queue_size</code> to 1048576 and <code>md_request_queue_size</code> to 32768, and it
+sets <code>event_queue_size</code> to the default.</p>
+<div class="admonition warning">
+<p class="admonition-title">waiting_time_out does not wait the way its name suggests</p>
+<p><code>wait_for_brokers_ready</code> loops <code>while (!(timed_out = now &lt; end))</code>, so it leaves the loop after one
+pass whenever the deadline has not passed. The value therefore sets a limit that is never waited
+out. The pass reads the control queue once, and with no <code>brokers</code> array that queue is empty, so the
+code then reads <code>event-&gt;type</code> through a null pointer. Keep a <code>brokers</code> array in every config. See
+<a href="../known-gaps/">Known gaps</a>.</p>
+</div>
+<h2 id="position_store"><code>position_store</code><a class="headerlink" href="#position_store" title="Permanent link">&para;</a></h2>
+<p>Optional. When present the engine keeps every position in a memory-mapped file and restores it before
+anything can book a fill. A store that cannot be opened (or is not a position store) stops startup.
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/src/core/position_store.cpp"><code>PositionStore</code></a> creates the
+parent folder.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>string</td>
+<td><code>"state/positions.dat"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>capacity</code></td>
+<td>uint</td>
+<td><code>1024</code></td>
+<td>Number of position slots. An existing file grows if this is larger. A full store refuses new positions but still updates existing ones</td>
+</tr>
+</tbody>
+</table>
+<p>Without the block, positions live in memory and every restart starts flat. See
+<a href="../positions-pnl-risk/">Positions, PnL and risk</a>.</p>
+<h2 id="brokers"><code>brokers[]</code><a class="headerlink" href="#brokers" title="Permanent link">&para;</a></h2>
+<p>One object per broker. The adapter is looked up by <code>name</code> in the
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/src/core/broker_registry.cpp"><code>BrokerRegistry</code></a>, case-insensitively.
+The same name, upper-cased, must also be a <code>BrokerId</code> (it is used to find the broker's market data request queue).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td><code>"unknown"</code></td>
+<td><code>coinbase</code> or <code>hyperliquid</code> in-tree, plus any <a href="../building/#out-of-tree-brokers">external broker</a> built in</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>A disabled entry is skipped before the adapter lookup, so it needs no adapter in the binary</td>
+</tr>
+<tr>
+<td><code>market_data</code></td>
+<td>object</td>
+<td>none</td>
+<td>Missing or <code>{}</code> means the market data connector is disabled</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>object</td>
+<td>none</td>
+<td>Missing or <code>{}</code> means the order connector is disabled</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">An enabled broker with no adapter stops startup</p>
+<p>The engine logs <code>No broker adapter for '&lt;name&gt;'. This build has: ...</code> and returns exit code 1. A
+typo and a broker left out of the build fail the same way. Set <code>"enabled": false</code> to keep an entry
+without building it.</p>
+</div>
+<p>Both connector blocks take <code>enabled</code> (default <code>true</code> once the block is non-empty). Connector keys are
+read in the connector constructors under
+<a href="https://github.com/SlickQuant/slick-trader/tree/master/src/brokers"><code>src/brokers/</code></a>.</p>
+<h3 id="shm_name-and-callback_shm_name">shm_name and callback_shm_name<a class="headerlink" href="#shm_name-and-callback_shm_name" title="Permanent link">&para;</a></h3>
+<p>The market data connectors read <code>shm_name</code>. The order connectors read <code>callback_shm_name</code>. Both name
+a shared-memory segment that backs that connector's event buffer, and both are copied into the connector's
+<code>REGISTER</code> event. The engine attaches a producer by that name for a connector that registers with one.
+Leave them unset for an in-process broker.</p>
+<h3 id="coinbase">Coinbase<a class="headerlink" href="#coinbase" title="Permanent link">&para;</a></h3>
+<p>Source: <a href="https://github.com/SlickQuant/slick-trader/blob/master/src/brokers/coinbase/coinbase_md_connector.cpp"><code>coinbase_md_connector.cpp</code></a>
+and <a href="https://github.com/SlickQuant/slick-trader/blob/master/src/brokers/coinbase/coinbase_order_connector.cpp"><code>coinbase_order_connector.cpp</code></a>.</p>
+<p><code>market_data</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>websocket_url</code></td>
+<td>string</td>
+<td><code>wss://advanced-trade-ws.coinbase.com</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rest_url</code></td>
+<td>string</td>
+<td><code>https://api.coinbase.com</code></td>
+<td>Used to list public products for instrument definitions</td>
+</tr>
+<tr>
+<td><code>shm_name</code></td>
+<td>string</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td><code>queue_size</code></td>
+<td>uint</td>
+<td><code>1&lt;&lt;26</code></td>
+<td>The producer buffer. The same key also sizes the WebSocket client's queue, whose default is <code>1&lt;&lt;24</code></td>
+</tr>
+<tr>
+<td><code>control_size</code></td>
+<td>uint</td>
+<td><code>1&lt;&lt;24</code></td>
+<td>The producer buffer's control area. The same key also sizes the WebSocket client's control area, whose default is <code>1&lt;&lt;18</code></td>
+</tr>
+<tr>
+<td><code>recording</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>Record the raw WebSocket stream through the SDK</td>
+</tr>
+<tr>
+<td><code>log_data_path</code></td>
+<td>string</td>
+<td><code>"logs/coinbase"</code></td>
+<td>Where the recording goes, only when <code>recording</code> is true</td>
+</tr>
+</tbody>
+</table>
+<p><code>order</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rest_url</code></td>
+<td>string</td>
+<td><code>https://api.coinbase.com</code></td>
+<td>Order entry and the taker fee rate</td>
+</tr>
+<tr>
+<td><code>websocket_url</code></td>
+<td>string</td>
+<td><code>wss://advanced-trade-ws-user.coinbase.com</code></td>
+<td>The authenticated <code>user</code> channel</td>
+</tr>
+<tr>
+<td><code>callback_shm_name</code></td>
+<td>string</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td><code>queue_size</code></td>
+<td>uint</td>
+<td><code>1&lt;&lt;24</code></td>
+<td>Producer buffer and WebSocket client queue</td>
+</tr>
+<tr>
+<td><code>control_size</code></td>
+<td>uint</td>
+<td><code>1&lt;&lt;18</code> for the producer buffer, <code>32</code> for the WebSocket client</td>
+<td>One key, two defaults</td>
+</tr>
+</tbody>
+</table>
+<p>To point Coinbase at <a href="https://github.com/SlickQuant/slick-sim">slick-sim</a>, set <code>order.rest_url</code> and
+<code>order.websocket_url</code> to its order-entry ports and <code>market_data.websocket_url</code> to its market data port. See
+<a href="../simulator/">Simulator</a>.</p>
+<h3 id="hyperliquid">Hyperliquid<a class="headerlink" href="#hyperliquid" title="Permanent link">&para;</a></h3>
+<p>Source: <a href="https://github.com/SlickQuant/slick-trader/blob/master/src/brokers/hyperliquid/hyperliquid_md_connector.cpp"><code>hyperliquid_md_connector.cpp</code></a>
+and <a href="https://github.com/SlickQuant/slick-trader/blob/master/src/brokers/hyperliquid/hyperliquid_order_connector.cpp"><code>hyperliquid_order_connector.cpp</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>market_data</code></td>
+<td><code>enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>market_data</code></td>
+<td><code>api_url</code></td>
+<td>string</td>
+<td><code>hyperliquid::MAINNET_API_URL</code> (<code>https://api.hyperliquid.xyz</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>market_data</code></td>
+<td><code>shm_name</code></td>
+<td>string</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td><code>market_data</code></td>
+<td><code>queue_size</code></td>
+<td>uint</td>
+<td><code>1&lt;&lt;26</code></td>
+<td>Only read when the connector is enabled</td>
+</tr>
+<tr>
+<td><code>market_data</code></td>
+<td><code>control_size</code></td>
+<td>uint</td>
+<td><code>1&lt;&lt;24</code></td>
+<td>Only read when the connector is enabled</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>api_url</code></td>
+<td>string</td>
+<td><code>hyperliquid::MAINNET_API_URL</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>callback_shm_name</code></td>
+<td>string</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>queue_size</code></td>
+<td>uint</td>
+<td><code>1&lt;&lt;26</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>control_size</code></td>
+<td>uint</td>
+<td><code>1&lt;&lt;24</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Hyperliquid order entry cannot connect in this build</p>
+<p>The order connector's <code>private_key_</code> member is never assigned. <code>connect()</code> then logs
+<code>Private key not set (set HYPERLIQUID_PRIVATE_KEY env var)</code> and returns false, so the connector does
+not start. Nothing in the repository reads <code>HYPERLIQUID_PRIVATE_KEY</code>. Keep <code>order.enabled</code> false for
+Hyperliquid, as both sample configs do.</p>
+</div>
+<h2 id="strategies"><code>strategies</code><a class="headerlink" href="#strategies" title="Permanent link">&para;</a></h2>
+<p>Read by <a href="https://github.com/SlickQuant/slick-trader/blob/master/src/core/strategy_manager.cpp"><code>StrategyManager</code></a>.
+The block must be an object. An array (the old inline layout) makes <code>config.value(...)</code> throw.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>When false the manager exists but loads nothing, not even <code>MANUAL</code></td>
+</tr>
+<tr>
+<td><code>strategy_plugins_folder</code></td>
+<td>string</td>
+<td><code>"strategies"</code></td>
+<td>Created if it is missing. Every file with the platform's plugin extension (<code>.dll</code>, <code>.so</code>, <code>.dylib</code>) in it is tried as a plugin, in sorted order</td>
+</tr>
+<tr>
+<td><code>strategy_configs_folder</code></td>
+<td>string</td>
+<td>the plugins folder</td>
+<td>Where <code>*.config.json</code> files are scanned</td>
+</tr>
+<tr>
+<td><code>TOB_queue_size</code></td>
+<td>int</td>
+<td><code>1048576</code></td>
+<td>Buffer for the top-of-book producer the manager publishes on the event bus</td>
+</tr>
+<tr>
+<td><code>TOB_control_size</code></td>
+<td>int</td>
+<td><code>65536</code></td>
+<td>Its control area</td>
+</tr>
+<tr>
+<td><code>TOB_shm_name</code></td>
+<td>string</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td><code>md_request_stall_timeout_ms</code></td>
+<td>int</td>
+<td><code>5000</code></td>
+<td>How long a market data connector may leave requests unread before the manager logs it, and before <code>stop()</code> gives up on it</td>
+</tr>
+</tbody>
+</table>
+<p>The example config's plugin folder, <code>build/strategies/Debug</code>, is the Visual Studio layout. Single-config
+generators on Linux and macOS put plugins in <code>build/strategies/</code>, so edit the folder to match your build.
+The release packages ship a <code>strategies/</code> folder and a config already pointed at it.</p>
+<div class="admonition note">
+<p class="admonition-title">Web service needs a strategies block</p>
+<p><code>TradingEngine::initialize</code> builds the web server from <code>*strategy_manager_</code>. Without a <code>strategies</code>
+key that pointer is null and the dereference is undefined behaviour. Give <code>strategies</code> any object
+(<code>{"enabled": false}</code> is enough) whenever <code>web_service</code> is present.</p>
+</div>
+<h3 id="strategy-config-files">Strategy config files<a class="headerlink" href="#strategy-config-files" title="Permanent link">&para;</a></h3>
+<p>For each plugin, the manager looks for a <code>*.config.json</code> file in <code>strategy_configs_folder</code> whose
+<code>name</code> field matches the strategy's name. The file name only has to end in <code>.config.json</code>. Parsing is
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/include/slick-trader/core/strategy_config.hpp"><code>StrategyConfig::from_json</code></a>.
+<code>strategies/market_maker.json</code> and <code>strategies/order_stacker.json</code> in the repository are working
+examples (copy them to <code>&lt;name&gt;.config.json</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MarketMaker"</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"instrument"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BTC/USD"</span><span class="p">,</span><span class="w"> </span><span class="nt">"order_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.005</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">"risk_limits"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nt">"max_position_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">"max_order_value"</span><span class="p">:</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">"max_orders_per_second"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">"max_loss_per_strategy"</span><span class="p">:</span><span class="w"> </span><span class="mf">-200.0</span><span class="p">,</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">"instruments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">      </span><span class="nt">"BTC-USD"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"max_position_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_order_value"</span><span class="p">:</span><span class="w"> </span><span class="mf">5000.0</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>none</td>
+<td>Must equal the strategy's <code>name()</code>. A file with an empty name is ignored. An unparsable file logs a warning and is skipped</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>False skips the plugin</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>object</td>
+<td><code>{}</code></td>
+<td>Handed to the strategy's <code>initialize</code>. Anything that is not an object is dropped. Strategy-specific keys are in <a href="../strategies-reference/">Strategy reference</a></td>
+</tr>
+<tr>
+<td><code>risk_limits.max_position_size</code></td>
+<td>number</td>
+<td><code>1000000</code></td>
+<td>Per instrument, in base units</td>
+</tr>
+<tr>
+<td><code>risk_limits.max_order_value</code></td>
+<td>number</td>
+<td><code>100000</code></td>
+<td>Notional per order</td>
+</tr>
+<tr>
+<td><code>risk_limits.max_orders_per_second</code></td>
+<td>uint</td>
+<td><code>100</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>risk_limits.max_loss_per_strategy</code></td>
+<td>number</td>
+<td><code>-10000</code></td>
+<td>A negative number. Breaching it halts the strategy</td>
+</tr>
+<tr>
+<td><code>risk_limits.instruments.&lt;name&gt;</code></td>
+<td>object</td>
+<td>none</td>
+<td>Optional <code>max_position_size</code> and <code>max_order_value</code> for that instrument</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">A plugin with no config file gets different limits</p>
+<p>The defaults in the table apply to a config file that omits a key. A plugin with no config file at
+all gets 1.0 position, 50000 order value and 10 orders per second (loss limit stays -10000), and is
+initialized with empty parameters. The manager logs <code>No config find for strategy &lt;name&gt;</code>.</p>
+</div>
+<p><code>MANUAL</code>, the built-in strategy behind dashboard orders, is always registered. A file with <code>"name": "MANUAL"</code>
+configures it: its <code>parameters.instruments</code> list narrows what ladders show, and <code>risk_limits</code> apply as above
+(with none, the table's defaults). See <a href="../web-dashboard/">Web dashboard</a>.</p>
+<p><code>PUT /api/strategies/:id/config</code> changes parameters live and writes them back. It finds the same
+<code>*.config.json</code> file by <code>name</code>, replaces only its <code>parameters</code> block and rewrites the file with four-space
+indentation. With no matching file the new parameters stay in memory and the log says they will not survive a
+restart. See <a href="../web-api/">REST API</a>.</p>
+<h2 id="web_service"><code>web_service</code><a class="headerlink" href="#web_service" title="Permanent link">&para;</a></h2>
+<p>Read by <a href="https://github.com/SlickQuant/slick-trader/blob/master/src/web/web_server.cpp"><code>WebServer::initialize</code></a>.
+The block must exist for a web server to start.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>web_server_port</code></td>
+<td>int</td>
+<td><code>8080</code></td>
+<td>The example config uses <code>3000</code></td>
+</tr>
+<tr>
+<td><code>web_server_cors</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Adds <code>Access-Control-Allow-Origin: *</code> and the method and header allowances to every API answer</td>
+</tr>
+<tr>
+<td><code>web_server_static_path</code></td>
+<td>string</td>
+<td><code>"web/static"</code></td>
+<td>Dashboard files, relative to the working directory</td>
+</tr>
+<tr>
+<td><code>web_server_ladder_release_ms</code></td>
+<td>uint</td>
+<td><code>5000</code></td>
+<td>How long an instrument stays subscribed after the last ladder leaves it</td>
+</tr>
+<tr>
+<td><code>web_server_workspaces_file</code></td>
+<td>string</td>
+<td><code>"state/workspaces.json"</code></td>
+<td>Saved window layouts. The folder is created</td>
+</tr>
+<tr>
+<td><code>web_server_allow_popups</code></td>
+<td>object</td>
+<td>none</td>
+<td><code>{"ip": "localhost", "port": 3000}</code>. On Windows, adds <code>http://&lt;ip&gt;:&lt;port&gt;</code> to the current user's Edge and Chrome <code>PopupsAllowedForUrls</code> policy under HKCU. Elsewhere it only logs a failure. <code>ip</code> defaults to <code>localhost</code> and <code>port</code> to the server's port</td>
+</tr>
+<tr>
+<td><code>web_server_secure_origin</code></td>
+<td>object</td>
+<td>none</td>
+<td>Same shape. Lists the origin under <code>OverrideSecurityRestrictionsOnInsecureOrigin</code>, needed to place windows on other screens over plain http from any address but <code>localhost</code></td>
+</tr>
+<tr>
+<td><code>ladder_config</code></td>
+<td>object</td>
+<td><code>{"default_qty": 0.01, "per_instrument": {}}</code></td>
+<td>Order sizes the dashboard ladders use</td>
+</tr>
+<tr>
+<td><code>config_queue_size</code></td>
+<td>uint</td>
+<td><code>65536</code></td>
+<td>Producer buffer the server publishes strategy parameter updates through</td>
+</tr>
+<tr>
+<td><code>config_control_size</code></td>
+<td>uint</td>
+<td><code>4096</code></td>
+<td>Its control area</td>
+</tr>
+</tbody>
+</table>
+<p><code>ladder_config.per_instrument.&lt;instrument&gt;</code> takes <code>default_qty</code> and <code>default_broker_id</code>, which the
+dashboard reads (<code>web/static/js/core/instruments.js</code>). <code>PUT /api/ladder-config</code> replaces the
+in-memory config and requires <code>default_qty</code>. It is not written back to the config file.</p>
+<div class="admonition danger">
+<p class="admonition-title">The web server has no authentication and listens on every interface</p>
+<p><code>WebServer::Config::host</code> is <code>0.0.0.0</code> and nothing else sets it. The listen call binds only a port. Any
+host that can reach the port can place and cancel orders. CORS is on by default. Put the port behind a
+firewall or a tunnel.</p>
+</div>
+<p>The two policy keys edit the current user's browser settings and are off unless set.</p>
+<h2 id="environment-and-sim-keys">Environment and sim keys<a class="headerlink" href="#environment-and-sim-keys" title="Permanent link">&para;</a></h2>
+<p><code>environment</code> is a label, not a switch. Venues do not say which environment a session is on, so the
+config does, and the dashboard flags anything that is not production. Only the value <code>Sim</code> (any case)
+changes behaviour: the engine then requires <code>sim_control_addr</code> and <code>sim_control_port</code> (slick-sim's
+<code>cli.port</code>) and opens a control link to it from the web server. Startup stops if either is missing or
+wrong. With <code>environment</code> not <code>Sim</code>, both keys are ignored and the log says so.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sim"</span><span class="p">,</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">"sim_control_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"127.0.0.1"</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">"sim_control_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">17400</span>
+</code></pre></div>
+<p><code>Live Sim</code> and <code>Historical Sim</code> are what the dashboard shows after asking slick-sim which feeds it
+runs. They are never configured. See <a href="../simulator/">Simulator</a>.</p>
+<h2 id="credentials">Credentials<a class="headerlink" href="#credentials" title="Permanent link">&para;</a></h2>
+<p>Credentials never go in the config file. The engine reads no environment variable itself.</p>
+<table>
+<thead>
+<tr>
+<th>Broker</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coinbase</td>
+<td>The <code>coinbase-advanced-cpp</code> SDK builds its JWT from the environment variables <code>COINBASE_API_KEY</code> and <code>COINBASE_API_SECRET</code>. Both names are present in the SDK library, and the repository's own docs and <code>main.cpp</code> header say to set them. Market data on public channels does not need them. Order entry does</td>
+</tr>
+<tr>
+<td>Hyperliquid</td>
+<td>None can be supplied. See the warning under <a href="#hyperliquid">Hyperliquid</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Unverified in this repository</p>
+<p>The SDK's source is not in this repository, so the exact variable handling (a PEM key with literal <code>\n</code>
+sequences, for one) is the SDK's. <code>coinbase/auth.hpp</code> declares <code>fix_pem_format</code> for that case.</p>
+</div>
+<h2 id="the-template">The template<a class="headerlink" href="#the-template" title="Permanent link">&para;</a></h2>
+<p>Every key in <code>config/config_example.json</code>, verified against the code above:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Production"</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">"log_file_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"logs/slick_trader.log"</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">"log_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"info"</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nt">"event_queue_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">16777216</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="nt">"order_request_queue_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">1048576</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="nt">"md_request_queue_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">32768</span><span class="p">,</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="nt">"brokers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"coinbase"</span><span class="p">,</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">      </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">      </span><span class="nt">"market_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">        </span><span class="nt">"rest_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.coinbase.com"</span><span class="p">,</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">        </span><span class="nt">"websocket_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wss://advanced-trade-ws.coinbase.com"</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">      </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">        </span><span class="nt">"rest_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.coinbase.com"</span><span class="p">,</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">        </span><span class="nt">"websocket_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wss://advanced-trade-ws-user.coinbase.com"</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hyperliquid"</span><span class="p">,</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">      </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">      </span><span class="nt">"market_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">        </span><span class="nt">"api_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hyperliquid.xyz"</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="w">      </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="w">        </span><span class="nt">"api_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hyperliquid.xyz"</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="w">  </span><span class="p">],</span>
+<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a><span class="w">  </span><span class="nt">"strategies"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="w">    </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a><span class="w">    </span><span class="nt">"strategy_plugins_folder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build/strategies/Debug"</span><span class="p">,</span>
+<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="w">    </span><span class="nt">"strategy_configs_folder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"config"</span><span class="p">,</span>
+<a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a><span class="w">    </span><span class="nt">"TOB_queue_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">1048576</span><span class="p">,</span>
+<a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a><span class="w">    </span><span class="nt">"TOB_control_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">65536</span>
+<a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a><span class="w">  </span><span class="nt">"web_service"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a><span class="w">    </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a><span class="w">    </span><span class="nt">"web_server_cors"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a><span class="w">    </span><span class="nt">"web_server_ladder_release_ms"</span><span class="p">:</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span>
+<a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a><span class="w">    </span><span class="nt">"web_server_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">3000</span><span class="p">,</span>
+<a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a><span class="w">    </span><span class="nt">"web_server_static_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"web/static"</span><span class="p">,</span>
+<a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a><span class="w">    </span><span class="nt">"web_server_workspaces_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"state/workspaces.json"</span><span class="p">,</span>
+<a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a><span class="w">    </span><span class="nt">"ladder_config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a><span class="w">      </span><span class="nt">"default_qty"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span>
+<a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a><span class="w">      </span><span class="nt">"per_instrument"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a><span class="w">        </span><span class="nt">"BTC-USD"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"default_qty"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.001</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a><span class="w">        </span><span class="nt">"ETH-USD"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"default_qty"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-3-55" name="__codelineno-3-55" href="#__codelineno-3-55"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-57" name="__codelineno-3-57" href="#__codelineno-3-57"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-3-58" name="__codelineno-3-58" href="#__codelineno-3-58"></a><span class="p">}</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">The template trades on real Coinbase</p>
+<p><code>environment</code> is <code>Production</code> and both Coinbase connectors are enabled. With <code>COINBASE_API_KEY</code> and
+<code>COINBASE_API_SECRET</code> set, orders from the dashboard or a strategy are live. To try the engine first, use
+a <a href="../simulator/">slick-sim</a> setup.</p>
+</div>
+<p>A reduced config for a simulator run, using slick-sim's sample ports:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sim"</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">"sim_control_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"127.0.0.1"</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">"sim_control_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">17400</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">"brokers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"coinbase"</span><span class="p">,</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">      </span><span class="nt">"market_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"websocket_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ws://localhost:5000"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rest_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:4000"</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">      </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"rest_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:4000"</span><span class="p">,</span><span class="w"> </span><span class="nt">"websocket_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ws://localhost:4001"</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">  </span><span class="p">],</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">  </span><span class="nt">"strategies"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"strategy_plugins_folder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"strategies"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strategy_configs_folder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"strategies"</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">  </span><span class="nt">"web_service"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"web_server_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">3000</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">}</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Legacy keys that nothing reads</p>
+<p>An old <code>config/config_real.json</code> may sit in a working tree (it is not tracked). Its <code>md_queue_size</code>,
+<code>order_reply_queue_size</code>, <code>enable_web_server</code>, top-level <code>web_server_*</code>, top-level
+<code>strategy_plugins_folder</code> and top-level <code>ladder_config</code> are ignored. Its numeric <code>log_level</code> and its
+<code>strategies</code> array make the engine throw at startup. Start from <code>config_example.json</code> instead.</p>
+</div>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../building/">Building</a> for the build options that decide which brokers and plugins exist.</li>
+<li><a href="../brokers/">Brokers</a> for what each connector does with these keys.</li>
+<li><a href="../simulator/">Simulator</a> for the <code>Sim</code> environment.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SlickQuant/slick-trader" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

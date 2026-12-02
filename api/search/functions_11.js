@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['ratelimiter_0',['RateLimiter',['../classslick_1_1trader_1_1RateLimiter.html#ae7e3cc7abd96f02e22ce4b19b6498914',1,'slick::trader::RateLimiter']]],
+  ['read_1',['read',['../classslick_1_1trader_1_1GatedLine.html#a17142859d248e7c953e052f29e8603de',1,'slick::trader::GatedLine']]],
+  ['read_5fenvironment_2',['read_environment',['../namespaceslick_1_1trader.html#ad74a94b877d6345274556a35c5a47d16',1,'slick::trader']]],
+  ['read_5fsim_5fcontrol_3',['read_sim_control',['../namespaceslick_1_1trader.html#ab249876b75a704b95f96b7c2df86e24e',1,'slick::trader']]],
+  ['ready_5fto_5fconnect_4',['ready_to_connect',['../classslick_1_1trader_1_1SimControl.html#a5286625aa510f5857888b359bc969520',1,'slick::trader::SimControl']]],
+  ['receiver_5',['receiver',['../classslick_1_1trader_1_1GatedLine.html#a5a593bcbffe8edbe8540d2f0122ee387',1,'slick::trader::GatedLine']]],
+  ['record_6',['record',['../classslick_1_1trader_1_1FillJournal.html#acd1c70fb4662d7977295688fa1e88d94',1,'slick::trader::FillJournal']]],
+  ['register_5fbroker_7',['register_broker',['../classslick_1_1trader_1_1CoinbaseBroker.html#a7b0adf109fe9d927fcfad4b8f83fa279',1,'slick::trader::CoinbaseBroker::register_broker()'],['../classslick_1_1trader_1_1HyperliquidBroker.html#ae41c67319fa4f9b4b2619448bf2d4025',1,'slick::trader::HyperliquidBroker::register_broker()'],['../classslick_1_1trader_1_1IBroker.html#a4f2c3b143fb0191621282e0c368eae78',1,'slick::trader::IBroker::register_broker()']]],
+  ['register_5fconnector_8',['register_connector',['../classslick_1_1trader_1_1MdEventWriter.html#ad030c4b0d7b61eb916eef2f759d65cfa',1,'slick::trader::MdEventWriter::register_connector()'],['../classslick_1_1trader_1_1OrderEventWriter.html#a6e2c96892ab46b22ef8a2141b7433c27',1,'slick::trader::OrderEventWriter::register_connector()']]],
+  ['register_5fmd_5fconnector_9',['register_md_connector',['../classslick_1_1trader_1_1CoinbaseMDConnector.html#afdf7563a92ec075f9beb47c255fb2f8c',1,'slick::trader::CoinbaseMDConnector::register_md_connector()'],['../classslick_1_1trader_1_1HyperliquidMDConnector.html#a660e23a9ec7b2580a76ebec6c63beab4',1,'slick::trader::HyperliquidMDConnector::register_md_connector()'],['../classslick_1_1trader_1_1IMarketDataConnector.html#a4b48c42d0a656f09ff62baa46c71a42c',1,'slick::trader::IMarketDataConnector::register_md_connector()']]],
+  ['register_5forder_5fconnector_10',['register_order_connector',['../classslick_1_1trader_1_1CoinbaseOrderConnector.html#a17107581c5d3ea892c7c198e54ad3462',1,'slick::trader::CoinbaseOrderConnector::register_order_connector()'],['../classslick_1_1trader_1_1HyperliquidOrderConnector.html#af733c0d2c7b1dacea576214d2fa458d4',1,'slick::trader::HyperliquidOrderConnector::register_order_connector()'],['../classslick_1_1trader_1_1IOrderConnector.html#a0532060a4239188f39b23b54be3bfa19',1,'slick::trader::IOrderConnector::register_order_connector()']]],
+  ['registerevent_11',['RegisterEvent',['../structslick_1_1trader_1_1RegisterEvent.html#a40a50a7eb7ac160110d20fb3893092ea',1,'slick::trader::RegisterEvent']]],
+  ['reject_5fof_12',['reject_of',['../namespaceslick_1_1trader.html#a8fc2e6b4ecce00086d5e28ab9e51b0be',1,'slick::trader']]],
+  ['release_13',['release',['../classslick_1_1trader_1_1SlotStore.html#a707f7bc7b35a8e776a09cbb63d67f994',1,'slick::trader::SlotStore::release()'],['../classslick_1_1trader_1_1ManualStrategy.html#ad4d7cba5ba15583625ee8fffaaabacbf',1,'slick::trader::ManualStrategy::release()'],['../classslick_1_1trader_1_1Level2Streams.html#a1f11f19131c9e49c601642acc8fb76cf',1,'slick::trader::Level2Streams::release()']]],
+  ['release_5fall_14',['release_all',['../classslick_1_1trader_1_1ManualStrategy.html#a2efe16b0059da09a95eaef74401eb423',1,'slick::trader::ManualStrategy']]],
+  ['remove_15',['remove',['../classslick_1_1trader_1_1Level2Streams.html#a6dc5ae3164b18c94898e53e54ccedaa8',1,'slick::trader::Level2Streams::remove(Client *client, F &amp;&amp;unwatched)'],['../classslick_1_1trader_1_1Level2Streams.html#ad28f92c504d71bec265ce16fa0b511df',1,'slick::trader::Level2Streams::remove(Client *client)'],['../classslick_1_1trader_1_1WorkspaceStore.html#a8e86039a0bc693c2c74da0726fcd0f96',1,'slick::trader::WorkspaceStore::remove()']]],
+  ['renew_16',['renew',['../classslick_1_1trader_1_1Level2Streams.html#a7cab48694f78f87cac285803b8235b4a',1,'slick::trader::Level2Streams']]],
+  ['replay_17',['replay',['../classslick_1_1trader_1_1OrderEventWriter.html#ae17d4e75349a5ca21ea371a63301329f',1,'slick::trader::OrderEventWriter']]],
+  ['report_5fslot_5fstore_5ffull_18',['report_slot_store_full',['../namespaceslick_1_1trader_1_1detail.html#ac95dec4cd4c0a797fb432ef79d09e7fa',1,'slick::trader::detail']]],
+  ['reserve_5finstruments_19',['reserve_instruments',['../classslick_1_1trader_1_1OrderBookPublisher.html#a7df561628d761d63209366534587a57a',1,'slick::trader::OrderBookPublisher']]],
+  ['reset_20',['reset',['../classslick_1_1trader_1_1StatusLatch.html#a07e13fe491a476481b9309d23289f204',1,'slick::trader::StatusLatch::reset()'],['../classslick_1_1trader_1_1GatedLine.html#a39c9dffeef74ca3bae3b70132cd8165c',1,'slick::trader::GatedLine::reset()']]],
+  ['rests_21',['rests',['../namespaceslick_1_1trader.html#adfdeec327d0d59399c53ab860d00bec1',1,'slick::trader']]],
+  ['resume_5fstrategy_22',['resume_strategy',['../classslick_1_1trader_1_1RiskManager.html#ae26e50f894d52b091bf246a3e8fde0c3',1,'slick::trader::RiskManager']]],
+  ['riskmanager_23',['RiskManager',['../classslick_1_1trader_1_1RiskManager.html#aa120e4cbcc6c5165f424ddcd9a59e924',1,'slick::trader::RiskManager']]],
+  ['run_5fkill_5fswitch_24',['run_kill_switch',['../namespaceslick_1_1trader.html#a0521751bf4b6b27cf67a858023c8530c',1,'slick::trader']]]
+];

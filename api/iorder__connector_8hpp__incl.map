@@ -1,0 +1,24 @@
+<map id="slick&#45;trader/brokers/iorder_connector.hpp" name="slick&#45;trader/brokers/iorder_connector.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="87,5,248,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,82,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,53,75,99,72,95,139,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="106,106,229,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,48,170,92,165,90,167,53"/>
+<area shape="rect" id="Node000004" href="$event_8hpp.html" title=" " alt="" coords="253,98,396,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="205,48,277,89,272,91,205,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="46,199,111,227"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="260,145,131,193,125,195,123,191,129,188,263,141"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="326,283,391,311"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="258,145,209,168,188,181,176,192,168,213,176,234,204,260,238,277,275,287,313,295,307,295,274,292,236,282,201,264,172,237,163,213,172,189,185,176,206,164,263,142"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="187,199,252,227"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="302,142,248,191,245,187,298,144"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="277,199,373,227"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="326,141,327,185,322,182,323,145"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="397,199,482,227"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="353,140,413,189,408,189,351,146"/>
+<area shape="rect" id="Node000010" href="$time_8hpp.html" title=" " alt="" coords="505,191,632,235"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="384,141,499,185,494,185,383,146"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="657,199,715,227"/>
+<area shape="poly" id="edge11_Node000004_Node000011" title=" " alt="" coords="397,129,515,152,581,168,646,188,652,193,647,192,644,193,580,173,514,157,397,134"/>
+<area shape="poly" id="edge10_Node000010_Node000006" title=" " alt="" coords="516,236,406,280,405,275,510,236"/>
+</map>

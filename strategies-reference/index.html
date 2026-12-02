@@ -1,0 +1,2239 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard">
+      
+      
+      
+        <link rel="canonical" href="https://slickquant.github.io/slick-trader/strategies-reference/">
+      
+      
+        <link rel="prev" href="../strategy-guide/">
+      
+      
+        <link rel="next" href="../brokers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Strategy reference - Slick Trader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#strategy-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Slick Trader" class="md-header__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Slick Trader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Strategy reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Slick Trader" class="md-nav__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Slick Trader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Order lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../market-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../positions-pnl-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#config-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#halts-loss-limits-and-auto-pause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Halts, loss limits and auto-pause
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MANUAL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marketmaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarketMaker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MarketMaker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-it-quotes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it quotes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orderstacker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OrderStacker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OrderStacker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-file_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brokers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and test
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build and test
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://slickquant.github.io/slick-trader/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#config-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#halts-loss-limits-and-auto-pause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Halts, loss limits and auto-pause
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MANUAL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marketmaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarketMaker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MarketMaker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-it-quotes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it quotes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orderstacker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OrderStacker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OrderStacker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-file_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SlickQuant/slick-trader/edit/master/docs/strategies-reference.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="strategy-reference">Strategy reference<a class="headerlink" href="#strategy-reference" title="Permanent link">&para;</a></h1>
+<p>Three strategies ship with the engine. <code>MANUAL</code> is built in and owns the orders you place from the
+dashboard. <code>MarketMaker</code> and <code>OrderStacker</code> are plugins built from
+<a href="https://github.com/SlickQuant/slick-trader/tree/master/strategies"><code>strategies/</code></a>. Each section lists the
+parameters with the defaults the code actually uses. For writing your own, see <a href="../strategy-guide/">Writing a strategy</a>.</p>
+<h2 id="config-files">Config files<a class="headerlink" href="#config-files" title="Permanent link">&para;</a></h2>
+<p>Each strategy reads <code>&lt;anything&gt;.config.json</code> from <code>strategies.strategy_configs_folder</code>. The file is matched to
+the strategy by its <code>name</code> field, which must equal the strategy's <code>name()</code>: <code>MarketMaker</code>, <code>OrderStacker</code> or
+<code>MANUAL</code>. Case counts. If two files carry the same <code>name</code>, the one the directory listing returns last wins.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MarketMaker"</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"instrument"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BTC-USD"</span><span class="p">,</span><span class="w"> </span><span class="nt">"order_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.005</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">"risk_limits"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"max_position_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_loss_per_strategy"</span><span class="p">:</span><span class="w"> </span><span class="mf">-200.0</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Required. A file with no name is ignored</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>Default <code>true</code>. <code>false</code> loads the plugin and then skips it</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>Handed to the strategy. The tables below list what each one reads. An unknown key is ignored, and a value of the wrong JSON type reads as the default</td>
+</tr>
+<tr>
+<td><code>risk_limits</code></td>
+<td>See <a href="#risk-limits">Risk limits</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/strategies/market_maker.json"><code>strategies/market_maker.json</code></a>
+and <a href="https://github.com/SlickQuant/slick-trader/blob/master/strategies/order_stacker.json"><code>strategies/order_stacker.json</code></a>
+are working templates. They do not end in <code>.config.json</code>, so the engine ignores them where they are. Copy each
+to <code>&lt;strategy_configs_folder&gt;/&lt;name&gt;.config.json</code>. The config folder defaults to the plugins folder. Full file
+format and the engine's other keys are on <a href="../configuration/#strategy-config-files">Configuration</a>.</p>
+<h2 id="risk-limits">Risk limits<a class="headerlink" href="#risk-limits" title="Permanent link">&para;</a></h2>
+<p><code>risk_limits</code> is optional. The keys:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_position_size</code></td>
+<td>number</td>
+<td><code>1000000</code></td>
+<td>Absolute position per instrument, base units. An order that grows the position past it is refused. One that shrinks it passes</td>
+</tr>
+<tr>
+<td><code>max_order_value</code></td>
+<td>number</td>
+<td><code>100000</code></td>
+<td>Notional per order: absolute price times quantity times the contract multiplier</td>
+</tr>
+<tr>
+<td><code>max_orders_per_second</code></td>
+<td>uint</td>
+<td><code>100</code></td>
+<td>Counts orders submitted in a one-second window. Modifies and cancels are not counted</td>
+</tr>
+<tr>
+<td><code>max_loss_per_strategy</code></td>
+<td>number</td>
+<td><code>-10000</code></td>
+<td>Total PnL below this triggers the <a href="#halts-loss-limits-and-auto-pause">loss-limit sequence</a></td>
+</tr>
+<tr>
+<td><code>instruments.&lt;name&gt;</code></td>
+<td>object</td>
+<td>none</td>
+<td>Per-instrument <code>max_position_size</code> and <code>max_order_value</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">A per-instrument entry does not inherit the strategy's limits</p>
+<p>An entry under <code>instruments</code> starts from <code>1000000</code> and <code>100000</code>, not from the strategy-level values. If
+it names only <code>max_position_size</code>, <code>max_order_value</code> stays at <code>100000</code>. Give both keys. The same applies
+to the REST field, which is called <code>instrument_limits</code> there.</p>
+</div>
+<p>A strategy with a config file that omits <code>risk_limits</code> gets the defaults above. A strategy with no config
+file gets 1.0 position, 50000 order value and 10 orders per second, and the log says <code>Using default risk
+limits (no config found)</code>. A key with the wrong type makes the parser throw, and the whole file is then
+skipped with a warning.</p>
+<p>Limits can be read and changed live through <code>GET</code> and <code>PUT /api/strategies/:id/risk</code>. A change lasts until
+restart. Details and the check order are on <a href="../positions-pnl-risk/">Positions, PnL and risk</a>.</p>
+<h2 id="halts-loss-limits-and-auto-pause">Halts, loss limits and auto-pause<a class="headerlink" href="#halts-loss-limits-and-auto-pause" title="Permanent link">&para;</a></h2>
+<p>Three things stop a strategy from trading. All three keep dispatching events to it.</p>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manual halt (<code>POST /api/strategies/:id/halt</code>)</td>
+<td>The risk manager refuses the strategy's new orders with <code>Strategy halted: &lt;reason&gt;</code>. The strategy keeps running. Cancels and modifies still go out</td>
+</tr>
+<tr>
+<td>Loss limit</td>
+<td>Once a second the worker compares each strategy's total PnL with <code>max_loss_per_strategy</code>. On a breach it calls <code>close_all_positions()</code> (cancel everything, then an IOC limit order per open position 10% through the mark, bypassing risk), halts the strategy with <code>Loss limit breached: PnL=... &lt; max_loss=...</code>, and stops it</td>
+</tr>
+<tr>
+<td>MD auto-pause</td>
+<td>Once a second the worker checks every broker the strategy subscribed. If one has market data enabled but not connected, the strategy is stopped (<code>on_stop</code>) and marked paused. When the connection returns it is started again. A manual start or stop clears the pause. The order connector's state is not part of this check</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Resume does not outrun the loss limit</p>
+<p><code>POST /api/strategies/:id/resume</code> clears the halt, and does not start the strategy. The loss check runs
+on every strategy, stopped or not, and compares the same PnL against the same limit. Unless the PnL
+recovered or you raised <code>max_loss_per_strategy</code>, the next check, up to a second later, closes positions,
+halts and stops it again.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Emergency close needs to know the broker</p>
+<p><code>close_all_positions()</code> maps each instrument to a broker from the orders this run has placed. A position
+restored from the position store has no mapping until the strategy places an order in it, and the close
+logs <code>no broker mapping known</code> and leaves it open.</p>
+</div>
+<p><code>MANUAL</code> is checked too, with its default limits unless a <code>MANUAL.config.json</code> sets others.</p>
+<h2 id="runtime-control">Runtime control<a class="headerlink" href="#runtime-control" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/strategies</code></td>
+<td>Name, status (<code>running</code>, <code>stopped</code>, <code>paused</code>, <code>halted</code>) and halt reason</td>
+</tr>
+<tr>
+<td><code>POST /api/strategies/:id/control</code></td>
+<td>Body <code>{"action": "start"}</code> or <code>{"action": "stop"}</code>. <code>stop</code> runs <code>on_stop</code>, which cancels the working orders in both plugins. It runs on the web server thread</td>
+</tr>
+<tr>
+<td><code>POST /api/strategies/:id/halt</code>, <code>/resume</code></td>
+<td>Risk halt. See above</td>
+</tr>
+<tr>
+<td><code>GET</code>, <code>PUT /api/strategies/:id/config</code></td>
+<td>Read or replace <code>parameters</code>. A <code>PUT</code> is applied through <code>on_config()</code> on the worker thread and written to the strategy's <code>*.config.json</code>. It replaces the whole object, so omitted keys fall back to the defaults below</td>
+</tr>
+<tr>
+<td><code>GET</code>, <code>PUT /api/strategies/:id/risk</code></td>
+<td>Read or merge risk limits. Memory only</td>
+</tr>
+</tbody>
+</table>
+<p>Reference: <a href="../web-api/#strategies">REST API</a>. Which <code>PUT</code> keys can take effect while running is listed under
+each strategy.</p>
+<h2 id="manual">MANUAL<a class="headerlink" href="#manual" title="Permanent link">&para;</a></h2>
+<p><code>MANUAL</code> is not a plugin. <a href="https://github.com/SlickQuant/slick-trader/blob/master/include/slick-trader/strategy/manual_strategy.hpp"><code>ManualStrategy</code></a>
+is registered by the manager after the plugins, always, unless <code>strategies.enabled</code> is false. It trades
+nothing by itself. Orders you place on the dashboard or through <code>POST /api/orders</code> are booked to it, so its
+positions, PnL and risk limits are the manual desk's.</p>
+<p>It also decides which instruments the ladders can show.</p>
+<p><strong>Listing.</strong> Every instrument a broker publishes a definition for is offered to the ladders, unless the
+filter below rules it out. A listed instrument costs nothing until a ladder opens it.</p>
+<p><strong>Ladder-driven subscriptions.</strong> Opening a ladder makes MANUAL hold the instrument, which subscribes its
+level 2 book and its trades with the broker. Closing the last ladder on it releases both after
+<code>web_server_ladder_release_ms</code> (default 5000), so a reloaded page keeps its stream. MANUAL's books stream to
+the dashboard only: the manager builds no strategy book for them. A strategy that subscribes the same
+instrument keeps it subscribed through a ladder close, and a ladder may hold an instrument the filter
+excludes when a strategy already subscribes it.</p>
+<p><strong>Filter.</strong> The <code>instruments</code> parameter narrows the list:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MANUAL"</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"instruments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"BTC-USD"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ETH-*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"BTC"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th><code>instruments</code></th>
+<th>Lists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing, or not an array</td>
+<td>Everything every broker defines</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><code>["BTC-USD"]</code></td>
+<td>That exact symbol, as the broker names it, at any broker</td>
+</tr>
+<tr>
+<td><code>["ETH-*"]</code></td>
+<td>Every symbol that starts with <code>ETH-</code>. The <code>*</code> is honoured only as the last character</td>
+</tr>
+</tbody>
+</table>
+<p>Matching is case-sensitive, against the broker's own names (Coinbase <code>BTC-USD</code>, Hyperliquid <code>BTC</code>). There is
+no per-broker form. Non-string entries are skipped.</p>
+<p>A <code>PUT /api/strategies/MANUAL/config</code> replaces the list, like any other parameter update, and re-offers
+what brokers already defined. What was listed stays listed: narrowing the filter hides nothing until the
+next restart. A <code>PUT</code> without <code>instruments</code> lists everything again. The list holds at most 65536
+instruments, and a venue past that gets a single warning.</p>
+<h2 id="marketmaker">MarketMaker<a class="headerlink" href="#marketmaker" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/strategies/market_maker.cpp"><code>market_maker.cpp</code></a>
+quotes one bid and one ask, as post-only GTC limit orders of <code>order_size</code>, around a fair value that it
+shifts for inventory, trend and book imbalance. It subscribes <code>LEVEL2</code> and <code>TRADE</code> for <code>instrument</code> on
+<code>broker</code>.</p>
+<h3 id="how-it-quotes">How it quotes<a class="headerlink" href="#how-it-quotes" title="Permanent link">&para;</a></h3>
+<p>On each fair value update the strategy recomputes both targets:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>half_spread  = min_profit_usd / (2 * order_size) + |fair| * taker_fee_rate
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>inv_ratio    = clamp(inventory / max_inventory, -1, 1)
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>skew         = -inv_ratio * inventory_skew_factor * half_spread
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>trend        = clamp((ema_fast - ema_slow) / scale, -1, 1) * trend_sensitivity * half_spread
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>imbalance    = book_imbalance * imbalance_sensitivity * half_spread
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>adjusted_mid = fair + skew + trend + imbalance
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>bid = adjusted_mid - half_spread
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>ask = adjusted_mid + half_spread
+</code></pre></div>
+<ul>
+<li><strong>Fair value.</strong> <code>SIMPLE_MID</code> is <code>(bid + ask) / 2</code>. <code>WEIGHTED_MID</code> is <code>(bid * ask_qty + ask * bid_qty) /
+  (bid_qty + ask_qty)</code>, which leans toward the thinner side. <code>NLEVEL_WMID</code> does the same on the volume-weighted
+  price of the top <code>nlevel_depth</code> levels per side. Book imbalance is <code>(bid_qty - ask_qty) / total</code>, from the
+  same top of book or levels. Anything else in <code>fair_value_mode</code> falls back to <code>WEIGHTED_MID</code>.</li>
+<li><strong>Trend.</strong> Two EMAs of the fair value, updated once per fair value update (events, not seconds). The signal
+  is zero until <code>ema_slow_periods</code> updates have been seen. <code>scale</code> is <code>|fair| / 1000</code> by default, so a 0.1%
+  gap between the EMAs saturates it. In tick mode it is <code>half_spread</code>.</li>
+<li><strong>Placing.</strong> An empty bid slot is filled only if <code>inventory + order_size &lt; max_inventory</code>, and an empty ask
+  slot only if <code>inventory - order_size &gt; -max_inventory</code>. <code>max_inventory: 0.010001</code> with <code>order_size: 0.005</code>
+  is meant to allow exactly two lots, and the extra <code>0.000001</code> keeps a float rounding error from refusing the
+  second.</li>
+<li><strong>Repricing.</strong> A resting order is modified in place when its target moves more than the threshold:
+  <code>refresh_threshold_bps</code> of the posted price, or <code>tick_size * refresh_threshold_ticks</code> when both are set.
+  A side at or past the inventory limit is cancelled outright.</li>
+<li><strong>Fills.</strong> A full fill clears the slot and re-quotes at once. A partial fill leaves the slot active.</li>
+<li><strong>Stop.</strong> <code>on_stop</code> cancels every working order. A paused or halted strategy places nothing new.</li>
+</ul>
+<p>Each side is a small state machine, which is what keeps it from stacking duplicate orders when a venue
+rejects an amendment:</p>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; EMPTY
+    EMPTY --&gt; PENDING_NEW: submit_order
+    PENDING_NEW --&gt; ACTIVE: ack
+    ACTIVE --&gt; PENDING_MODIFY: target moved
+    PENDING_MODIFY --&gt; ACTIVE: ack at the requested price
+    PENDING_MODIFY --&gt; ACTIVE: reject, order still rests
+    ACTIVE --&gt; PENDING_CANCEL: inventory limit
+    PENDING_CANCEL --&gt; EMPTY: cancel
+    PENDING_CANCEL --&gt; ACTIVE: reject
+    ACTIVE --&gt; EMPTY: full fill
+    PENDING_NEW --&gt; EMPTY: reject</code></pre>
+<p>Only an ack at the price it asked for closes <code>PENDING_MODIFY</code>. Venues keep streaming the pre-edit price while
+an edit is in flight, and treating that as the modify ack caused overlapping edits.</p>
+<h3 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h3>
+<p>Defaults are the ones in <code>on_config()</code>. Updates through <code>PUT</code> take effect on the next fair value update,
+and an update to a running strategy requotes immediately.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instrument</code></td>
+<td>string</td>
+<td><code>BTC-USD</code></td>
+<td>The broker's own name: <code>BTC-USD</code> on Coinbase, <code>BTC</code> on Hyperliquid. Treat as fixed at start: a <code>PUT</code> changes what the quote handlers match but not the subscriptions</td>
+</tr>
+<tr>
+<td><code>broker</code></td>
+<td>string</td>
+<td><code>SIMULATED</code></td>
+<td><code>COINBASE</code> or <code>HYPERLIQUID</code> in this build, with the same fixed-at-start rule. The default has no connector behind it, so set this. Hyperliquid's order connector cannot connect today, see <a href="../brokers/#credentials">Brokers</a></td>
+</tr>
+<tr>
+<td><code>min_profit_usd</code></td>
+<td>double</td>
+<td><code>1.0</code></td>
+<td>Target profit per round trip, in quote currency. Sets the half spread together with <code>order_size</code></td>
+</tr>
+<tr>
+<td><code>order_size</code></td>
+<td>double</td>
+<td><code>0.001</code></td>
+<td>Size of each quote</td>
+</tr>
+<tr>
+<td><code>max_inventory</code></td>
+<td>double</td>
+<td><code>0.01</code></td>
+<td>Absolute position at which a side stops quoting</td>
+</tr>
+<tr>
+<td><code>refresh_threshold_bps</code></td>
+<td>double</td>
+<td><code>0.5</code></td>
+<td>Reprice when the target moves more than this many basis points of the posted price</td>
+</tr>
+<tr>
+<td><code>tick_size</code></td>
+<td>double</td>
+<td><code>0</code></td>
+<td>Instrument tick. Used with the next key</td>
+</tr>
+<tr>
+<td><code>refresh_threshold_ticks</code></td>
+<td>double</td>
+<td><code>0</code></td>
+<td>Reprice after this many ticks. Takes over from the bps threshold only when this and <code>tick_size</code> are both above 0</td>
+</tr>
+<tr>
+<td><code>allow_negative_price</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>Treat zero and negative bids and asks as real prices, for calendar spreads. Without a tick threshold the log warns, since a bps threshold near zero collapses and every tick reprices</td>
+</tr>
+<tr>
+<td><code>inventory_skew_factor</code></td>
+<td>double</td>
+<td><code>0.3</code></td>
+<td>How hard quotes lean against inventory</td>
+</tr>
+<tr>
+<td><code>fair_value_mode</code></td>
+<td>string</td>
+<td><code>WEIGHTED_MID</code></td>
+<td><code>SIMPLE_MID</code>, <code>WEIGHTED_MID</code> or <code>NLEVEL_WMID</code></td>
+</tr>
+<tr>
+<td><code>nlevel_depth</code></td>
+<td>int</td>
+<td><code>5</code></td>
+<td>Levels per side for <code>NLEVEL_WMID</code>. Clamped to 1 through 10</td>
+</tr>
+<tr>
+<td><code>ema_fast_periods</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>Fast EMA window, in updates</td>
+</tr>
+<tr>
+<td><code>ema_slow_periods</code></td>
+<td>int</td>
+<td><code>50</code></td>
+<td>Slow EMA window, and the warm-up before the trend term applies</td>
+</tr>
+<tr>
+<td><code>trend_sensitivity</code></td>
+<td>double</td>
+<td><code>0.5</code></td>
+<td>Scales the trend offset</td>
+</tr>
+<tr>
+<td><code>imbalance_sensitivity</code></td>
+<td>double</td>
+<td><code>0.3</code></td>
+<td>Scales the imbalance offset</td>
+</tr>
+</tbody>
+</table>
+<p>The header comment in <code>market_maker.cpp</code> gives every one of these defaults the same as the code. Where it
+differs from the code:</p>
+<ul>
+<li>It lists <code>ALPACA</code> as a broker. No Alpaca adapter exists in this repository. <code>HYPERLIQUID</code> is missing from
+  the list.</li>
+<li>It documents <code>inventory_skew_factor</code>, <code>trend_sensitivity</code> and <code>imbalance_sensitivity</code> as <code>[0,1]</code>. Nothing
+  clamps them.</li>
+<li>It says the half spread adds <code>mid * broker_rate</code>. <code>taker_fee_rate</code> is read once from the position
+  tracker's fee structure, and nothing in the engine sets that, so it is 0 and the term vanishes.</li>
+<li>A comment calls the subscriptions dynamic by fair value mode. They are always <code>LEVEL2</code> and <code>TRADE</code>.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">NLEVEL_WMID also reacts to quotes</p>
+<p><code>on_quote</code> has no mode check except <code>SIMPLE_MID</code>. In <code>NLEVEL_WMID</code> every top-of-book quote also sets the
+fair value from the weighted top-of-book mid, and updates the EMAs, so the value in use is whichever of
+the two events came last.</p>
+</div>
+<h3 id="example-file">Example file<a class="headerlink" href="#example-file" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/strategies/market_maker.json"><code>strategies/market_maker.json</code></a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MarketMaker"</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="nt">"broker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"COINBASE"</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="nt">"ema_fast_periods"</span><span class="p">:</span><span class="w"> </span><span class="mi">3000</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">        </span><span class="nt">"ema_slow_periods"</span><span class="p">:</span><span class="w"> </span><span class="mi">18000</span><span class="p">,</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">        </span><span class="nt">"fair_value_mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WEIGHTED_MID"</span><span class="p">,</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="nt">"imbalance_sensitivity"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="nt">"instrument"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BTC/USD"</span><span class="p">,</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="nt">"inventory_skew_factor"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="nt">"max_inventory"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.010001</span><span class="p">,</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="nt">"min_profit_usd"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">        </span><span class="nt">"nlevel_depth"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">        </span><span class="nt">"order_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.005</span><span class="p">,</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">        </span><span class="nt">"refresh_threshold_bps"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">        </span><span class="nt">"trend_sensitivity"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">    </span><span class="nt">"risk_limits"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">        </span><span class="nt">"max_loss_per_strategy"</span><span class="p">:</span><span class="w"> </span><span class="mf">-200.0</span><span class="p">,</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">        </span><span class="nt">"max_order_value"</span><span class="p">:</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">,</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">        </span><span class="nt">"max_orders_per_second"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">        </span><span class="nt">"max_position_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="p">}</span>
+</code></pre></div>
+<p>With these numbers the half spread is <code>0.5 / (2 * 0.005)</code> = 50 quote units each side.</p>
+<div class="admonition warning">
+<p class="admonition-title">The example's instrument is not a Coinbase product id</p>
+<p>Coinbase names products <code>BTC-USD</code>. The example says <code>BTC/USD</code> with <code>broker</code> set to <code>COINBASE</code>, so
+market data for it never arrives. Change it to <code>BTC-USD</code> before using the file. <code>nlevel_depth: 20</code>
+has no effect: the mode is <code>WEIGHTED_MID</code>, and the value would be clamped to 10 anyway.</p>
+</div>
+<h2 id="orderstacker">OrderStacker<a class="headerlink" href="#orderstacker" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/strategies/order_stacker.cpp"><code>order_stacker.cpp</code></a>
+keeps a ladder of resting orders on each side, behind the best bid and offer, using the header-only
+<a href="https://github.com/SlickQuant/slick-stacker">slick-stacker</a> library. It is also the reference for driving a
+third-party order manager from <code>StrategyBase</code>. It subscribes <code>LEVEL2</code> and <code>TRADE</code> for <code>instrument</code> on <code>broker</code>,
+and the trade feed doubles as a retry heartbeat.</p>
+<p>With <code>offset_ticks: 0</code>, <code>levels: 4</code>, <code>level_gap_ticks: 1</code> and <code>tick_size: 0.01</code> the ladder looks like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ask ladder                      bid ladder
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>100.04                          100.00   &lt;- best bid, level 0
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>100.03                           99.99
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>100.02                           99.98
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>100.01                           99.97
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>100.00  &lt;- best ask, level 0     99.96
+</code></pre></div>
+<h3 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h3>
+<ul>
+<li>On every quote the strategy snaps the touch to the tick grid, rounding away from the market on both
+  sides, then steps back <code>offset_ticks</code> whole ticks: <code>bid = floor_tick(best_bid) - offset * tick</code>,
+  <code>ask = ceil_tick(best_ask) + offset * tick</code>. It hands the stacker one price and size per side, and the
+  stacker places <code>levels</code> more rungs behind it, <code>level_gap_ticks</code> apart, each of <code>stack_qty</code>.</li>
+<li>The stacker never sends anything from its own handlers. The strategy calls <code>reconcile()</code> at the end of
+  every handler (quote, trade, ack, fill, cancel, reject), behind a guard that stops re-entry, so a refused
+  request is retried on the next event.</li>
+<li><code>ack_required</code> is always true. A modify or cancel needs the broker order id, which exists only after the
+  ack, so nothing asks for one earlier. A cancel that a rebase orders for an unacked order is held and sent
+  on the ack.</li>
+<li>With no usable book (a missing side, a locked or crossed market, a non-positive price) or when the
+  strategy is not running, the ladder is pulled. A pulled ladder cancels its orders.</li>
+<li>Order ids are <code>&lt;name&gt;_&lt;session stamp&gt;_&lt;counter&gt;</code>, a counter instead of a timestamp, since a whole ladder is
+  placed in one tight loop. A timestamp collision would drop the second order's map entry while the broker
+  still received it.</li>
+<li>Orders are <code>LIMIT</code>, <code>GTC</code>, with <code>post_only</code> from the config.</li>
+</ul>
+<p><strong>Position guard.</strong> The filled position is checked on every quote. The buy side is pulled when the position
+reaches <code>max_position</code>, and resumes when it falls to <code>max_position - position_resume_qty</code>. The sell side mirrors
+that for a short position. The band stops it flapping. The guard sees only filled quantity, so exposure can
+overshoot <code>max_position</code> by up to one ladder, <code>(levels + 1) * stack_qty</code>, before the pull lands. Set
+<code>max_position</code> and the risk limit <code>max_position_size</code> with that in mind.</p>
+<h3 id="parameters_1">Parameters<a class="headerlink" href="#parameters_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instrument</code></td>
+<td>string</td>
+<td><code>BTC-USD</code></td>
+<td>Coinbase product id, or a Hyperliquid bare symbol. Fixed at start. A <code>PUT</code> that changes it logs a warning and is ignored</td>
+</tr>
+<tr>
+<td><code>broker</code></td>
+<td>string</td>
+<td><code>COINBASE</code></td>
+<td><code>COINBASE</code> or <code>HYPERLIQUID</code>. Fixed at start, same rule. Any name that is not a <code>BrokerId</code> leaves the strategy unconfigured</td>
+</tr>
+<tr>
+<td><code>tick_size</code></td>
+<td>double</td>
+<td><code>0.01</code></td>
+<td>The stack tick. Must be a multiple of the venue's tick, and equal to it for <code>offset_ticks: 0</code> to sit on the touch. Changing it at runtime rebuilds the grid and cancels every working order</td>
+</tr>
+<tr>
+<td><code>offset_ticks</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Ticks behind the touch for level 0. Negative values are clamped to 0</td>
+</tr>
+<tr>
+<td><code>levels</code></td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Rungs behind level 0, which is not counted: <code>4</code> gives five prices per side. Clamped to 0 through 64</td>
+</tr>
+<tr>
+<td><code>level_gap_ticks</code></td>
+<td>int</td>
+<td><code>1</code></td>
+<td>Ticks between rungs. Minimum 1</td>
+</tr>
+<tr>
+<td><code>stack_qty</code></td>
+<td>double</td>
+<td><code>0.001</code></td>
+<td>Size of each rung. Negative is clamped to 0</td>
+</tr>
+<tr>
+<td><code>top_qty</code></td>
+<td>double</td>
+<td><code>0</code></td>
+<td>Size of level 0. 0 means <code>stack_qty</code></td>
+</tr>
+<tr>
+<td><code>max_position</code></td>
+<td>double</td>
+<td><code>0.01</code></td>
+<td>Absolute filled position at which a side is pulled</td>
+</tr>
+<tr>
+<td><code>position_resume_qty</code></td>
+<td>double</td>
+<td><code>0</code></td>
+<td>Hysteresis band. 0 means <code>stack_qty</code></td>
+</tr>
+<tr>
+<td><code>post_only</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Sent with every order</td>
+</tr>
+<tr>
+<td><code>prefer_modify</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Reprice a rung in place instead of cancelling and replacing</td>
+</tr>
+<tr>
+<td><code>refill_on_fill</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>Place a replacement rung after a fill</td>
+</tr>
+<tr>
+<td><code>slack_levels</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Rungs past the bottom that are kept instead of cancelled</td>
+</tr>
+<tr>
+<td><code>min_order_qty</code></td>
+<td>double</td>
+<td><code>0</code></td>
+<td>Dust guard for what is left of a partly filled order</td>
+</tr>
+</tbody>
+</table>
+<p>The header comment matches these defaults. Its broker list also names <code>ALPACA</code>, which has no adapter here.</p>
+<div class="admonition warning">
+<p class="admonition-title">A bad first config leaves the strategy idle but subscribed</p>
+<p>The strategy applies its parameters in <code>on_config()</code>. An unknown broker, or a set the stacker's own
+validation refuses, leaves it unconfigured and logs the reason. <code>on_initialize()</code> returns false and logs
+<code>refusing to start</code>. The manager ignores that return value, so the strategy is still started and its
+subscriptions to the default <code>BTC-USD</code> on Coinbase go out. Every quote handler returns early. A bad
+update after a good start keeps the previous working configuration instead.</p>
+</div>
+<p>The ladder's span is <code>offset_ticks + levels * level_gap_ticks</code> ticks. The library's price window holds 2048
+levels, and a jump larger than the window forces a full rebase, which cancels everything and
+re-places it. The strategy logs a warning when the span is large against the window.</p>
+<h3 id="example-file_1">Example file<a class="headerlink" href="#example-file_1" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/strategies/order_stacker.json"><code>strategies/order_stacker.json</code></a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OrderStacker"</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">        </span><span class="nt">"broker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"COINBASE"</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">        </span><span class="nt">"instrument"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BTC-USD"</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="nt">"tick_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="nt">"offset_ticks"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">        </span><span class="nt">"levels"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">        </span><span class="nt">"level_gap_ticks"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="nt">"stack_qty"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.001</span><span class="p">,</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="nt">"top_qty"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.001</span><span class="p">,</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="nt">"max_position"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">        </span><span class="nt">"position_resume_qty"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.001</span><span class="p">,</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">        </span><span class="nt">"post_only"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">        </span><span class="nt">"prefer_modify"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">        </span><span class="nt">"refill_on_fill"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">        </span><span class="nt">"slack_levels"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">        </span><span class="nt">"min_order_qty"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0001</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">    </span><span class="nt">"risk_limits"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">        </span><span class="nt">"max_loss_per_strategy"</span><span class="p">:</span><span class="w"> </span><span class="mf">-200.0</span><span class="p">,</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">        </span><span class="nt">"max_order_value"</span><span class="p">:</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">,</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">        </span><span class="nt">"max_orders_per_second"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">        </span><span class="nt">"max_position_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>max_orders_per_second</code> is 200 here on purpose. A ladder of five prices per side places ten orders in one
+reconcile, which would hit a limit of 10 at once.</p>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../strategy-guide/">Writing a strategy</a></li>
+<li><a href="../positions-pnl-risk/">Positions, PnL and risk</a>: the checks behind <code>risk_limits</code> and halts</li>
+<li><a href="../web-api/#strategies">REST API</a>: the control, config and risk routes</li>
+<li><a href="../configuration/#strategy-config-files">Configuration</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SlickQuant/slick-trader" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

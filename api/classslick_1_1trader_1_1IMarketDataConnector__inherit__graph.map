@@ -1,0 +1,7 @@
+<map id="slick::trader::IMarketDataConnector" name="slick::trader::IMarketDataConnector">
+<area shape="rect" id="Node000001" title=" " alt="" coords="156,5,350,296"/>
+<area shape="rect" id="Node000002" href="$classslick_1_1trader_1_1CoinbaseMDConnector.html" title=" " alt="" coords="5,352,249,648"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,307,182,353,178,351,194,312"/>
+<area shape="rect" id="Node000003" href="$classslick_1_1trader_1_1HyperliquidMDConnector.html" title=" " alt="" coords="274,344,485,656"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="311,307,325,344,320,344,309,312"/>
+</map>

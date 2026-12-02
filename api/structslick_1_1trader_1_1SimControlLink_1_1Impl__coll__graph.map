@@ -1,0 +1,11 @@
+<map id="slick::trader::SimControlLink::Impl" name="slick::trader::SimControlLink::Impl">
+<area shape="rect" id="Node000001" title=" " alt="" coords="72,709,240,843"/>
+<area shape="rect" id="Node000002" href="$classslick_1_1trader_1_1SimControl.html" title=" " alt="" coords="5,296,173,636"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,634,133,685,135,693,130,692,128,686,119,639"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="197,422,334,511"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="255,509,197,686,193,695,189,692,192,684,250,512"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="210,151,320,223"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="266,235,268,422,263,421,264,240"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="256,5,274,78"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="266,75,268,134,263,133,265,80"/>
+</map>

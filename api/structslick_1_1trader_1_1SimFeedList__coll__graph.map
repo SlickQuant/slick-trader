@@ -1,0 +1,13 @@
+<map id="slick::trader::SimFeedList" name="slick::trader::SimFeedList">
+<area shape="rect" id="Node000001" title=" " alt="" coords="42,458,216,531"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="42,313,216,385"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,383,132,442,127,441,128,387"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="31,168,107,240"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="69,237,74,264,81,288,87,299,81,300,76,290,69,265,68,242"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,5,133,95"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="69,107,72,168,67,168,69,113"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="132,168,249,240"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="174,252,161,290,149,315,145,312,156,288,172,256"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="181,14,200,86"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="191,83,193,151,188,150,190,89"/>
+</map>

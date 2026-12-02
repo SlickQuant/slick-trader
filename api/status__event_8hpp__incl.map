@@ -1,0 +1,20 @@
+<map id="slick&#45;trader/events/status_event.hpp" name="slick&#45;trader/events/status_event.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="213,5,356,50"/>
+<area shape="rect" id="Node000002" href="$event_8hpp.html" title=" " alt="" coords="242,98,328,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="286,48,287,83,282,81,283,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,182,71,210"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="240,128,91,176,84,178,81,174,89,171,242,123"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="285,266,351,294"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="239,119,214,127,184,137,157,153,136,175,128,196,136,217,164,243,198,260,235,270,272,278,267,278,234,275,196,265,161,247,132,220,123,196,132,172,154,149,182,132,212,121,243,116"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="147,182,212,210"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="270,125,209,175,206,170,266,128"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="236,182,333,210"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="286,124,287,168,282,166,283,128"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="357,182,442,210"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="304,124,372,173,366,173,302,129"/>
+<area shape="rect" id="Node000008" href="$time_8hpp.html" title=" " alt="" coords="465,174,592,218"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="324,124,452,168,447,169,324,129"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="617,182,675,210"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="328,115,454,133,530,150,605,171,612,176,607,175,604,176,529,155,453,139,328,120"/>
+<area shape="poly" id="edge8_Node000008_Node000004" title=" " alt="" coords="475,219,366,263,365,258,470,219"/>
+</map>

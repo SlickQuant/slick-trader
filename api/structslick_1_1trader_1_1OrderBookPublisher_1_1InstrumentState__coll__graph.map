@@ -1,0 +1,13 @@
+<map id="slick::trader::OrderBookPublisher&lt; Derived, Instrument, Sink, Key &gt;::InstrumentState" name="slick::trader::OrderBookPublisher&lt; Derived, Instrument, Sink, Key &gt;::InstrumentState">
+<area shape="rect" id="Node000001" title=" " alt="" coords="17,665,237,994"/>
+<area shape="rect" id="Node000002" href="$classslick_1_1trader_1_1LevelBook.html" title=" " alt="" coords="5,408,169,592"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,589,108,648,102,647,98,594"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="194,455,338,544"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,542,205,650,201,648,246,546"/>
+<area shape="rect" id="Node000004" href="$structslick_1_1trader_1_1MboOrder.html" title=" " alt="" coords="118,151,278,335"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="213,332,227,383,245,439,240,439,222,384,213,337"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="302,206,419,279"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="343,291,284,456,279,454,341,296"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="351,5,370,78"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="361,75,363,190,358,189,360,80"/>
+</map>

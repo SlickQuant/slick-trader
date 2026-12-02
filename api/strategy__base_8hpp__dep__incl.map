@@ -1,0 +1,22 @@
+<map id="slick&#45;trader/strategy/strategy_base.hpp" name="slick&#45;trader/strategy/strategy_base.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="377,5,531,50"/>
+<area shape="rect" id="Node000002" href="$trading__engine_8cpp.html" title=" " alt="" coords="5,376,183,404"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="393,59,331,97,257,147,183,211,150,246,122,285,110,308,103,333,97,377,92,374,98,332,105,306,117,282,146,243,179,207,253,143,328,92,397,56"/>
+<area shape="rect" id="Node000003" href="$strategy__manager_8hpp.html" title=" " alt="" coords="303,191,488,235"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="438,62,425,99,411,148,401,192,397,189,405,147,419,97,434,66"/>
+<area shape="rect" id="Node000007" href="$web__server_8cpp.html" title=" " alt="" coords="556,292,709,320"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="545,50,581,69,609,96,624,121,634,148,643,204,642,255,637,293,633,290,637,255,637,205,629,150,619,123,605,100,578,73,545,55"/>
+<area shape="rect" id="Node000008" href="$manual__strategy_8hpp.html" title=" " alt="" coords="433,98,595,143"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="477,60,503,98,497,97,476,66"/>
+<area shape="rect" id="Node000004" href="$strategy__manager_8cpp.html" title=" " alt="" coords="334,292,532,320"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="411,247,430,292,425,290,409,252"/>
+<area shape="rect" id="Node000005" href="$trading__engine_8hpp.html" title=" " alt="" coords="132,283,309,328"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="342,242,263,285,261,281,338,244"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="467,239,601,291,595,291,466,244"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="178,336,116,378,113,373,172,337"/>
+<area shape="rect" id="Node000006" href="$main_8cpp.html" title=" " alt="" coords="207,376,288,404"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="234,341,245,376,241,374,231,345"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="476,151,425,192,422,188,472,154"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="517,156,515,197,503,237,480,269,452,294,450,289,476,266,498,234,510,196,514,160"/>
+<area shape="poly" id="edge11_Node000008_Node000007" title=" " alt="" coords="537,153,627,292,622,291,535,158"/>
+</map>

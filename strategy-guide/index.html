@@ -1,0 +1,2274 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard">
+      
+      
+      
+        <link rel="canonical" href="https://slickquant.github.io/slick-trader/strategy-guide/">
+      
+      
+        <link rel="prev" href="../positions-pnl-risk/">
+      
+      
+        <link rel="next" href="../strategies-reference/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Writing a strategy - Slick Trader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#writing-a-strategy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Slick Trader" class="md-header__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Slick Trader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Writing a strategy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Slick Trader" class="md-nav__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Slick Trader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Order lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../market-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../positions-pnl-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#istrategy-and-strategybase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IStrategy and StrategyBase
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-thread-runs-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which thread runs what
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Which thread runs what">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#callbacks-arrive-while-stopped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks arrive while stopped
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#subscriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subscriptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#placing-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Placing orders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Placing orders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ownership-and-client-order-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership and client order ids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-position-and-mbo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queue position and MBO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exporting-the-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporting the plugin
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exporting the plugin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-api-version-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The API version check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-the-logger-and-registry-are-injected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the logger and registry are injected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-constructor-runs-three-times" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The constructor runs three times
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-the-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loading-and-what-hot-loadable-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading and what hot-loadable means
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-a-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing a strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brokers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and test
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build and test
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://slickquant.github.io/slick-trader/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#istrategy-and-strategybase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IStrategy and StrategyBase
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-thread-runs-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which thread runs what
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Which thread runs what">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#callbacks-arrive-while-stopped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks arrive while stopped
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#subscriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subscriptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#placing-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Placing orders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Placing orders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ownership-and-client-order-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership and client order ids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-position-and-mbo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queue position and MBO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exporting-the-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporting the plugin
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exporting the plugin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-api-version-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The API version check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-the-logger-and-registry-are-injected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the logger and registry are injected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-constructor-runs-three-times" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The constructor runs three times
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-the-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loading-and-what-hot-loadable-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading and what hot-loadable means
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-a-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing a strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SlickQuant/slick-trader/edit/master/docs/strategy-guide.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="writing-a-strategy">Writing a strategy<a class="headerlink" href="#writing-a-strategy" title="Permanent link">&para;</a></h1>
+<p>A strategy is a shared library the engine loads once at startup. It subclasses
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/include/slick-trader/strategy/strategy_base.hpp"><code>StrategyBase</code></a>,
+declares what market data it wants, reacts to callbacks on the strategy-manager worker thread and
+places orders through helpers that run the risk checks first. The two shipped plugins are described in
+<a href="../strategies-reference/">Strategy reference</a>.</p>
+<h2 id="istrategy-and-strategybase">IStrategy and StrategyBase<a class="headerlink" href="#istrategy-and-strategybase" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/include/slick-trader/strategy/istrategy.hpp"><code>IStrategy</code></a>
+is the interface the host calls: <code>name()</code>, <code>version()</code>, <code>get_subscriptions()</code>, <code>initialize()</code>, <code>start()</code>,
+<code>stop()</code>, <code>shutdown()</code> and one callback per event. Three callbacks have empty defaults
+(<code>on_instrument_definition</code>, <code>on_order_book_l3</code>, <code>on_instrument_status</code>). The rest are pure virtual.</p>
+<p>Subclass <code>StrategyBase</code> instead. It implements the whole interface and adds:</p>
+<table>
+<thead>
+<tr>
+<th>Provided by <code>StrategyBase</code></th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initialize()</code>, <code>start()</code>, <code>stop()</code>, <code>shutdown()</code></td>
+<td>Keep a <code>running_</code> flag and call the protected hooks <code>on_config</code>, <code>on_initialize</code>, <code>on_start</code>, <code>on_stop</code>, <code>on_shutdown</code></td>
+</tr>
+<tr>
+<td>Order tracking</td>
+<td>A map of this strategy's orders by client order id. <code>get_order()</code>, <code>get_order_by_id()</code>, <code>get_orders()</code>, <code>get_open_orders()</code>, <code>prune_done_orders()</code></td>
+</tr>
+<tr>
+<td>Ownership filtering</td>
+<td>Acks, fills, rejects and cancels fan out to every strategy. The base drops the ones that are not yours before your hooks run</td>
+</tr>
+<tr>
+<td>Position booking</td>
+<td>Books every owned fill into the <code>PositionTracker</code> under the strategy's name</td>
+</tr>
+<tr>
+<td>Order helpers</td>
+<td><code>submit_order()</code>, <code>modify_order()</code>, <code>cancel_order()</code>, <code>cancel_all_orders()</code>, <code>close_all_positions()</code></td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td><code>get_parameter&lt;T&gt;(key, default)</code> and <code>get_config()</code> over the <code>parameters</code> object</td>
+</tr>
+<tr>
+<td>Accessors</td>
+<td><code>get_position_tracker()</code>, <code>get_pnl_calculator()</code>, <code>get_risk_manager()</code>, <code>is_running()</code>, <code>get_name()</code></td>
+</tr>
+</tbody>
+</table>
+<p>The hooks you override are <code>on_ack</code>, <code>on_reject</code>, <code>on_cancel</code>, <code>on_fill</code>, <code>on_leg_fill</code> and the
+lifecycle ones. Market data callbacks (<code>on_trade</code>, <code>on_quote</code>, <code>on_order_book</code> and the optional three)
+are public virtuals with empty bodies.</p>
+<p>Prices and quantities are <code>int64</code> fixed point at 1e-8. Convert with <code>to_price_t</code>, <code>from_price_t</code>,
+<code>to_qty_t</code> and <code>from_qty_t</code>. <code>NULL_PRICE</code> means no price, and <code>from_price_t(NULL_PRICE)</code> is NaN.</p>
+<p>A minimal plugin:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;slick-trader/strategy/strategy_base.hpp&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;slick-trader/strategy/strategy_export.hpp&gt;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">slick</span><span class="o">::</span><span class="nn">trader</span><span class="p">;</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyStrategy</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">StrategyBase</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">public</span><span class="o">:</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="c1">// No logging, no throwing, no side effects. See "The constructor runs three times".</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">MyStrategy</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">StrategyBase</span><span class="p">(</span><span class="s">"MyStrategy"</span><span class="p">,</span><span class="w"> </span><span class="s">"1.0.0"</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">SubscriptionRequest</span><span class="o">&gt;</span><span class="w"> </span><span class="n">get_subscriptions</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="n">SubscriptionRequest</span><span class="p">(</span><span class="n">broker_id_</span><span class="p">,</span><span class="w"> </span><span class="n">SubscriptionType</span><span class="o">::</span><span class="n">LEVEL2</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">instrument_</span><span class="p">})};</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">protected</span><span class="o">:</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">on_config</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">nlohmann</span><span class="o">::</span><span class="n">json</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">        </span><span class="n">instrument_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_parameter</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"instrument"</span><span class="p">,</span><span class="w"> </span><span class="s">"BTC-USD"</span><span class="p">);</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">        </span><span class="n">broker_id_</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">to_broker_id</span><span class="p">(</span><span class="n">get_parameter</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"broker"</span><span class="p">,</span><span class="w"> </span><span class="s">"COINBASE"</span><span class="p">));</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="n">size_</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">get_parameter</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"size"</span><span class="p">,</span><span class="w"> </span><span class="mf">0.001</span><span class="p">);</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">on_quote</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QuoteEvent</span><span class="o">&amp;</span><span class="w"> </span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="c1">// Every strategy is handed every quote, and callbacks arrive while stopped too.</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">is_running</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">instrument</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">instrument_</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">bid_price</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NULL_PRICE</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">get_open_orders</span><span class="p">().</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">        </span><span class="n">submit_order</span><span class="p">(</span><span class="n">instrument_</span><span class="p">,</span><span class="w"> </span><span class="n">broker_id_</span><span class="p">,</span><span class="w"> </span><span class="n">Side</span><span class="o">::</span><span class="n">BUY</span><span class="p">,</span><span class="w"> </span><span class="n">to_qty_t</span><span class="p">(</span><span class="n">size_</span><span class="p">),</span><span class="w"> </span><span class="n">OrderType</span><span class="o">::</span><span class="n">LIMIT</span><span class="p">,</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">                     </span><span class="n">q</span><span class="p">.</span><span class="n">bid_price</span><span class="p">,</span><span class="w"> </span><span class="n">TimeInForce</span><span class="o">::</span><span class="n">GTC</span><span class="p">,</span><span class="w"> </span><span class="cm">/*post_only=*/</span><span class="nb">true</span><span class="p">);</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">on_stop</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cancel_all_orders</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">private</span><span class="o">:</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">instrument_</span><span class="p">{</span><span class="s">"BTC-USD"</span><span class="p">};</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">    </span><span class="n">BrokerId</span><span class="w">    </span><span class="n">broker_id_</span><span class="p">{</span><span class="n">BrokerId</span><span class="o">::</span><span class="n">COINBASE</span><span class="p">};</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">    </span><span class="kt">double</span><span class="w">      </span><span class="n">size_</span><span class="p">{</span><span class="mf">0.001</span><span class="p">};</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="p">};</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="n">SLICK_TRADER_EXPORT_STRATEGY</span><span class="p">(</span><span class="n">MyStrategy</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="lifecycle">Lifecycle<a class="headerlink" href="#lifecycle" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>sequenceDiagram
+    autonumber
+    participant M as Main thread
+    participant S as Your strategy
+    participant W as StrategyManager worker
+    M-&gt;&gt;S: dlopen, check API version, inject logger and registry
+    M-&gt;&gt;S: create_strategy()
+    M-&gt;&gt;S: initialize(parameters, ...): on_config, then on_initialize
+    M-&gt;&gt;M: add_strategy, then set risk limits
+    M-&gt;&gt;S: start(): on_start
+    M-&gt;&gt;S: get_subscriptions(), read once
+    M-&gt;&gt;W: spawn worker
+    loop every bus event
+        W-&gt;&gt;S: on_trade, on_quote, on_order_*, ...
+    end
+    W-&gt;&gt;S: on_config (after PUT /api/strategies/:id/config)
+    M-&gt;&gt;W: join worker (shutdown)
+    M-&gt;&gt;S: get_subscriptions() again, unsubscribe
+    M-&gt;&gt;S: stop(): on_stop</code></pre>
+<p>The steps, in the order <a href="https://github.com/SlickQuant/slick-trader/blob/master/src/core/strategy_manager.cpp"><code>StrategyManager::load_strategies()</code></a> and <code>start()</code> run them:</p>
+<ol>
+<li><strong>Load.</strong> Each file with the platform's plugin extension in <code>strategy_plugins_folder</code> is opened, in sorted
+   order. A plugin whose config file says <code>"enabled": false</code> is loaded, then destroyed and skipped.</li>
+<li><strong>Initialize.</strong> <code>initialize()</code> runs on the main thread. It stores the config and the pointers to the
+   position tracker, PnL calculator, risk manager and order queue, then calls <code>on_config(parameters)</code> and
+   <code>on_initialize()</code>. The strategy's risk limits are set after this returns, so the risk manager still holds
+   defaults while <code>on_initialize</code> runs.</li>
+<li><strong>Start.</strong> <code>StrategyManager::start()</code> calls <code>start()</code> on each strategy in load order, and right after each
+   one reads its <code>get_subscriptions()</code> and queues the requests. The worker thread starts after the last
+   strategy.</li>
+<li><strong>Run.</strong> The worker reads the event bus and dispatches. A <code>PUT</code> on the strategy's config arrives as an event
+   and lands in <code>on_config()</code> on the worker.</li>
+<li><strong>Stop.</strong> The worker is joined first. Then, for each strategy, the manager reads <code>get_subscriptions()</code>
+   again to unsubscribe and calls <code>stop()</code>. Brokers are still running at that point, so the cancels you send
+   from <code>on_stop</code> reach them.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">The return value of initialize() is ignored</p>
+<p><code>load_strategies()</code> calls <code>initialize()</code> and never looks at the result. A strategy that returns false
+from <code>on_initialize()</code> is still added, started and subscribed. OrderStacker's "refusing to start" log
+line is therefore only a log line: the strategy sits idle but its subscriptions go out. Check your own
+readiness in the callbacks.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">on_shutdown() is never called by the engine</p>
+<p><code>StrategyManager::shutdown()</code> exists but nothing calls it. Release resources in <code>on_stop()</code> or the
+destructor.</p>
+</div>
+<h2 id="which-thread-runs-what">Which thread runs what<a class="headerlink" href="#which-thread-runs-what" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_subscriptions()</code></td>
+<td>Main thread at start and at stop</td>
+</tr>
+<tr>
+<td><code>initialize()</code>, the first <code>on_config()</code>, <code>on_initialize()</code></td>
+<td>Main thread, at load</td>
+</tr>
+<tr>
+<td><code>on_trade</code>, <code>on_quote</code>, <code>on_order_book</code>, <code>on_order_book_l3</code>, <code>on_instrument_definition</code>, <code>on_instrument_status</code></td>
+<td>Worker</td>
+</tr>
+<tr>
+<td><code>on_order_ack</code>, <code>on_order_fill</code>, <code>on_order_reject</code>, <code>on_order_cancel</code>, and the hooks <code>on_ack</code>, <code>on_fill</code>, <code>on_leg_fill</code>, <code>on_reject</code>, <code>on_cancel</code></td>
+<td>Worker</td>
+</tr>
+<tr>
+<td>Later <code>on_config()</code> calls</td>
+<td>Worker</td>
+</tr>
+<tr>
+<td><code>on_start()</code>, <code>on_stop()</code></td>
+<td>Whoever calls <code>start()</code> or <code>stop()</code>: the main thread at engine start and stop, the web server thread for <code>POST /api/strategies/:id/control</code>, the worker for a loss-limit stop and for an MD auto-pause or resume</td>
+</tr>
+<tr>
+<td>The synthetic reject from <code>submit_order()</code></td>
+<td>The thread that called <code>submit_order()</code>, synchronously</td>
+</tr>
+</tbody>
+</table>
+<p>State that only callbacks touch needs no locks. <code>on_start</code> and <code>on_stop</code> are the exception: they can run on
+a thread that is not the worker while the worker is dispatching. The shipped plugins call
+<code>cancel_all_orders()</code> from <code>on_stop</code>, which walks the order map the worker owns. Called from the REST thread
+that is a data race. If you stop through the API, keep <code>on_stop</code> to atomics and queue publishes.</p>
+<p>Callbacks run with no <code>try</code> or <code>catch</code> around them. An exception that leaves one reaches the worker's
+<code>run()</code> loop and ends the process through <code>std::terminate</code>. There is no crash isolation either: the plugin
+shares the engine's address space.</p>
+<h3 id="callbacks-arrive-while-stopped">Callbacks arrive while stopped<a class="headerlink" href="#callbacks-arrive-while-stopped" title="Permanent link">&para;</a></h3>
+<p><code>stop()</code> clears <code>is_running()</code>. It does not stop dispatch. A stopped, paused or halted strategy still
+receives every quote, trade and order event. Check <code>is_running()</code> before you act on market data, as
+MarketMaker and OrderStacker do. Fills still book into positions while stopped, and a <code>PUT</code> config still
+reaches <code>on_config()</code>.</p>
+<h2 id="callbacks">Callbacks<a class="headerlink" href="#callbacks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Callback</th>
+<th>Fires when</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on_trade(TradeEvent)</code></td>
+<td>A subscribed <code>TRADE</code> print</td>
+<td>Also updates the instrument's mark price before you see it</td>
+</tr>
+<tr>
+<td><code>on_quote(QuoteEvent)</code></td>
+<td>A <code>QUOTE</code> update, or the top of a subscribed level 2 or MBO book changes</td>
+<td>The manager builds quotes from the book, so a <code>LEVEL2</code> subscription alone yields them. A book side with no quantity has <code>NULL_PRICE</code></td>
+</tr>
+<tr>
+<td><code>on_order_book(instrument, OrderBookL2&amp;)</code></td>
+<td>A subscribed level 2 book changed</td>
+<td>Every strategy gets every subscribed book: check the name. The reference is valid only inside the call</td>
+</tr>
+<tr>
+<td><code>on_order_book_l3(instrument, OrderBookL3&amp;)</code></td>
+<td>An <code>MBO</code> book is whole after an exchange event</td>
+<td>Neither built-in broker carries MBO. See <a href="#queue-position-and-mbo">Queue position</a></td>
+</tr>
+<tr>
+<td><code>on_instrument_definition(event)</code></td>
+<td>A broker publishes tick size, multiplier and quantity limits</td>
+<td>Position and risk accounting apply the multiplier whether or not you do</td>
+</tr>
+<tr>
+<td><code>on_instrument_status(event)</code></td>
+<td>An instrument opened, halted or closed</td>
+<td>Nothing is pulled on your behalf. Neither built-in broker publishes it</td>
+</tr>
+<tr>
+<td><code>on_ack</code>, <code>on_reject</code>, <code>on_cancel</code></td>
+<td>An owned order event</td>
+<td>The base has already updated the order map</td>
+</tr>
+<tr>
+<td><code>on_fill</code></td>
+<td>An owned fill, after the position was booked</td>
+<td><code>event.scope</code> is <code>ORDER</code> for a multi-leg order's own fill</td>
+</tr>
+<tr>
+<td><code>on_leg_fill</code></td>
+<td>One leg of a multi-leg fill</td>
+<td>Position already booked. The event's instrument, side, price and quantity are the leg's</td>
+</tr>
+</tbody>
+</table>
+<p>The base filters ack, fill, reject and cancel by <a href="#ownership-and-client-order-ids">ownership</a> before your
+hook runs, so a hook only ever sees its own orders. The raw <code>on_order_ack</code> and friends are public
+overrides: do not override them without calling the base, or you lose the filtering and the position
+booking.</p>
+<h2 id="subscriptions">Subscriptions<a class="headerlink" href="#subscriptions" title="Permanent link">&para;</a></h2>
+<p><code>get_subscriptions()</code> returns one <code>SubscriptionRequest(broker, type, instruments, depth)</code> per broker and kind
+of data. The manager reads it once, in <code>start()</code>, and reads it again at stop to unsubscribe. Changing what it
+returns in between changes nothing for the broker, and the unsubscribe at stop then names the new list while
+the old one stays subscribed.</p>
+<table>
+<thead>
+<tr>
+<th><code>SubscriptionType</code></th>
+<th>Delivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TRADE</code></td>
+<td><code>on_trade</code></td>
+</tr>
+<tr>
+<td><code>QUOTE</code></td>
+<td><code>on_quote</code> from the broker's own top-of-book feed (Coinbase ticker, Hyperliquid bbo)</td>
+</tr>
+<tr>
+<td><code>LEVEL2</code>, <code>ORDER_BOOK</code></td>
+<td><code>on_order_book</code>, and <code>on_quote</code> from the top of the book</td>
+</tr>
+<tr>
+<td><code>MBO</code></td>
+<td><code>on_order_book_l3</code>, and <code>on_quote</code> unless a level 2 book already gives them</td>
+</tr>
+</tbody>
+</table>
+<p>Subscribing both <code>QUOTE</code> and <code>LEVEL2</code> for one instrument gives you two quote streams. The manager keeps a
+holder count per broker, type and instrument, so two strategies asking for the same thing cost the broker one
+request. A broker the engine did not build logs <code>no &lt;broker&gt; broker was built</code> and the request is dropped.</p>
+<div class="admonition warning">
+<p class="admonition-title">Instrument and broker are fixed at start</p>
+<p>MarketMaker lets a <code>PUT</code> change <code>instrument</code> and <code>broker</code> and rebuilds nothing, so it keeps trading the
+new name on a feed it never subscribed. OrderStacker logs a warning and keeps the old pair. Treat both
+as start-time parameters.</p>
+</div>
+<h2 id="placing-orders">Placing orders<a class="headerlink" href="#placing-orders" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">refusal</span><span class="p">;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">submit_order</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span><span class="w"> </span><span class="n">BrokerId</span><span class="o">::</span><span class="n">COINBASE</span><span class="p">,</span><span class="w"> </span><span class="n">Side</span><span class="o">::</span><span class="n">BUY</span><span class="p">,</span><span class="w"> </span><span class="n">to_qty_t</span><span class="p">(</span><span class="mf">0.01</span><span class="p">),</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">                       </span><span class="n">OrderType</span><span class="o">::</span><span class="n">LIMIT</span><span class="p">,</span><span class="w"> </span><span class="n">to_price_t</span><span class="p">(</span><span class="mf">60000.0</span><span class="p">),</span><span class="w"> </span><span class="n">TimeInForce</span><span class="o">::</span><span class="n">GTC</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">                       </span><span class="cm">/*post_only=*/</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">refusal</span><span class="p">);</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* refused before it left the engine, reason in `refusal` */</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>submit_order(instrument, broker, side, qty, type, price, tif, post_only, &amp;refusal)</code></td>
+<td>Returns the client order id, or an empty string when refused. The defaults are <code>NULL_PRICE</code>, <code>FOK</code> and <code>post_only = true</code>, so pass the time in force and flag you mean</td>
+</tr>
+<tr>
+<td><code>modify_order(client_id, new_price, new_qty, new_stop = NULL_PRICE)</code></td>
+<td>Sets the order to <code>PENDING_MODIFY</code> and publishes the modify. It needs the broker's order id, so wait for the ack first</td>
+</tr>
+<tr>
+<td><code>cancel_order(order_id, client_id)</code></td>
+<td>Publishes a cancel addressed to the order's broker</td>
+</tr>
+<tr>
+<td><code>cancel_all_orders()</code></td>
+<td>Cancels each order that is open or pending a modify and already has a broker id. An order still waiting for its first ack is skipped</td>
+</tr>
+<tr>
+<td><code>close_all_positions()</code></td>
+<td>Cancels everything, then sends one aggressive IOC limit per open position, 10% through the mark price. Skips the risk manager</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Refusals.</strong> <code>submit_order()</code> refuses in two places, in this order. The risk manager (<code>Strategy halted</code>, a
+position, order-value or rate limit) and the broker status registry (<code>Broker order connector disabled</code> or
+<code>disconnected</code>). On a refusal it builds an <code>OrderRejectEvent</code> and calls <code>on_order_reject()</code> on you
+synchronously, from inside <code>submit_order()</code>, then returns an empty string. That reject has no broker order id
+and the order is not added to the order map. If your reject handler looks the order up by client id it finds
+nothing: OrderStacker inserts its own record only after <code>submit_order()</code> returns for exactly this reason.</p>
+<p><strong>What skips risk.</strong> Only <code>submit_order()</code> calls the risk manager. <code>modify_order()</code>, <code>cancel_order()</code> and
+<code>close_all_positions()</code> do not, so a modify can raise the quantity past a limit. The position check also
+looks at the filled position, not at working orders.</p>
+<p><strong>Post-only.</strong> <code>submit_order()</code> clears <code>post_only</code> for CME and ICE orders, which have no such instruction.</p>
+<p><strong>Rejected amendments.</strong> A reject for a modify or cancel marks the base's copy of the order <code>REJECTED</code>, even
+though the venue left it resting. <code>REJECTED</code> counts as done, so <code>get_open_orders()</code> and <code>cancel_all_orders()</code>
+no longer see it and <code>prune_done_orders()</code> removes it. Track your own order state if you amend, as
+MarketMaker's quote slots do.</p>
+<p><strong>Close-out limits.</strong> <code>close_all_positions()</code> finds each instrument's broker from the orders this run placed.
+A position restored from the position store with no order since the restart has no broker on record, logs
+<code>no broker mapping known</code> and is not closed.</p>
+<h3 id="ownership-and-client-order-ids">Ownership and client order ids<a class="headerlink" href="#ownership-and-client-order-ids" title="Permanent link">&para;</a></h3>
+<p>Every broker event goes to every strategy, so <code>StrategyBase</code> decides which are yours from the client order
+id. <code>generate_order_id()</code> returns <code>&lt;name&gt;_&lt;timestamp ns&gt;</code>, and <code>owns_client_order_id()</code> accepts an id that
+starts with <code>&lt;name&gt;_</code>. An order id you already track counts as yours. For a follow-up event that has no
+client id (Coinbase sends some), the broker order id recorded at ack time decides.</p>
+<ul>
+<li>If you override <code>generate_order_id()</code>, override <code>owns_client_order_id()</code> to match, or your own fills are
+  ignored and your position never moves. OrderStacker does this to add a counter, because two orders placed
+  in the same clock tick would otherwise share an id.</li>
+<li>Keep names from being <code>&lt;name&gt;_</code> prefixes of one another. <code>MM</code> and <code>MM_Fast</code> collide.</li>
+<li>The order map only holds orders from this run. After a reconnect or restart a broker that restates its
+  working orders gets them adopted when the prefix matches. Nothing cancels them for you.</li>
+</ul>
+<h3 id="queue-position-and-mbo">Queue position and MBO<a class="headerlink" href="#queue-position-and-mbo" title="Permanent link">&para;</a></h3>
+<p>With an <code>MBO</code> subscription, <code>get_queue_position(book, client_order_id)</code> returns how many orders and how much
+quantity sit ahead of one of your resting orders. It answers nothing until the order is acked and shows on
+the feed. Coinbase and Hyperliquid have no MBO feed: both log <code>MBO subscription ignored</code>, so the call never
+returns a position with the built-in brokers.</p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
+<p>A strategy's parameters come from the <code>parameters</code> object of its <code>&lt;name&gt;.config.json</code>. The file is matched to
+the plugin by its <code>name</code> field, not its file name. Format and risk keys are on
+<a href="../configuration/#strategy-config-files">Configuration</a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MyStrategy"</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"instrument"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BTC-USD"</span><span class="p">,</span><span class="w"> </span><span class="nt">"broker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"COINBASE"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.001</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">"risk_limits"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"max_position_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_order_value"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_orders_per_second"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>get_parameter&lt;T&gt;(key, default)</code> returns the default when the key is missing and also when the value has the
+wrong JSON type, with no warning. A string where a number belongs reads as the default.</p>
+<p>Parameters can change two ways:</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Applies</th>
+<th>Persists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edit the file</td>
+<td>At the next start. Nothing watches the file</td>
+<td>Yes, it is the file</td>
+</tr>
+<tr>
+<td><code>PUT /api/strategies/:id/config</code></td>
+<td>Immediately, through <code>on_config()</code> on the worker</td>
+<td>Yes, when a <code>*.config.json</code> with a matching <code>name</code> exists. The <code>parameters</code> block is replaced and the file is rewritten. With no file the change lasts until restart</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="../web-api/#parameters">REST API</a>. A <code>PUT</code> replaces the whole object. <code>config_params_</code> becomes the
+new body, so a key you leave out reverts to its default on the next <code>get_parameter</code> call. Send every key.
+Risk limits changed through <code>PUT /api/strategies/:id/risk</code> are memory only. They are not written back.</p>
+<p>A config update reaches <code>on_config()</code> whether or not the strategy runs. If your <code>on_config</code> acts on the
+change, give a stopped strategy the same treatment your market data handler does, as OrderStacker does when
+it pulls its ladder before reconciling.</p>
+<p>Halts and loss limits live in the risk manager, not in the strategy. A manual halt leaves the strategy
+running and getting callbacks, and only its new orders fail. A loss-limit breach also closes its positions
+and stops it. See <a href="../positions-pnl-risk/">Positions, PnL and risk</a>.</p>
+<h2 id="exporting-the-plugin">Exporting the plugin<a class="headerlink" href="#exporting-the-plugin" title="Permanent link">&para;</a></h2>
+<p>End the translation unit with <code>SLICK_TRADER_EXPORT_STRATEGY(MyStrategy)</code>
+(<a href="https://github.com/SlickQuant/slick-trader/blob/master/include/slick-trader/strategy/strategy_export.hpp"><code>strategy_export.hpp</code></a>).
+It defines these <code>extern "C"</code> symbols:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_strategy_api_version()</code></td>
+<td>The <code>STRATEGY_API_VERSION</code> the plugin was built against</td>
+</tr>
+<tr>
+<td><code>create_strategy()</code></td>
+<td><code>new MyStrategy()</code></td>
+</tr>
+<tr>
+<td><code>destroy_strategy(IStrategy*)</code></td>
+<td><code>delete</code>, so the object is freed by the module that allocated it</td>
+</tr>
+<tr>
+<td><code>get_strategy_name()</code>, <code>get_strategy_version()</code></td>
+<td>Read from a function-local static instance, for the load log line</td>
+</tr>
+<tr>
+<td><code>set_logger_instance(Logger*)</code></td>
+<td>Points the plugin's logger at the host's</td>
+</tr>
+<tr>
+<td><code>set_broker_status_registry(BrokerStatusRegistry*)</code></td>
+<td>Points the plugin's registry at the host's</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/src/core/strategy_loader.cpp"><code>StrategyLoader::load()</code></a>
+requires <code>create_strategy</code> and <code>destroy_strategy</code> and fails with <code>Library missing required functions</code>
+without them. It then checks the version.</p>
+<h3 id="the-api-version-check">The API version check<a class="headerlink" href="#the-api-version-check" title="Permanent link">&para;</a></h3>
+<p><code>STRATEGY_API_VERSION</code> is 2. It covers the layouts the plugin and host share: <code>IStrategy</code>, <code>StrategyBase</code>
+and <code>BrokerStatus</code>. Anyone changing one of them raises the number. A plugin that reports another version
+is refused with <code>built against strategy API version N; this host takes version 2. Rebuild it against this
+slick-trader</code>. A plugin with no <code>get_strategy_api_version</code> reads as version 0 and gets the older "built
+before plugins named their API version" message. Rebuild plugins with the engine.</p>
+<p>The interface also passes <code>std::vector</code>, <code>std::string</code> and <code>nlohmann::json</code> objects across the boundary.
+Build the plugin with the engine's compiler, standard library and, on Windows, the same CRT setting.</p>
+<h3 id="why-the-logger-and-registry-are-injected">Why the logger and registry are injected<a class="headerlink" href="#why-the-logger-and-registry-are-injected" title="Permanent link">&para;</a></h3>
+<p>A plugin links <code>slick-trader-core</code> statically, so it owns private copies of the host's singletons. Left alone,
+its <code>Logger</code> is uninitialised and its <code>BrokerStatusRegistry</code> is all false that nothing writes. The loader
+calls <code>set_logger_instance</code> and <code>set_broker_status_registry</code> with the host's instances before
+<code>create_strategy()</code>. The registry matters most: <code>submit_order()</code> asks it whether the broker's order
+connector is up, so without the injection every order is refused as <code>Broker order connector disconnected</code>
+while orders from inside the host still work. A plugin that lacks the registry export loads, with a warning
+that it will place no orders. If you hand-write the exports, write both.</p>
+<p>Any other process-wide state in <code>slick-trader-core</code> has the same problem. Do not reach for one.</p>
+<h3 id="the-constructor-runs-three-times">The constructor runs three times<a class="headerlink" href="#the-constructor-runs-three-times" title="Permanent link">&para;</a></h3>
+<p>The macro default-constructs your class for <code>create_strategy()</code> and in two function-local statics, one each in
+<code>get_strategy_name()</code> and <code>get_strategy_version()</code>. Those two statics live until the process exits. So the
+constructor must not log, must not throw, must not open files or start threads and must be cheap. A throw
+there escapes an <code>extern "C"</code> function the loader calls without a <code>try</code>. OrderStacker's constructor carries
+a comment saying so. Do real setup in <code>on_initialize()</code> or <code>on_start()</code>.</p>
+<p><code>name()</code> must be constant. The loader reads it from a different instance than the one that runs, and the
+risk limits, config and order ids are all keyed by it.</p>
+<h2 id="building-the-plugin">Building the plugin<a class="headerlink" href="#building-the-plugin" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/strategies/CMakeLists.txt"><code>slick_trader_add_strategy()</code></a>
+builds a <code>SHARED</code> library linked against <code>slick-trader-core</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">slick_trader_add_strategy</span><span class="p">(</span><span class="s">my_strategy</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="s">SOURCES</span><span class="w"> </span><span class="s">my_strategy.cpp</span><span class="w"> </span><span class="s">my_helper.cpp</span><span class="w">   </span><span class="c"># default: &lt;name&gt;.cpp</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="s">LINK</span><span class="w">    </span><span class="s">slick::stacker</span><span class="p">)</span><span class="w">                 </span><span class="c"># optional extra targets</span>
+</code></pre></div>
+<p>It sets an empty <code>PREFIX</code> and the output directory <code>${CMAKE_BINARY_DIR}/strategies</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>my_strategy.dll</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>my_strategy.so</code> (no <code>lib</code> prefix)</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>my_strategy.dylib</code></td>
+</tr>
+</tbody>
+</table>
+<p>Multi-config generators (Visual Studio, Xcode) add the configuration name: <code>build/strategies/Debug/</code>.
+Single-config generators write straight to <code>build/strategies/</code>. Point <code>strategies.strategy_plugins_folder</code> at
+the one you built. The sample config uses <code>build/strategies/Debug</code>.</p>
+<p><code>slick-trader-core</code> is a static library that is not exported or installed as a CMake package. Out-of-repo
+plugins therefore have nothing to <code>find_package</code>. Add the plugin to <code>strategies/CMakeLists.txt</code> or
+<code>add_subdirectory</code> it from the engine's build. A dependency only the plugin needs belongs in that file, not
+the root <code>CMakeLists.txt</code>, so it stays out of <code>-DSLICK_TRADER_BUILD_STRATEGIES=OFF</code> builds.</p>
+<p>The CMake options <code>SLICK_TRADER_ENABLE_LUA_STRATEGY</code> and <code>SLICK_TRADER_ENABLE_PYTHON_STRATEGY</code> define macros
+that no source file reads. Script strategies do not exist.</p>
+<h2 id="loading-and-what-hot-loadable-means">Loading and what hot-loadable means<a class="headerlink" href="#loading-and-what-hot-loadable-means" title="Permanent link">&para;</a></h2>
+<p>Plugins load once, during <code>TradingEngine::initialize</code>. Nothing rescans the folder or swaps a rebuilt binary
+into a running engine. The library handle is never released: the loader's deleter destroys the object and
+leaves the library mapped until the process exits. To run a new build, restart the engine.</p>
+<p>What does change live is parameters, through <code>PUT /api/strategies/:id/config</code>, and the running state
+through <code>POST /api/strategies/:id/control</code> (<a href="../web-api/#control">REST API</a>).</p>
+<p>Plugin and config problems appear in the log:</p>
+<table>
+<thead>
+<tr>
+<th>Log line</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No config find for strategy &lt;name&gt;</code></td>
+<td>No <code>*.config.json</code> has <code>"name": "&lt;name&gt;"</code>. The strategy loads with empty parameters and the no-file risk limits</td>
+</tr>
+<tr>
+<td><code>Failed to load plugin: &lt;file&gt;</code> and <code>Error: ...</code></td>
+<td>The library did not open, a symbol is missing or the API version differs</td>
+</tr>
+<tr>
+<td><code>Strategy &lt;name&gt; is disabled in config, skipping</code></td>
+<td><code>"enabled": false</code></td>
+</tr>
+<tr>
+<td><code>Failed to parse strategy config file</code></td>
+<td>The JSON is malformed, or a risk key has the wrong type. The whole file is skipped</td>
+</tr>
+</tbody>
+</table>
+<p>Two plugins with the same <code>name()</code> share a map slot: the later one replaces the first for REST control and
+config lookups while both keep receiving events.</p>
+<h2 id="testing-a-strategy">Testing a strategy<a class="headerlink" href="#testing-a-strategy" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/tests/strategy_manager_fixture.hpp"><code>StrategyManagerFixture</code></a>
+builds a manager with every queue it needs and no worker thread, so a test pushes events through
+<code>manager_.process_event()</code> and reads orders off the order queue. <code>test_market_maker_quote_slots.cpp</code>
+includes <code>strategies/market_maker.cpp</code> directly, since a plugin has no header, and drives it through the
+public <code>IStrategy</code> interface. <a href="https://github.com/SlickQuant/slick-trader/blob/master/tests/probe_plugin.cpp"><code>probe_plugin.cpp</code></a>
+is a minimal real plugin used to test the loader and the injection. See <a href="../testing/">Testing</a>.</p>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../strategies-reference/">Strategy reference</a>: the two example strategies and their parameters</li>
+<li><a href="../order-lifecycle/">Order lifecycle</a>: what happens to an order after <code>submit_order()</code></li>
+<li><a href="../positions-pnl-risk/">Positions, PnL and risk</a>: limits, halts and auto-pause</li>
+<li><a href="../web-api/#strategies">REST API</a>: the strategy routes</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SlickQuant/slick-trader" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

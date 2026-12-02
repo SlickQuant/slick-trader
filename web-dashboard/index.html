@@ -1,0 +1,2366 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard">
+      
+      
+      
+        <link rel="canonical" href="https://slickquant.github.io/slick-trader/web-dashboard/">
+      
+      
+        <link rel="prev" href="../web-websocket/">
+      
+      
+        <link rel="next" href="../simulator/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Web dashboard - Slick Trader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#web-dashboard" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Slick Trader" class="md-header__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Slick Trader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Web dashboard
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Slick Trader" class="md-nav__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Slick Trader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Order lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../market-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../positions-pnl-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brokers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-only-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows-only parts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-main-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The main window
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The main window">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-and-dashboards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows and dashboards
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workspaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workspaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool windows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tool windows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ladder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ladder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ticket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ticket
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#positions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P&amp;L
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instruments-and-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruments and streams
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frontend-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frontend architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Frontend architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-bus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File map
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating-the-vendored-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating the vendored libraries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webassembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebAssembly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and test
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build and test
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://slickquant.github.io/slick-trader/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-only-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows-only parts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-main-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The main window
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The main window">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-and-dashboards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows and dashboards
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workspaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workspaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool windows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tool windows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ladder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ladder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ticket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ticket
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#positions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P&amp;L
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instruments-and-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruments and streams
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frontend-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frontend architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Frontend architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-bus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File map
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating-the-vendored-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating the vendored libraries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webassembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebAssembly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SlickQuant/slick-trader/edit/master/docs/web-dashboard.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="web-dashboard">Web dashboard<a class="headerlink" href="#web-dashboard" title="Permanent link">&para;</a></h1>
+<p>The engine serves a browser dashboard from <code>web/static/</code>. It shows brokers, strategies and P&amp;L in a main
+window and opens each tool (ladder, ticket, orders, fills, positions, P&amp;L, log) in a popup window of its
+own. It is plain ES modules with no build step, talking to the engine over the <a href="../web-api/">REST API</a> and
+<a href="../web-websocket/">WebSocket</a>. Everything it does you can also do with <code>curl</code>.</p>
+<p>Open <code>http://localhost:&lt;web_server_port&gt;</code>. The port is <code>3000</code> in the example config and <code>8080</code> when the
+key is missing.</p>
+<h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
+<p>The dashboard is part of the <code>web_service</code> block of the engine config. The server is on unless
+<code>"enabled": false</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Turns the web service off. The Simulator link goes with it</td>
+</tr>
+<tr>
+<td><code>web_server_port</code></td>
+<td>integer</td>
+<td><code>8080</code></td>
+<td>The example config uses <code>3000</code></td>
+</tr>
+<tr>
+<td><code>web_server_static_path</code></td>
+<td>string</td>
+<td><code>web/static</code></td>
+<td>Relative to the working directory, so run the engine from the install directory</td>
+</tr>
+<tr>
+<td><code>web_server_cors</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>The three <code>Access-Control-*</code> headers, see <a href="../web-api/#cors-and-unhandled-methods">REST API</a></td>
+</tr>
+<tr>
+<td><code>web_server_ladder_release_ms</code></td>
+<td>integer</td>
+<td><code>5000</code></td>
+<td>Grace before an instrument no ladder shows is released at its broker</td>
+</tr>
+<tr>
+<td><code>web_server_workspaces_file</code></td>
+<td>string</td>
+<td><code>state/workspaces.json</code></td>
+<td>Saved window layouts, written on every change</td>
+</tr>
+<tr>
+<td><code>web_server_allow_popups</code></td>
+<td>object</td>
+<td>off</td>
+<td><code>{"ip", "port"}</code>, Windows only, see below</td>
+</tr>
+<tr>
+<td><code>web_server_secure_origin</code></td>
+<td>object</td>
+<td>off</td>
+<td>The same shape, Windows only</td>
+</tr>
+<tr>
+<td><code>ladder_config</code></td>
+<td>object</td>
+<td><code>{"default_qty":0.01,"per_instrument":{}}</code></td>
+<td>Default order sizes. See below</td>
+</tr>
+<tr>
+<td><code>config_queue_size</code>, <code>config_control_size</code></td>
+<td>integer</td>
+<td><code>65536</code>, <code>4096</code></td>
+<td>The event bus producer that carries parameter updates and ladder holds</td>
+</tr>
+</tbody>
+</table>
+<p><code>ladder_config</code> holds <code>default_qty</code> and, per instrument, <code>default_qty</code> and <code>default_broker_id</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">"ladder_config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"default_qty"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"per_instrument"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"BTC-USD"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"default_qty"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.001</span><span class="p">,</span><span class="w"> </span><span class="nt">"default_broker_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}</span>
+</code></pre></div>
+<p>An order's quantity starts at the instrument's <code>default_qty</code>, else the smallest order its broker takes,
+else the top-level <code>default_qty</code>. <code>default_broker_id</code> picks the broker the Ticket offers first. The
+dashboard rewrites this object whenever you type a new quantity on a ladder, but only in memory.
+Keep what you want to survive a restart in the config file.</p>
+<div class="admonition note">
+<p class="admonition-title">MANUAL needs the strategies block</p>
+<p>Every order from the dashboard is booked to the built-in <code>MANUAL</code> strategy, and the engine registers
+it while loading strategies. With <code>strategies.enabled</code> false there is no MANUAL: the ladders list
+nothing and orders answer 404. See <a href="../strategies-reference/">Strategy reference</a>.</p>
+</div>
+<p>A release package ships the dashboard under <code>web/static/</code>, next to <code>config/config_example.json</code>. The server
+reads each file from disk per request and tells the browser not to cache it, so a page reloaded after an
+engine update runs the new scripts.</p>
+<h3 id="windows-only-parts">Windows-only parts<a class="headerlink" href="#windows-only-parts" title="Permanent link">&para;</a></h3>
+<p>Four things only work on Windows, and only for the browsers Edge and Chrome.</p>
+<p><strong>Popups policy.</strong> A browser lets one click open one popup, unless the site may open popups, and a
+workspace opens several windows at once. <code>web_server_allow_popups</code> has the engine add the dashboard's
+origin to the browser's <code>PopupsAllowedForUrls</code> policy:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">"web_server_allow_popups"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"ip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.1.20"</span><span class="p">,</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">3000</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><code>ip</code> defaults to <code>localhost</code> and <code>port</code> to the server's. Use the address you type in the browser. The
+engine writes <code>http://&lt;ip&gt;:&lt;port&gt;</code> under <code>HKCU\Software\Policies\Microsoft\Edge\PopupsAllowedForUrls</code> and
+the same key under <code>Google\Chrome</code>, as the next free numbered value, and logs whether it added or found
+it. The browser applies it on restart, or on Reload policies at <code>edge://policy</code>. The engine never
+removes an entry, so delete it by hand if you stop wanting it. An invalid value is a warning and nothing
+is written. On another OS the same setting only logs that policies live in the Windows registry.</p>
+<p>Without it, each click opens one window and a start with no click opens none, so a workspace opens its
+first window and a dialog lets you open the rest, one per click. Allowing popups for the host in the
+browser's settings does the same by hand.</p>
+<p><strong>Secure origin policy.</strong> Placing a window on another screen takes the Window Management API, which a
+browser gives only to a secure origin: https, or http on localhost. Over <code>http://&lt;ip&gt;</code> a workspace's
+windows all open on the main window's screen. <code>web_server_secure_origin</code> takes the same
+<code>{"ip", "port"}</code> and lists the origin in <code>OverrideSecurityRestrictionsOnInsecureOrigin</code>, which is what
+the "Insecure origins treated as secure" flag sets. The flags page does not show policies, so the flag
+stays Disabled there. <code>edge://policy</code> lists it, and <code>isSecureContext</code> in the DevTools console reads
+<code>true</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Treating http as secure</p>
+<p>The policy hands the browser's window APIs to plain http, which anyone on the network path can rewrite.
+Set it only for an address on a network you trust.</p>
+</div>
+<p><strong>The helper script.</strong> When the browser runs on another Windows PC than the engine, run
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/scripts/slick-trader-web.bat"><code>scripts/slick-trader-web.bat</code></a>
+there, as the user who trades. It is a batch file that hands the rest of itself to PowerShell.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>slick-trader-web.bat                              asks for the address and port
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>slick-trader-web.bat 192.168.1.20 3000 chrome     port 3000 and Edge unless given
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>slick-trader-web.bat remove 192.168.1.20 3000     undoes it
+</code></pre></div>
+<p>It lists <code>http://&lt;host&gt;:&lt;port&gt;</code> in both policies of both browsers, then adds Desktop and Start menu
+shortcuts that open the dashboard as an app (no tabs or address bar), through a small helper exe it
+builds into <code>%LOCALAPPDATA%\SlickTrader</code>. Restart the browser, or reload policies, afterwards. <code>remove</code>
+takes the entries and shortcuts out again, and the helper with the last one. On the engine's own PC the
+two config keys do the policy part, and you can run the script with <code>localhost</code> for the shortcut.</p>
+<p><strong>The app helper.</strong> <code>slick-trader-app.exe</code> opens each dashboard at <code>/app/&lt;token&gt;/</code> (the server redirects
+that path to <code>/?grouped</code>) and watches the foreground window from outside the browser. When any window of
+that dashboard comes to the front, by title bar, taskbar or Alt+Tab, the others go right under it, without
+taking focus. Each launch is a dashboard of its own. Opened any other way, the page does the same on the
+first click or key in a window, because a page may raise windows only then. That relies on how Chrome
+and Edge treat windows opened by name, and was checked in Edge.</p>
+<div class="admonition note">
+<p class="admonition-title">Browser chrome you cannot remove</p>
+<p>Chrome and Edge show a thin read-only address strip on a popup, and no page can remove it. Starting
+the main window as an app (<code>msedge --app=http://&lt;host&gt;:3000</code>, or <code>chrome --app=...</code>) drops its own
+address bar and tabs. Skip <code>--kiosk</code>, which locks the main window to full screen.</p>
+</div>
+<h2 id="the-main-window">The main window<a class="headerlink" href="#the-main-window" title="Permanent link">&para;</a></h2>
+<p>A toolbar on top, then four panels.</p>
+<ul>
+<li><strong>Toolbar.</strong> The name and the engine's version (read from <code>/api/health</code>), a button for each tool, the
+  Workspaces menu and a connection indicator. The Log button carries a red count of errors logged
+  while the Log window was closed.</li>
+<li><strong>Venues.</strong> Each broker's market data and order connection, live: a dot, and <code>(off)</code> or
+  <code>(disconnected)</code> after the name. It reads <code>/api/brokers</code> and <code>broker_status</code> messages.</li>
+<li><strong>Simulator.</strong> Only in the <code>Sim</code> environment, see <a href="../simulator/#the-simulator-panel">Simulator</a>.</li>
+<li><strong>P&amp;L totals.</strong> Total, realized and unrealized, summed over strategies. Refreshed every 5 s and on
+  each <code>pnl_update</code>.</li>
+<li><strong>Strategies.</strong> Each strategy's status (a halted or paused one shows the first part of its reason, with
+  the full text as the tooltip), realized, unrealized and total P&amp;L, and three buttons. The play
+  button starts it, the stop button stops it, and the gear opens its parameters as JSON, which Save sends to
+  <code>PUT /api/strategies/:id/config</code>. The saved parameters are applied on the strategy's own thread
+  and written back to its <code>.config.json</code>. MANUAL always runs and has no buttons. A halt or pause shows
+  within 5 s, since status is polled and not pushed.</li>
+</ul>
+<p>Off production, an amber bar across the top of every window names the environment, and the window's
+title starts with it (<code>[Sim] Ladder</code>). The environment is the config's top-level <code>environment</code>, or
+<code>Live Sim</code> or <code>Historical Sim</code> once slick-sim's feeds are known. Anything but <code>Production</code> or <code>Prod</code>
+in any case is not production, so a misspelling shows the bar rather than hiding it.</p>
+<p>Each tool window remembers its size and position, per window name, in the browser's <code>localStorage</code>.</p>
+<h3 id="windows-and-dashboards">Windows and dashboards<a class="headerlink" href="#windows-and-dashboards" title="Permanent link">&para;</a></h3>
+<p>The toolbar buttons open tools as popups, with no tabs, menus or bookmark bar. A ladder button opens a new
+ladder each click (up to 64). The other buttons focus their window if it is open. Closing the main window
+closes the tool windows it opened, and reloading it keeps them.</p>
+<p>Each main window is a dashboard of its own. Two open on one host, in tabs or windows, keep their tool
+windows and their logs apart, and a workspace saves and replaces only its own dashboard's windows. The
+saved workspaces live in the engine, so every dashboard shares them. If a main window dies without
+closing, as in a crash, its tool windows belong to no dashboard any more and have to be closed by hand.</p>
+<h2 id="workspaces">Workspaces<a class="headerlink" href="#workspaces" title="Permanent link">&para;</a></h2>
+<p>A workspace is a named set of tool windows with each one's position, size and what it shows: a ladder's
+instrument and settings, for instance. The Workspaces menu in the toolbar works on them.</p>
+<ul>
+<li><strong>Open.</strong> Pick one. The open tool windows close and the workspace's own open where they were. The
+  workspace is re-read from the engine first, since another browser may have saved it.</li>
+<li><strong>Save to.</strong> Writes the open windows to the current workspace.</li>
+<li><strong>Save as.</strong> A new name, or an existing one once you confirm.</li>
+<li><strong>Delete.</strong> Any workspace but <code>Default</code>, after a confirm. Its windows stay open, now under Default.</li>
+<li><strong>At start.</strong> If no tool window answers when the main window starts, it opens the last used
+  workspace. Reloading the main window alone changes nothing.</li>
+</ul>
+<p><code>Default</code> always exists and cannot be deleted. Names are trimmed, so <code>"Morning "</code> is <code>Morning</code>. The main
+window is not part of a workspace, because a page cannot move a window the user opened. A workspace's
+tool that the dashboard no longer has is skipped, and the log says which.</p>
+<p>Each window opens inside one screen, moved and shrunk to fit, and one saved on a screen that has since
+gone (after undocking, say) opens on the main window's. Chrome and Edge keep popups on the main window's
+screen unless the site may manage windows. Opening a workspace with a window on another screen asks for
+that permission. A start does not ask, because the browser refuses a request with no click behind it.
+That needs a secure origin, see <a href="#windows-only-parts">Windows-only parts</a>.</p>
+<p>The file format and limits are under <a href="../web-api/#workspaces">REST API</a>.</p>
+<h2 id="tool-windows">Tool windows<a class="headerlink" href="#tool-windows" title="Permanent link">&para;</a></h2>
+<h3 id="ladder">Ladder<a class="headerlink" href="#ladder" title="Permanent link">&para;</a></h3>
+<p>A price ladder for one instrument, drawn on a canvas by the vendored
+<a href="https://github.com/SlickQuant/slick-ladder">slick-ladder</a> library. Click a level to trade it.</p>
+<p>The instrument box is a searchable dropdown: type to filter (any case), arrow keys and Enter to pick,
+Escape to close. It shows the first 200 matches and says how many more there are. A new ladder opens
+with nothing picked. A reloaded one, or one a workspace opened, comes back on its instrument.
+What it lists is described in <a href="#instruments-and-streams">Instruments and streams</a>.</p>
+<p><strong>Columns.</strong> Work, Bid, Price, Ask and LTQ, under a header row. The tick is the one the broker defined.
+Without one the ladder falls back to a small table (<code>ES</code> and <code>NQ</code> 0.25) and then 0.01.</p>
+<ul>
+<li><strong>Work</strong> shows MANUAL's resting orders on that row, as the quantity left and the number of orders,
+  <code>0.65 (2)</code>, green for buys and red for sells. It follows acks, modifies, fills and cancels, and comes
+  back after a reload because the window reads <code>/api/orders</code> on connect. Other strategies' orders do not
+  show. An order stays until its broker says it is cancelled.</li>
+<li><strong>LTQ</strong> shows the last trade's quantity at its price: green when a buyer lifted the offer, red when a
+  seller hit the bid, white when the venue did not say.</li>
+</ul>
+<p><strong>Trading.</strong> A left click in the Bid column buys at that row's price, a left click in the Ask column
+sells at it, both as limit orders. The Price and LTQ columns do nothing. The quantity starts at the
+instrument's default, described under <a href="#setup">Setup</a>, and a quantity you type becomes that instrument's
+default. Until the ladder config loads the quantity box is disabled and clicks send nothing, and a
+click on an instrument with no known broker is refused with a message.</p>
+<p>With Confirm orders on (the default) a click opens a dialog first:</p>
+<ul>
+<li>It shows the side, quantity, instrument and price, and <code>Limit</code> or <code>Market</code> with the time in force.</li>
+<li>The Buy or Sell button, or Enter, sends it. Cancel, Escape or a click outside drops it.</li>
+<li>It ignores a confirm in its first half second, so a double click cannot place the order.</li>
+<li>Neither button has the focus when it opens, because Space would press it and Space centers the ladder.</li>
+</ul>
+<p>The arrow button next to the gear shows the Qty, Price and TIF boxes, hidden at first. The ladder remembers the choice for
+every ladder of that browser. A price you type overrides the level for one order. The TIF is a pick
+of GTC, IOC, FOK or DAY. It starts at DAY on a CME or ICE instrument and at GTC elsewhere, and
+stays as you picked it from one order to the next. Switching to a crypto instrument turns DAY into
+GTC, since those brokers reject it. A market order (a click with no price) left on GTC or DAY goes out
+IOC. Hiding the boxes clears the price and puts the TIF back to the default.</p>
+<p>A work-column click cancels without a confirm:</p>
+<ul>
+<li><strong>Left click</strong> on a Work cell cancels every one of MANUAL's orders on that row, both sides, at once.</li>
+<li><strong>Right click</strong> opens a list of them, each with its own Cancel, plus Cancel all. The list updates on
+  fills and cancels and closes when the last order is gone.</li>
+<li>A middle click, or a click on a row with no orders, is left to the ladder.</li>
+</ul>
+<p>On Windows the browser's own menu would follow a right click, and it lands on the list. The ladder
+swallows that one menu.</p>
+<p><strong>Settings</strong> (the gear button). Each ladder's own:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confirm orders</td>
+<td>on</td>
+<td>Off sends a click's order at once</td>
+</tr>
+<tr>
+<td>Auto center</td>
+<td>off</td>
+<td>Keeps the bid/ask midpoint on the middle row and stops the wheel from scrolling. Off, the wheel scrolls</td>
+</tr>
+<tr>
+<td>Show columns</td>
+<td>Work and LTQ on</td>
+<td>Hides either column</td>
+</tr>
+<tr>
+<td>Empty price rows</td>
+<td>Show</td>
+<td>Only on a CME or ICE ladder, see below</td>
+</tr>
+<tr>
+<td>Row height</td>
+<td>20 px</td>
+<td>16, 18, 20, 24 or 28</td>
+</tr>
+</tbody>
+</table>
+<p>They last through a reload (kept in the window's <code>sessionStorage</code>) and a workspace saves them with the
+ladder, but only the ones that differ from the defaults. A new ladder starts on the defaults.</p>
+<p><strong>Empty rows.</strong> A CME or ICE book is a fixed grid of price levels. The ladder keeps a row for every
+price, so rows stay put as levels come and go, and a click on an empty row trades at its price. Hide
+turns that off. Other venues never show empty rows.</p>
+<p><strong>Mouse and keys.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left click, Bid or Ask column</td>
+<td>Order at the row's price (buy on Bid, sell on Ask)</td>
+</tr>
+<tr>
+<td>Left click, Work cell</td>
+<td>Cancel the row's MANUAL orders</td>
+</tr>
+<tr>
+<td>Right click, Work cell</td>
+<td>List them</td>
+</tr>
+<tr>
+<td>Middle click</td>
+<td>Center the ladder. It never trades</td>
+</tr>
+<tr>
+<td>Wheel</td>
+<td>Scroll 5 rows. Off while Auto center is on</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Center the ladder</td>
+</tr>
+</tbody>
+</table>
+<p>Several ladders can run side by side, each streaming its own book.</p>
+<h3 id="ticket">Ticket<a class="headerlink" href="#ticket" title="Permanent link">&para;</a></h3>
+<p>One order for any listed instrument, booked to MANUAL: instrument, broker, side, Market or Limit, time in
+force, quantity and (for a limit) price.</p>
+<ul>
+<li>The broker defaults to the one that lists the instrument, if its order entry is on, else the first
+  with order entry on. <code>default_broker_id</code> in <code>ladder_config</code> overrides it. A broker with order entry
+  off cannot be picked, and the list labels one <code>(no order entry)</code> or, when it is on but down,
+  <code>(disconnected)</code>.</li>
+<li>A limit order offers DAY, GTC, IOC, FOK and GTD. A market order offers IOC and FOK. The default is DAY on
+  CME and ICE and GTC elsewhere, as on the ladder.</li>
+<li>The quantity starts at the instrument's default and follows it until you type one.</li>
+<li>A ticket takes prefill parameters from its URL (<code>instrument</code>, <code>side</code>, <code>price</code>, <code>qty</code>), or over the
+  channel when it is already open.</li>
+</ul>
+<h3 id="orders">Orders<a class="headerlink" href="#orders" title="Permanent link">&para;</a></h3>
+<p>Open orders across strategies, with Modify, Cancel and a Cancel all that asks first. A cancelled order
+stays listed until its broker says it is gone. A burst of order updates reloads the list once, 100 ms
+after the first. The Modify dialog starts with the order's price and its remaining quantity, and
+sends both as new values.</p>
+<h3 id="fills">Fills<a class="headerlink" href="#fills" title="Permanent link">&para;</a></h3>
+<p>The last 1,000 fills, newest first: the engine's history when the window opens, then each fill as it
+comes. Leg fills of spread orders are marked <code>(leg)</code>. Fills are matched by <code>seq</code>, so none shows twice.
+The columns are time, strategy, instrument, side, quantity, price, fee, remaining, order and fill ids.</p>
+<h3 id="positions">Positions<a class="headerlink" href="#positions" title="Permanent link">&para;</a></h3>
+<p>Positions by strategy, reloaded on connect, every 5 s, and 250 ms after a fill: quantity, average price
+and realized P&amp;L.</p>
+<h3 id="pl">P&amp;L<a class="headerlink" href="#pl" title="Permanent link">&para;</a></h3>
+<p>A line chart of total, realized and unrealized P&amp;L summed over strategies, drawn by Chart.js. It starts
+when the window opens, keeps 300 points, adds one per <code>pnl_update</code> and one on connect, and the engine
+keeps no history for it.</p>
+<h3 id="log">Log<a class="headerlink" href="#log" title="Permanent link">&para;</a></h3>
+<p>The main window's system log, the last 500 entries: connection changes, order updates, and what you do
+in any window. Entries are coloured by level, and Clear empties it. The main window keeps the log and
+sends it to the Log window when that opens, so with the main window closed there is nothing to show.</p>
+<h2 id="instruments-and-streams">Instruments and streams<a class="headerlink" href="#instruments-and-streams" title="Permanent link">&para;</a></h2>
+<p>A ladder lists the instruments brokers define, narrowed by MANUAL's <code>instruments</code> parameter, plus the
+instruments the other strategies subscribe. MANUAL gets its parameters from a <code>&lt;name&gt;.config.json</code>
+whose <code>name</code> is <code>MANUAL</code> in <code>strategies.strategy_configs_folder</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MANUAL"</span><span class="p">,</span><span class="w"> </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"instruments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"BTC-USD"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ETH-*"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>Entries are symbols, or prefixes ending in <code>*</code>. With no <code>instruments</code> parameter the ladder lists every
+instrument defined, and with <code>[]</code> none. An update through <code>PUT /api/strategies/MANUAL/config</code> replaces the
+whole parameter set, so one without <code>instruments</code> lists everything again.</p>
+<p>Coinbase and Hyperliquid define their products when they start. Coinbase reads them from the Coinbase
+broker's <code>market_data.rest_url</code> (default <code>https://api.coinbase.com</code>).</p>
+<p>Nothing streams until a ladder picks an instrument. MANUAL then subscribes the instrument's level 2 book and
+its trades (for LTQ) at its broker, and lets them go <code>web_server_ladder_release_ms</code> after the last ladder on
+it closes or switches away. That never drops a feed a strategy also subscribed. If a strategy already
+streams the book (<code>LEVEL2</code> or <code>ORDER_BOOK</code>) or the trades, the ladder uses that stream. A strategy's quotes
+carry neither, so they do not count. The mechanism is in <a href="../web-websocket/#ladder-holds">WebSocket</a>.</p>
+<p>A window gets the list by sending <code>{"type":"subscribe","channel":"instruments"}</code>. It can be megabytes
+with MANUAL on every instrument, so only windows that have a ladder or a Ticket ask.</p>
+<h2 id="frontend-architecture">Frontend architecture<a class="headerlink" href="#frontend-architecture" title="Permanent link">&para;</a></h2>
+<p>There is no build step. The browser loads ES modules straight from <code>web/static/</code>, and an import map in
+<code>index.html</code> and <code>tool.html</code> points the three bare names at the vendored files:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"importmap"</span><span class="p">&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="s2">"imports"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"preact"</span><span class="o">:</span><span class="w"> </span><span class="s2">"./lib/preact.js"</span><span class="p">,</span><span class="w"> </span><span class="s2">"preact/hooks"</span><span class="o">:</span><span class="w"> </span><span class="s2">"./lib/hooks.js"</span><span class="p">,</span><span class="w"> </span><span class="s2">"htm"</span><span class="o">:</span><span class="w"> </span><span class="s2">"./lib/htm.js"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Components are Preact functions written as tagged templates with
+<a href="https://github.com/developit/htm">htm</a>, so there is no JSX and nothing to compile. Every window opens
+its own WebSocket and is its own page: <code>index.html</code> loads <code>js/main.js</code>, and <code>tool.html?t=&lt;tool&gt;</code> loads
+<code>js/tool.js</code>, which mounts the tool named in the URL from a fixed list (the name never becomes an import
+path), under the environment bar.</p>
+<h3 id="core-modules">Core modules<a class="headerlink" href="#core-modules" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/html.js</code></td>
+<td>Preact with htm, and the hooks every view imports</td>
+</tr>
+<tr>
+<td><code>core/api.js</code></td>
+<td>The REST client, and the number and time formatters</td>
+</tr>
+<tr>
+<td><code>core/websocket.js</code></td>
+<td>A reconnecting WebSocket client that emits each message by its <code>type</code></td>
+</tr>
+<tr>
+<td><code>core/connection.js</code></td>
+<td>The window's one socket, <code>useWs</code>, <code>useOnConnect</code>, <code>useConnection</code>, channel re-subscribing</td>
+</tr>
+<tr>
+<td><code>core/health.js</code>, <code>core/sim.js</code></td>
+<td><code>/api/health</code> and the Sim state, each asked once per connect and shared by all views</td>
+</tr>
+<tr>
+<td><code>core/hooks.js</code></td>
+<td><code>useInterval</code>, <code>useCoalesced</code>, <code>shared()</code> (one value for every view of a window), title helpers</td>
+</tr>
+<tr>
+<td><code>core/store.js</code></td>
+<td><code>localStorage</code> and <code>sessionStorage</code> as JSON, with fallbacks for when storage is refused</td>
+</tr>
+<tr>
+<td><code>core/bus.js</code></td>
+<td>The <code>BroadcastChannel</code> between a dashboard's windows</td>
+</tr>
+<tr>
+<td><code>core/windows.js</code></td>
+<td>The tool registry, opening, placing and closing popups, workspaces' layout calls, raising windows</td>
+</tr>
+<tr>
+<td><code>core/instruments.js</code></td>
+<td>The instrument list, tick and quantity defaults, the ladder config</td>
+</tr>
+<tr>
+<td><code>core/log.js</code>, <code>core/notify.js</code>, <code>core/load.js</code></td>
+<td>The log ring, toasts and dialog, and a one-time classic script loader</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-bus">The bus<a class="headerlink" href="#the-bus" title="Permanent link">&para;</a></h3>
+<p>A main window and the tool windows it opened talk over a <code>BroadcastChannel</code> named <code>slick-trader</code>. Every
+message is <code>{kind, dashboard, ...data}</code> and a window ignores any whose <code>dashboard</code> is not its own. A main
+window makes its id at start, and a tool window reads it from <code>window.opener</code>, so two dashboards on one host
+never mix. The kinds in use:</p>
+<ul>
+<li><code>log</code>, <code>log-entry</code>, <code>log-sync</code>, <code>log-history</code>, <code>log-closed</code> and <code>log-clear</code> move the log between the main
+  window and the Log window.</li>
+<li><code>layout-query</code> and <code>layout-report</code> let the main window ask where each tool window is, for a workspace
+  save. <code>workspace-close</code> closes them.</li>
+<li><code>main-ready</code>, <code>main-closing</code>, <code>window-away</code> and <code>tool-params</code> cover startup, close-together, raising
+  and a Ticket's prefill.</li>
+</ul>
+<h3 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Key</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>localStorage</code></td>
+<td><code>st.win.&lt;window name&gt;</code></td>
+<td>A tool window's last position and size</td>
+</tr>
+<tr>
+<td><code>localStorage</code></td>
+<td><code>ladder.controls</code></td>
+<td>Whether the Qty, Price and TIF boxes show</td>
+</tr>
+<tr>
+<td><code>sessionStorage</code></td>
+<td><code>ladder.instrument</code></td>
+<td>The ladder's instrument, kept across a reload</td>
+</tr>
+<tr>
+<td><code>sessionStorage</code></td>
+<td><code>ladder.settings</code></td>
+<td>The ladder's settings</td>
+</tr>
+</tbody>
+</table>
+<h3 id="file-map">File map<a class="headerlink" href="#file-map" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>web/static/
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  index.html, tool.html        the main window, and the shell of every tool window
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>  css/main.css                 the one stylesheet
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>  lib/                         vendored: preact.js, hooks.js, htm.js, chart.umd.js
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  js/main.js                   toolbar, summary panels, the log ring
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>  js/tool.js                   mounts one tool, chosen from a fixed list
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>  js/slick-ladder.js           the ladder canvas (vendored, with its .map)
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>  js/core/                     api, websocket, connection, health, sim, windows, bus, instruments,
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>                               log, notify, load, store, hooks, html
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>  js/components/               picker, strategies, workspaces, env-bar, sim-panel, icons
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>  js/tools/                    ladder, order (the Ticket), orders, fills, positions, pnl, log
+</code></pre></div>
+<h3 id="updating-the-vendored-libraries">Updating the vendored libraries<a class="headerlink" href="#updating-the-vendored-libraries" title="Permanent link">&para;</a></h3>
+<p><code>package.json</code> at the repo root names the versions (<code>preact</code> 11.0.2, <code>htm</code> 3.1.1, <code>chart.js</code> 4.4.1 and
+<code>@slickquant/slick-ladder</code> ^0.6.0), and <code>node_modules/</code> is not committed. Run <code>npm install</code>, then copy
+each dist file to its name under <code>web/static/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>From <code>node_modules/</code></th>
+<th>To <code>web/static/</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preact/dist/preact.mjs</code></td>
+<td><code>lib/preact.js</code></td>
+</tr>
+<tr>
+<td><code>preact/hooks/dist/hooks.mjs</code></td>
+<td><code>lib/hooks.js</code></td>
+</tr>
+<tr>
+<td><code>htm/dist/htm.module.js</code></td>
+<td><code>lib/htm.js</code></td>
+</tr>
+<tr>
+<td><code>chart.js/dist/chart.umd.js</code></td>
+<td><code>lib/chart.umd.js</code></td>
+</tr>
+<tr>
+<td><code>@slickquant/slick-ladder/dist/slick-ladder.js</code></td>
+<td><code>js/slick-ladder.js</code> (and its <code>.map</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The copies in the tree are those files with the trailing <code>//# sourceMappingURL=</code> line dropped, except
+htm and the ladder, which are byte for byte. Keep the <code>.js</code> name: the server sends only <code>.js</code> files as JavaScript, and a
+browser refuses a module served as anything else. Chart.js and slick-ladder are classic scripts, loaded
+on demand by the window that needs them (<code>lib/chart.umd.js</code> by P&amp;L, <code>js/slick-ladder.js</code> by the ladder)
+and used as the globals <code>Chart</code> and <code>SlickLadder</code>.</p>
+<h3 id="webassembly">WebAssembly<a class="headerlink" href="#webassembly" title="Permanent link">&para;</a></h3>
+<p>The ladder runs the library's JavaScript <code>PriceLadder</code> today. The npm package also ships a
+<code>WasmPriceLadder</code> (an ES module at <code>@slickquant/slick-ladder/wasm-adapter</code>, with the book in a Web Worker)
+and a <code>dist/wasm/</code> folder of .NET runtime files. The dashboard uses neither: it loads the plain
+<code>slick-ladder.js</code> bundle as a classic script, and no wasm files are in <code>web/static/</code>. Turning it on would
+mean importing the adapter as a module, copying that folder in, and giving the static handler a
+<code>.wasm</code> content type, which its extension table does not have. Nothing here measures whether the
+ladder needs it.</p>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../web-api/">REST API</a> and <a href="../web-websocket/">WebSocket</a> for every message the dashboard sends or reads.</li>
+<li><a href="../simulator/">Simulator</a> for the panel and environment names in a <code>Sim</code> setup.</li>
+<li><a href="../configuration/">Configuration</a> for the rest of the config file.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SlickQuant/slick-trader" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

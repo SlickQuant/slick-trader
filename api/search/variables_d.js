@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['name_0',['name',['../structslick_1_1trader_1_1FillJournal_1_1Format.html#a894721072c2d295d6dec2bc89075c21e',1,'slick::trader::FillJournal::Format::name'],['../structslick_1_1trader_1_1SlotStoreFormat.html#a526903ee8f6e3b2819f26118bc5e2484',1,'slick::trader::SlotStoreFormat::name'],['../structslick_1_1trader_1_1BrokerStatus.html#a6f86e3f2731cacb846c24b26e2df8550',1,'slick::trader::BrokerStatus::name'],['../structslick_1_1trader_1_1StrategyConfig.html#a77947a830f2dbb256a76640fd4a3ca33',1,'slick::trader::StrategyConfig::name'],['../structslick_1_1trader_1_1SimFeed.html#a809eb69ee2ec98c9c601933edc951161',1,'slick::trader::SimFeed::name']]],
+  ['new_5fpost_5fonly_1',['new_post_only',['../structslick_1_1trader_1_1ModifyOrderEvent.html#a25c4e38e5a5a6247e444189c2806dd1c',1,'slick::trader::ModifyOrderEvent']]],
+  ['new_5fprice_2',['new_price',['../structslick_1_1trader_1_1ModifyOrderEvent.html#a430dde13566f4f69ddf9cfcb270010f6',1,'slick::trader::ModifyOrderEvent']]],
+  ['new_5fquantity_3',['new_quantity',['../structslick_1_1trader_1_1ModifyOrderEvent.html#a87f9c74aec429cb7c8a3d926a475c86c',1,'slick::trader::ModifyOrderEvent']]],
+  ['new_5fstop_5fprice_4',['new_stop_price',['../structslick_1_1trader_1_1ModifyOrderEvent.html#a7ef8c9da67e7995b44b82d151edebf30',1,'slick::trader::ModifyOrderEvent']]],
+  ['new_5ftime_5fin_5fforce_5',['new_time_in_force',['../structslick_1_1trader_1_1ModifyOrderEvent.html#a38cf6b2cd5f8036b72615aa6c921ebb8',1,'slick::trader::ModifyOrderEvent']]],
+  ['next_5fseq_6',['next_seq',['../structslick_1_1trader_1_1FillJournal_1_1FileHeader.html#aea1dbef0c08bd8b2c1d597b50760f549',1,'slick::trader::FillJournal::FileHeader']]],
+  ['no_5fmd_5frequest_5fcursor_7',['NO_MD_REQUEST_CURSOR',['../structslick_1_1trader_1_1BrokerStatus.html#af1c41a1fef8ee22463c265d36b1d7739',1,'slick::trader::BrokerStatus']]],
+  ['no_5fprice_8',['NO_PRICE',['../classslick_1_1trader_1_1LevelBook.html#a4d3f68daeae0533c487a0db550b0b747',1,'slick::trader::LevelBook']]],
+  ['no_5fslot_9',['NO_SLOT',['../classslick_1_1trader_1_1SlotStore.html#a53dd6c2c47e285dc3afc05ecd034c709',1,'slick::trader::SlotStore::NO_SLOT'],['../classslick_1_1trader_1_1PositionStore.html#a096a17b940486bf38fa9e11abc44ba01',1,'slick::trader::PositionStore::NO_SLOT']]],
+  ['null_5fprice_10',['NULL_PRICE',['../namespaceslick_1_1trader.html#a502b1aea641283808176b358645ae076',1,'slick::trader']]],
+  ['num_5fasks_11',['num_asks',['../structslick_1_1trader_1_1OrderBookEvent.html#a0905aeb404412ff3a9f690dfcdefe39d',1,'slick::trader::OrderBookEvent']]],
+  ['num_5fbids_12',['num_bids',['../structslick_1_1trader_1_1OrderBookEvent.html#a91418f7f1db4a578b60abf30ea5e9945',1,'slick::trader::OrderBookEvent']]],
+  ['num_5finstruments_13',['num_instruments',['../structslick_1_1trader_1_1MDSubscription.html#aa2c01bbaf1bba7e9dec36cbdee9926bb',1,'slick::trader::MDSubscription']]],
+  ['num_5flevels_14',['num_levels',['../structslick_1_1trader_1_1Level2UpdateEvent.html#a92e426794563a4474f090d81caefb49b',1,'slick::trader::Level2UpdateEvent']]],
+  ['num_5forders_15',['num_orders',['../structslick_1_1trader_1_1PriceLevel.html#a3ec41eb132b6cc1be1db9bf0922a9f57',1,'slick::trader::PriceLevel::num_orders'],['../structslick_1_1trader_1_1MboUpdateEvent.html#a383f200740a3428ec2fbfff168292ce3',1,'slick::trader::MboUpdateEvent::num_orders']]],
+  ['num_5fproducers_16',['num_producers',['../structslick_1_1trader_1_1BrokerRegisterEndEvent.html#a2ba1646596aa5a686e1f3693b8810eb9',1,'slick::trader::BrokerRegisterEndEvent']]]
+];

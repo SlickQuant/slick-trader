@@ -1,0 +1,9 @@
+<map id="slick::trader::OrderConnectorRegisterEvent" name="slick::trader::OrderConnectorRegisterEvent">
+<area shape="rect" id="Node000001" title=" " alt="" coords="86,429,316,518"/>
+<area shape="rect" id="Node000002" href="$structslick_1_1trader_1_1RegisterEvent.html" title=" " alt="" coords="5,239,192,356"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,366,178,429,173,429,139,371"/>
+<area shape="rect" id="Node000003" href="$structslick_1_1trader_1_1Event.html" title=" " alt="" coords="31,5,166,189"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,202,101,239,96,239,98,207"/>
+<area shape="rect" id="Node000004" href="$structslick_1_1trader_1_1FeeStructure.html" title=" " alt="" coords="216,250,394,344"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="280,343,238,416,234,413,276,346"/>
+</map>

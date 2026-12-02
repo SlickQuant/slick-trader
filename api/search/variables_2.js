@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['cancel_5fallowed_0',['cancel_allowed',['../structslick_1_1trader_1_1OrderBookPublisher_1_1InstrumentState.html#aa6a33da01a5a27ae92348a7886a135f1',1,'slick::trader::OrderBookPublisher::InstrumentState::cancel_allowed'],['../structslick_1_1trader_1_1InstrumentStatusEvent.html#a2ce6aa46093a9eefa968bd4481a5be63',1,'slick::trader::InstrumentStatusEvent::cancel_allowed']]],
+  ['capacity_1',['capacity',['../structslick_1_1trader_1_1FillJournal_1_1FileHeader.html#a40caf5abc14ae27696ffe36c0bedc5d8',1,'slick::trader::FillJournal::FileHeader']]],
+  ['capture_2',['capture',['../structslick_1_1trader_1_1SimFeed.html#a2d5f89ec195b6f1c0f23dded8295a22d',1,'slick::trader::SimFeed']]],
+  ['chrome_5fpopups_5fkey_3',['CHROME_POPUPS_KEY',['../namespaceslick_1_1trader.html#a9a964d78205a5f30659dece1cdcf8e9b',1,'slick::trader']]],
+  ['chrome_5fsecure_5fkey_4',['CHROME_SECURE_KEY',['../namespaceslick_1_1trader.html#aa11883d666261bb09aebb00f57f91f57',1,'slick::trader']]],
+  ['chunk_5fsize_5',['CHUNK_SIZE',['../classslick_1_1trader_1_1ManualStrategy.html#af91bab41d7c1a2407ce683ab7fd97c19',1,'slick::trader::ManualStrategy']]],
+  ['client_5forder_5fid_6',['client_order_id',['../structslick_1_1trader_1_1Order.html#a1ef2f1525ba91db24ec23c561d0b45c6',1,'slick::trader::Order::client_order_id'],['../structslick_1_1trader_1_1OrderEventBase.html#a427a390a95b6cb90487f68c3f81af854',1,'slick::trader::OrderEventBase::client_order_id']]],
+  ['command_7',['command',['../structslick_1_1trader_1_1sim__cli_1_1Request.html#a79ec87a36145a9afdc18b59861a66f1d',1,'slick::trader::sim_cli::Request']]],
+  ['component_5ftype_8',['component_type',['../structslick_1_1trader_1_1RegisterEvent.html#a22178ad96fff204ad4203cfe6169fd37',1,'slick::trader::RegisterEvent']]],
+  ['config_9',['config',['../structslick_1_1trader_1_1StrategyConfigEvent.html#afa944976119b50603cf4087f8330b7f1',1,'slick::trader::StrategyConfigEvent']]],
+  ['config_5flength_10',['config_length',['../structslick_1_1trader_1_1StrategyConfigEvent.html#aa6d633b9160f1b33093e72276a40cc0a',1,'slick::trader::StrategyConfigEvent']]],
+  ['contract_5fmultiplier_11',['contract_multiplier',['../structslick_1_1trader_1_1InstrumentDefinitionEvent.html#a1c98a05fb4a6f080bb001353b99240b8',1,'slick::trader::InstrumentDefinitionEvent::contract_multiplier'],['../structslick_1_1trader_1_1OrderFillEvent.html#ae8ad3d3e9be7dc201e09e59450fa8118',1,'slick::trader::OrderFillEvent::contract_multiplier']]],
+  ['control_12',['control',['../structslick_1_1trader_1_1SimControlLink_1_1Impl.html#a2a55682f9c5ed46b6d7c40157a781df4',1,'slick::trader::SimControlLink::Impl']]],
+  ['created_5ftime_13',['created_time',['../structslick_1_1trader_1_1Order.html#a3070e7df2c24dd74f14941fc472c30d4',1,'slick::trader::Order']]],
+  ['cumulative_5ffilled_14',['cumulative_filled',['../structslick_1_1trader_1_1OrderFillEvent.html#a7fc4d89bb76b18e96b877a5faba0bb4d',1,'slick::trader::OrderFillEvent']]],
+  ['currency_15',['currency',['../structslick_1_1trader_1_1MdDefinition.html#aecf4392f5cf29c28a0ac6db7e17da1a0',1,'slick::trader::MdDefinition::currency'],['../structslick_1_1trader_1_1InstrumentDefinitionEvent.html#a1bf67c51b52bbaaab84dfd72f87cf9cc',1,'slick::trader::InstrumentDefinitionEvent::currency']]]
+];

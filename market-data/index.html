@@ -1,0 +1,1731 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard">
+      
+      
+      
+        <link rel="canonical" href="https://slickquant.github.io/slick-trader/market-data/">
+      
+      
+        <link rel="prev" href="../order-lifecycle/">
+      
+      
+        <link rel="next" href="../positions-pnl-risk/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Market data - Slick Trader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#market-data" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Slick Trader" class="md-header__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Slick Trader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Market data
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Slick Trader" class="md-nav__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Slick Trader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Order lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#subscription-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subscription model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Subscription model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#request-queues-outbox-and-stalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request queues, outbox and stalls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#books" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Books
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Books">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#strategy-books-on-the-worker-thread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strategy books on the worker thread
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queue position
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-web-servers-level-2-books" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The web server's level 2 books
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ladder-holds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ladder holds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marks-and-top-of-book" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marks and top of book
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../positions-pnl-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brokers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and test
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build and test
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://slickquant.github.io/slick-trader/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#subscription-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subscription model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Subscription model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#request-queues-outbox-and-stalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request queues, outbox and stalls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#books" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Books
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Books">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#strategy-books-on-the-worker-thread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strategy books on the worker thread
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queue position
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-web-servers-level-2-books" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The web server's level 2 books
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ladder-holds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ladder holds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marks-and-top-of-book" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marks and top of book
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SlickQuant/slick-trader/edit/master/docs/market-data.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="market-data">Market data<a class="headerlink" href="#market-data" title="Permanent link">&para;</a></h1>
+<p>Market data takes two paths. Strategies state what they want through <code>get_subscriptions()</code>, and <code>StrategyManager</code> turns that into reference-counted requests for each broker's market data connector. The connectors publish trades, quotes and book updates onto the event bus. The worker thread builds the books strategies see. The web server builds a separate set of level 2 books for the dashboard from the same stream.</p>
+<h2 id="subscription-model">Subscription model<a class="headerlink" href="#subscription-model" title="Permanent link">&para;</a></h2>
+<p>A subscription is a <code>SubscriptionRequest</code>: a broker, a <code>SubscriptionType</code>, a list of instruments, and a depth hint (default 10).</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it asks for</th>
+<th>Events it produces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TRADE</code></td>
+<td>Trade prints</td>
+<td><code>TRADE</code></td>
+</tr>
+<tr>
+<td><code>QUOTE</code></td>
+<td>Best bid and ask from the venue's quote channel</td>
+<td><code>QUOTE</code></td>
+</tr>
+<tr>
+<td><code>LEVEL2</code></td>
+<td>Price levels</td>
+<td><code>LEVEL2_UPDATE</code></td>
+</tr>
+<tr>
+<td><code>ORDER_BOOK</code></td>
+<td>Price levels, handled the same as <code>LEVEL2</code> by the engine</td>
+<td><code>LEVEL2_UPDATE</code></td>
+</tr>
+<tr>
+<td><code>MBO</code></td>
+<td>Every resting order, for venues that publish it</td>
+<td><code>MBO_UPDATE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Neither in-tree broker has a market-by-order feed. Both log a warning and ignore an <code>MBO</code> subscription.</p>
+<p><code>StrategyManager</code> reads each strategy's <code>get_subscriptions()</code> once, in <code>start()</code>, before its worker thread exists. A strategy cannot add subscriptions later, and a parameter change does not re-subscribe. <code>MANUAL</code> is the exception: it subscribes while a dashboard ladder holds an instrument (see <a href="#ladder-holds">Ladder holds</a>).</p>
+<p>Holders are counted per <code>(broker, type, instrument)</code>. Only the first holder triggers a <code>SUBSCRIBE</code> to the broker, and only the last one letting go triggers an <code>UNSUBSCRIBE</code>. Trades and the book of one instrument are separate keys. The same name at two brokers is two keys.</p>
+<div class="admonition warning">
+<p class="admonition-title">Coinbase serves LEVEL2 and ORDER_BOOK on one channel</p>
+<p>The engine counts them separately, but Coinbase's connector subscribes both to its <code>level2</code> channel and unsubscribes both from it. One holder letting go of an instrument's <code>ORDER_BOOK</code> while another holds its <code>LEVEL2</code> drops the channel for both. Use one of the two types per instrument on Coinbase.</p>
+</div>
+<p>Instruments are matched by name. The L2 and MBO books, the web server's streams and <code>PnLCalculator</code> marks are all keyed by the instrument string alone. Two brokers that publish the same instrument name share one book.</p>
+<h3 id="request-queues-outbox-and-stalls">Request queues, outbox and stalls<a class="headerlink" href="#request-queues-outbox-and-stalls" title="Permanent link">&para;</a></h3>
+<p>Each broker has its own request queue (<code>md_request_queue_size</code>, default 1 MiB), written only by <code>StrategyManager</code> and read only by that broker's market data connector. The queue is a lossy ring: a record written a ring's length past the connector's read position overwrites one it has not read. The manager prevents that itself.</p>
+<ul>
+<li>A request carries at most <code>(queue size / 4 - header) / 32</code> instrument names (32 bytes each), and a queue too small for one gets requests of one. Larger lists are split into several records.</li>
+<li>A record goes straight into the queue only if nothing waits ahead of it and the queue has room for twice its size ahead of where the connector reads. Otherwise it is appended to that broker's in-memory outbox, which has no size limit. The worker retries the outbox at most once per millisecond while any is non-empty, oldest first.</li>
+<li>After each request a connector handles (<code>process_md_request</code>), it publishes its read position in <code>BrokerStatusRegistry</code>. Until it has read one, the manager treats it as having read nothing since the manager was made.</li>
+<li>A broker whose market data connector is disabled is not waited on, since a disabled connector may drop what it reads. Hyperliquid's drops requests when disabled. A broker that was not built into this engine gets no request at all, with a warning.</li>
+<li>If a connector with a waiting outbox reads nothing for <code>md_request_stall_timeout_ms</code> (default 5000, under <code>strategies</code>), the manager logs one warning with the count it holds, keeps waiting, and logs again when the connector reads again. One broker's stall never holds up another's requests.</li>
+<li><code>stop()</code> waits for outboxes to empty. It gives up only on a connector already reported stalled, and drops its requests with a warning.</li>
+</ul>
+<p>Hyperliquid's connector skips an instrument it does not know and logs <code>skip subscription of an invalid coin</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Subscribe and unsubscribe are not symmetric at every connector</p>
+<p>Hyperliquid's <code>unsubscribe</code> removes the instrument from the connector's own lists but does not cancel the WebSocket subscription, so the stream keeps arriving until the connection is rebuilt. <code>Level2Streams</code> handles that case: a book whose events kept coming after its release is treated as current.</p>
+</div>
+<h2 id="event-types">Event types<a class="headerlink" href="#event-types" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Content</th>
+<th>Handled by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TradeEvent</code></td>
+<td>Price, quantity, aggressor side, <code>is_buyer_maker</code>, trade id</td>
+<td><code>dispatch_trade</code>: sets the instrument's mark, then <code>on_trade</code> on every strategy</td>
+</tr>
+<tr>
+<td><code>QuoteEvent</code></td>
+<td>Best bid and ask with sizes</td>
+<td><code>dispatch_quote</code>: sets bid and ask marks when both are valid, then <code>on_quote</code> on every strategy</td>
+</tr>
+<tr>
+<td><code>Level2UpdateEvent</code></td>
+<td>A list of price levels <code>(price, quantity, side)</code>, a sequence number, <code>is_snapshot</code></td>
+<td><code>dispatch_level2_updates</code> into the worker's L2 book, if a strategy subscribed one. The web server applies every one.</td>
+</tr>
+<tr>
+<td><code>MboUpdateEvent</code></td>
+<td>A list of order changes <code>(order id, priority, price, quantity, side, ADD/MODIFY/REMOVE)</code>, <code>is_snapshot</code>, <code>is_last</code></td>
+<td><code>dispatch_mbo_update</code> into the worker's MBO book</td>
+</tr>
+<tr>
+<td><code>InstrumentDefinitionEvent</code></td>
+<td>Tick size, contract multiplier, min and max quantity, quantity step, currency</td>
+<td><code>dispatch_instrument_definition</code></td>
+</tr>
+<tr>
+<td><code>InstrumentStatusEvent</code></td>
+<td><code>UNKNOWN</code>, <code>PRE_OPEN</code>, <code>OPEN</code>, <code>HALTED</code> or <code>CLOSED</code>, <code>cancel_allowed</code>, a reason</td>
+<td>Logged, then <code>on_instrument_status</code> on every strategy. Nothing else reacts.</td>
+</tr>
+</tbody>
+</table>
+<p>A quantity of 0 in a level update removes the level. An adapter built on <code>MdEventWriter</code> splits a large snapshot into records of at most 1,024 levels (640 orders for MBO). Only the first record carries <code>is_snapshot</code>, and it clears the book. Such an adapter publishes an empty snapshot too, because that is what clears a subscriber.</p>
+<p>Every strategy receives every trade, quote, book and status event the engine sees, not only those of its own subscriptions. Check <code>event.instrument</code> in the callback.</p>
+<p><code>InstrumentDefinitionEvent</code> is published by connectors when they start, ahead of their worker thread. For each one <code>StrategyManager</code> sets the instrument's contract multiplier in <code>PositionTracker</code>, which revalues held positions and applies to later fills. An invalid multiplier (not finite, or not positive) is refused and logged. It then calls <code>on_instrument_definition</code> on every strategy and remembers the tick and minimum quantity so <code>MANUAL</code> can list the instrument. Coinbase publishes a definition per tradable product with a multiplier of 1. In-tree connectors publish no <code>InstrumentStatusEvent</code>.</p>
+<h2 id="books">Books<a class="headerlink" href="#books" title="Permanent link">&para;</a></h2>
+<h3 id="strategy-books-on-the-worker-thread">Strategy books on the worker thread<a class="headerlink" href="#strategy-books-on-the-worker-thread" title="Permanent link">&para;</a></h3>
+<p><code>StrategyManager</code> keeps, per instrument, at most one <code>OrderBookL2</code> (from the <code>slick-orderbook</code> library) for strategies that subscribed <code>LEVEL2</code> or <code>ORDER_BOOK</code>, and at most one <code>OrderBookL3</code> for <code>MBO</code>. They are built in <code>start()</code>, before the worker reads the bus, so each takes in its broker's snapshot. Only the worker thread touches them, so read a book only from a strategy callback.</p>
+<p>For an L2 book the manager applies each level with the event's sequence number and <code>event_time_ns</code>. The library drops a level whose sequence number is below the highest the book has seen, and a snapshot's <code>clear()</code> does not reset that number.</p>
+<p>Two callbacks come out of it:</p>
+<ul>
+<li><code>on_order_book(instrument, book)</code> runs for every price level the book reports changed. An event of ten levels calls it up to ten times, and each call sees the levels applied so far.</li>
+<li>Top of book. When the top changes at the end of an update, the manager builds a <code>QuoteEvent</code> and calls <code>on_quote</code> on every strategy. A side with no quantity has its price set to <code>NULL_PRICE</code>, because the book reports an empty side as price 0, which is a real futures spread price. The same top is published on the bus as a <code>TOB</code> record for the web server.</li>
+</ul>
+<p>An MBO update is applied order by order (<code>ADD</code> and <code>MODIFY</code> add or modify, <code>REMOVE</code> deletes) with no sequence check, since the broker already ordered the feed. Strategies are called only when <code>is_last</code> is set, which is the end of the exchange event, so they never see a half-built book. <code>on_order_book_l3(instrument, book)</code> runs for every strategy. If an MBO book exists for an instrument and no L2 book does, its top of book feeds quotes and <code>TOB</code> exactly as an L2 book would. Once an L2 book exists, it is the quote source and the MBO book stops publishing a top.</p>
+<p>An MBO book is sized for a liquid futures book up front: 16,384 orders and 256 levels, with a 10-level top.</p>
+<div class="admonition note">
+<p class="admonition-title">Book ids are 16 bits</p>
+<p>Each book takes a 16-bit symbol id. Once all 65,536 are used, a new instrument gets no L2 book and an error is logged. An MBO book then labels itself with id 0 and still works.</p>
+</div>
+<h3 id="queue-position">Queue position<a class="headerlink" href="#queue-position" title="Permanent link">&para;</a></h3>
+<p>For brokers that publish MBO, <code>queue_position(book, order_id)</code> and <code>StrategyBase::get_queue_position(book, client_order_id)</code> return where a working order sits at its price:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orders_ahead</code>, <code>quantity_ahead</code></td>
+<td>Orders at the same price that trade first, and their displayed size</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>The order's own displayed size</td>
+</tr>
+<tr>
+<td><code>level_quantity</code>, <code>level_orders</code></td>
+<td>Everything displayed at the price, this order included</td>
+</tr>
+<tr>
+<td><code>level_index</code></td>
+<td>0 for the best price on its side</td>
+</tr>
+<tr>
+<td><code>price</code>, <code>side</code></td>
+<td>The order's</td>
+</tr>
+</tbody>
+</table>
+<p>It returns nothing when the book does not hold the order (not yet on the feed, filled, cancelled) or when the broker order id is not a number. Cost is one hop per order ahead. In this tree nothing publishes MBO, so only out-of-tree adapters can exercise it.</p>
+<h3 id="the-web-servers-level-2-books">The web server's level 2 books<a class="headerlink" href="#the-web-servers-level-2-books" title="Permanent link">&para;</a></h3>
+<p>The dashboard gets books from a second, separate structure. <code>Level2Streams</code> applies every <code>LEVEL2_UPDATE</code> on the bus, whichever strategy or ladder asked for the instrument, to a <code>Level2Book</code> that keeps every level. A browser that subscribes late starts from that book as a snapshot. Streams that have received an event are kept for the life of the process, watched or not. One that was only asked for is dropped with its last watcher. A client can watch at most 1,024 instruments, and a name of 32 characters or more is refused.</p>
+<p>A client that falls behind is closed and reconnects whole, rather than being sent a stream with a gap in it. If a book's broker has market data enabled but disconnected, a new subscriber gets an empty snapshot until the feed's next snapshot replaces the book.</p>
+<p>Trades also reach <code>Level2Streams</code>, but only as the last trade of a stream that already exists, for the ladder's LTQ column. Trades never create a stream.</p>
+<h2 id="ladder-holds">Ladder holds<a class="headerlink" href="#ladder-holds" title="Permanent link">&para;</a></h2>
+<p>A dashboard ladder needs an instrument's book and trades even when no strategy subscribed them. The web server and <code>MANUAL</code> handle that with a hold:</p>
+<ol>
+<li>The first browser to subscribe to <code>level2</code> for an instrument that <code>MANUAL</code> lists asks <code>watched()</code>. It publishes a <code>LadderSubscriptionEvent</code> on the bus (through its own producer) for each feed no strategy already streams. A feed counts as streamed when a strategy subscribed its book (<code>LEVEL2</code> or <code>ORDER_BOOK</code>) or trades at that broker.</li>
+<li>The worker receives it in <code>dispatch_ladder_subscription</code>. <code>ManualStrategy::hold()</code> accepts it only if the instrument is listed at that broker (a broker defined it and the <code>MANUAL</code> config takes it), or a strategy subscribes it there. Accepted feeds become ordinary subscriptions (<code>LEVEL2</code> for the book, <code>TRADE</code> for the last trade), counted with every other holder, but with no strategy book kept.</li>
+<li>When the last browser lets go, the hold is released after <code>web_server_ladder_release_ms</code> (default 5000), so a reloaded page keeps its stream. The release goes out the same way and unsubscribes only what <code>MANUAL</code> held. A strategy holding the same feed keeps it.</li>
+<li><code>Level2Streams::release()</code> and <code>renew()</code> track the book across the gap: if no event arrived while it was released, it is emptied on renew so a new subscriber starts from the broker's fresh snapshot.</li>
+</ol>
+<p>An instrument that nobody lists is only watched, with no hold, so it shows data only if something else streams it. If the hold cannot be published, the browser gets a <code>subscription_error</code>. A release that cannot be published is kept and tried again on a later pass.</p>
+<p><code>MANUAL</code> lists what brokers define. Its <code>instruments</code> parameter narrows the list by name or <code>PREFIX*</code>. Without that parameter it lists everything, and with <code>[]</code> nothing. The list is capped at 65,536 instruments.</p>
+<h2 id="marks-and-top-of-book">Marks and top of book<a class="headerlink" href="#marks-and-top-of-book" title="Permanent link">&para;</a></h2>
+<p>PnL needs a price per instrument, and <code>PnLCalculator</code> takes it from whichever event came last:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Bid mark</th>
+<th>Ask mark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TradeEvent</code> price</td>
+<td>the price</td>
+<td>the price</td>
+</tr>
+<tr>
+<td>Order fill price</td>
+<td>the price</td>
+<td>the price</td>
+</tr>
+<tr>
+<td><code>QuoteEvent</code> with both sides valid</td>
+<td>bid</td>
+<td>ask</td>
+</tr>
+<tr>
+<td>Top of an L2 or MBO book, both sides non-empty</td>
+<td>best bid</td>
+<td>best ask</td>
+</tr>
+</tbody>
+</table>
+<p>A trade or fill therefore overwrites both sides with one price until the next top of book that differs from the stored one. A one-sided top marks nothing. See <a href="../positions-pnl-risk/#marks-and-unrealized-pnl">Positions, PnL and risk</a> for how a position uses them.</p>
+<p>The web server pushes <code>pnl_update</code> when a <code>TOB</code> record arrives, at most every 250 ms. <code>TOB</code> is published only from books <code>StrategyManager</code> keeps, which are those strategies subscribed. An instrument held by a ladder alone has its trades for marks but never produces <code>TOB</code>.</p>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../architecture/">Architecture</a></li>
+<li><a href="../positions-pnl-risk/">Positions, PnL and risk</a></li>
+<li><a href="../brokers/">Brokers</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SlickQuant/slick-trader" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

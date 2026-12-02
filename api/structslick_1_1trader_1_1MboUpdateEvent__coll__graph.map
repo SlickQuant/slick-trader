@@ -1,0 +1,7 @@
+<map id="slick::trader::MboUpdateEvent" name="slick::trader::MboUpdateEvent">
+<area shape="rect" id="Node000001" title=" " alt="" coords="73,262,244,441"/>
+<area shape="rect" id="Node000002" href="$structslick_1_1trader_1_1Event.html" title=" " alt="" coords="5,5,140,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,201,131,263,126,263,108,206"/>
+<area shape="rect" id="Node000003" href="$structslick_1_1trader_1_1MboOrder.html" title=" " alt="" coords="165,5,325,189"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,187,196,248,192,245,212,191"/>
+</map>

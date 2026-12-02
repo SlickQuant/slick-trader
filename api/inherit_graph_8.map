@@ -1,0 +1,53 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$structslick_1_1trader_1_1Event.html" title=" " alt="" coords="5,511,149,539"/>
+<area shape="rect" id="Node000001" href="$structslick_1_1trader_1_1BrokerRegisterEndEvent.html" title=" " alt="" coords="211,5,413,50"/>
+<area shape="poly" id="edge3_Node000000_Node000001" title=" " alt="" coords="79,496,94,398,118,268,134,203,152,143,172,94,195,61,212,48,210,53,199,64,177,97,157,145,139,204,124,269,99,399,85,496"/>
+<area shape="rect" id="Node000002" href="$structslick_1_1trader_1_1InstrumentDefinitionEvent.html" title=" " alt="" coords="223,75,400,119"/>
+<area shape="poly" id="edge4_Node000000_Node000002" title=" " alt="" coords="76,496,80,423,97,325,112,272,133,221,160,172,195,130,224,112,221,116,198,134,164,175,137,223,117,274,102,326,86,423,81,496"/>
+<area shape="rect" id="Node000003" href="$structslick_1_1trader_1_1InstrumentStatusEvent.html" title=" " alt="" coords="223,144,400,189"/>
+<area shape="poly" id="edge5_Node000000_Node000003" title=" " alt="" coords="78,495,87,434,106,354,121,312,141,271,165,233,195,199,224,182,221,186,198,203,169,236,145,274,126,314,111,356,92,435,83,496"/>
+<area shape="rect" id="Node000004" href="$structslick_1_1trader_1_1LadderSubscriptionEvent.html" title=" " alt="" coords="197,213,427,258"/>
+<area shape="poly" id="edge6_Node000000_Node000004" title=" " alt="" coords="81,496,94,446,116,385,149,323,170,294,195,268,215,256,212,261,198,272,174,297,153,325,120,388,99,448,86,497"/>
+<area shape="rect" id="Node000005" href="$structslick_1_1trader_1_1Level2UpdateEvent.html" title=" " alt="" coords="214,283,410,327"/>
+<area shape="poly" id="edge7_Node000000_Node000005" title=" " alt="" coords="86,496,103,460,126,417,157,374,195,338,218,326,214,330,198,342,161,378,131,420,107,462,91,498"/>
+<area shape="rect" id="Node000006" href="$structslick_1_1trader_1_1MDSubscription.html" title=" " alt="" coords="208,351,416,379"/>
+<area shape="poly" id="edge8_Node000000_Node000006" title=" " alt="" coords="92,497,134,441,163,412,195,388,222,377,218,381,198,393,166,416,138,444,97,499"/>
+<area shape="rect" id="Node000007" href="$structslick_1_1trader_1_1MboUpdateEvent.html" title=" " alt="" coords="221,403,402,447"/>
+<area shape="poly" id="edge9_Node000000_Node000007" title=" " alt="" coords="111,501,196,457,230,446,226,450,198,462,115,505"/>
+<area shape="rect" id="Node000008" href="$structslick_1_1trader_1_1OrderBookEvent.html" title=" " alt="" coords="224,472,400,517"/>
+<area shape="poly" id="edge10_Node000000_Node000008" title=" " alt="" coords="163,511,226,504,222,508,166,516"/>
+<area shape="rect" id="Node000009" href="$structslick_1_1trader_1_1OrderEventBase.html" title=" " alt="" coords="206,540,418,568"/>
+<area shape="poly" id="edge11_Node000000_Node000009" title=" " alt="" coords="163,533,208,540,204,543,165,538"/>
+<area shape="rect" id="Node000018" href="$structslick_1_1trader_1_1PnLUpdateEvent.html" title=" " alt="" coords="224,592,400,637"/>
+<area shape="poly" id="edge20_Node000000_Node000018" title=" " alt="" coords="120,544,198,577,233,590,228,593,196,582,121,549"/>
+<area shape="rect" id="Node000019" href="$structslick_1_1trader_1_1PositionUpdateEvent.html" title=" " alt="" coords="209,661,414,706"/>
+<area shape="poly" id="edge21_Node000000_Node000019" title=" " alt="" coords="97,549,141,599,168,625,198,647,222,660,217,662,195,651,165,629,137,603,97,554"/>
+<area shape="rect" id="Node000020" href="$structslick_1_1trader_1_1QuoteEvent.html" title=" " alt="" coords="221,730,403,758"/>
+<area shape="poly" id="edge22_Node000000_Node000020" title=" " alt="" coords="88,551,106,591,128,635,159,679,198,716,223,730,218,732,195,721,155,683,124,638,101,593,88,557"/>
+<area shape="rect" id="Node000021" href="$structslick_1_1trader_1_1RegisterEvent.html" title=" " alt="" coords="213,782,410,810"/>
+<area shape="poly" id="edge23_Node000000_Node000021" title=" " alt="" coords="84,551,99,601,121,659,153,718,174,744,198,767,220,781,214,782,195,771,170,748,149,721,116,661,94,602,84,557"/>
+<area shape="rect" id="Node000023" href="$structslick_1_1trader_1_1StatusEvent.html" title=" " alt="" coords="220,834,404,862"/>
+<area shape="poly" id="edge25_Node000000_Node000023" title=" " alt="" coords="81,552,93,611,113,683,128,720,147,757,170,790,198,819,222,835,217,835,195,823,166,793,143,759,124,722,108,684,88,612,81,557"/>
+<area shape="rect" id="Node000024" href="$structslick_1_1trader_1_1StrategyConfigEvent.html" title=" " alt="" coords="211,885,413,930"/>
+<area shape="poly" id="edge26_Node000000_Node000024" title=" " alt="" coords="80,552,90,619,108,705,123,750,143,794,168,835,199,871,215,885,209,885,195,875,163,838,138,796,118,752,103,706,84,620,79,557"/>
+<area shape="rect" id="Node000025" href="$structslick_1_1trader_1_1TradeEvent.html" title=" " alt="" coords="223,954,401,982"/>
+<area shape="poly" id="edge27_Node000000_Node000025" title=" " alt="" coords="78,552,82,632,87,682,97,736,112,792,133,846,161,897,198,940,225,959,220,958,195,944,157,900,128,849,106,794,92,738,82,683,77,632,77,557"/>
+<area shape="rect" id="Node000010" href="$structslick_1_1trader_1_1NewOrderEvent.html" title=" " alt="" coords="475,515,683,543"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="432,540,477,538,472,540,434,545"/>
+<area shape="rect" id="Node000011" href="$structslick_1_1trader_1_1OrderEvent.html" title=" " alt="" coords="490,567,669,595"/>
+<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="432,564,492,571,487,573,434,569"/>
+<area shape="rect" id="Node000012" href="$structslick_1_1trader_1_1CancelOrderEvent.html" title=" " alt="" coords="740,399,926,443"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="675,557,682,552,693,541,699,529,705,505,711,479,718,466,730,454,750,442,746,445,733,458,723,469,716,481,710,506,704,531,697,544,685,556,678,562"/>
+<area shape="rect" id="Node000013" href="$structslick_1_1trader_1_1ModifyOrderEvent.html" title=" " alt="" coords="740,468,926,513"/>
+<area shape="poly" id="edge15_Node000011_Node000013" title=" " alt="" coords="661,560,682,552,706,538,730,523,761,512,757,515,733,527,709,542,684,557,663,565"/>
+<area shape="rect" id="Node000014" href="$structslick_1_1trader_1_1OrderAckEvent.html" title=" " alt="" coords="731,536,935,564"/>
+<area shape="poly" id="edge16_Node000011_Node000014" title=" " alt="" coords="684,566,733,562,728,564,685,571"/>
+<area shape="rect" id="Node000015" href="$structslick_1_1trader_1_1OrderCancelEvent.html" title=" " alt="" coords="740,588,926,633"/>
+<area shape="poly" id="edge17_Node000011_Node000015" title=" " alt="" coords="684,591,742,599,737,600,685,596"/>
+<area shape="rect" id="Node000016" href="$structslick_1_1trader_1_1OrderFillEvent.html" title=" " alt="" coords="752,657,914,702"/>
+<area shape="poly" id="edge18_Node000011_Node000016" title=" " alt="" coords="626,599,732,643,766,657,761,657,730,647,626,604"/>
+<area shape="rect" id="Node000017" href="$structslick_1_1trader_1_1OrderRejectEvent.html" title=" " alt="" coords="741,727,925,771"/>
+<area shape="poly" id="edge19_Node000011_Node000017" title=" " alt="" coords="604,604,660,658,695,687,733,712,758,726,753,726,730,717,692,691,657,662,603,609"/>
+<area shape="rect" id="Node000022" href="$structslick_1_1trader_1_1OrderConnectorRegisterEvent.html" title=" " alt="" coords="475,773,683,818"/>
+<area shape="poly" id="edge24_Node000021_Node000022" title=" " alt="" coords="426,793,477,795,472,796,427,798"/>
+</map>

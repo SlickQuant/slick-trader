@@ -1,0 +1,2621 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard">
+      
+      
+      
+        <link rel="canonical" href="https://slickquant.github.io/slick-trader/web-api/">
+      
+      
+        <link rel="prev" href="../configuration/">
+      
+      
+        <link rel="next" href="../web-websocket/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>REST API - Slick Trader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rest-api" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Slick Trader" class="md-header__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Slick Trader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              REST API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Slick Trader" class="md-nav__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Slick Trader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Order lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../market-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../positions-pnl-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brokers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conventions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conventions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#status-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#route-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#health-and-sim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health and sim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brokers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brokers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strategies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Strategies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#halt-and-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Halt and resume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#risk-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#positions-and-pl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positions and P&amp;L
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Orders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#place-an-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Place an order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#list-open-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List open orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modify-cancel-cancel-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modify, cancel, cancel all
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fills
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ladder-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ladder config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workspaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workspaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#static-files-and-the-app-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static files and the app path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cors-and-unhandled-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CORS and unhandled methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-handlers-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where handlers run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and test
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build and test
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://slickquant.github.io/slick-trader/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conventions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conventions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#status-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#route-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#health-and-sim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health and sim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brokers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brokers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strategies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Strategies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#halt-and-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Halt and resume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#risk-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#positions-and-pl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positions and P&amp;L
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Orders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#place-an-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Place an order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#list-open-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List open orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modify-cancel-cancel-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modify, cancel, cancel all
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fills
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ladder-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ladder config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workspaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workspaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#static-files-and-the-app-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static files and the app path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cors-and-unhandled-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CORS and unhandled methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-handlers-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where handlers run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SlickQuant/slick-trader/edit/master/docs/web-api.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="rest-api">REST API<a class="headerlink" href="#rest-api" title="Permanent link">&para;</a></h1>
+<p>The engine's web server answers a JSON REST API on the same port as the dashboard. It runs on its own
+uWebSockets thread, started by <a href="https://github.com/SlickQuant/slick-trader/blob/master/src/web/web_server.cpp"><code>WebServer</code></a>,
+and every route lives in <code>WebServer::setup_routes()</code>. The dashboard uses nothing else, so anything it
+does you can do with <code>curl</code>. Live updates come over the <a href="../web-websocket/">WebSocket</a>.</p>
+<p>The examples use port <code>3000</code>, as in <a href="https://github.com/SlickQuant/slick-trader/blob/master/config/config_example.json"><code>config/config_example.json</code></a>.
+The code default is <code>8080</code> when <code>web_server_port</code> is missing.</p>
+<div class="admonition danger">
+<p class="admonition-title">There is no authentication</p>
+<p>The server listens on every interface (<code>config_.host</code> is only logged, <code>listen()</code> gets the port
+alone). It checks no token, no <code>Origin</code> and no <code>Content-Type</code>. Anyone who can reach the port can
+place orders, halt strategies and rewrite their parameters. Keep it on localhost, or put a proxy
+with TLS and auth in front. A browser page from another site can also send a "simple" cross-origin
+<code>POST</code> (a <code>text/plain</code> body holding JSON) to a local engine, because the server parses the body
+whatever its type is.</p>
+</div>
+<h2 id="conventions">Conventions<a class="headerlink" href="#conventions" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Bodies and answers are JSON. Request bodies are read whole before the handler runs, so a body that
+  arrives in several chunks is fine.</li>
+<li>Prices and quantities are plain JSON numbers (doubles), never the engine's 1e-8 fixed point.
+  Timestamps are not wall time unless the <a href="#clocks">Clocks</a> section says so.</li>
+<li>An error is <code>{"error": "&lt;reason&gt;"}</code> with the status code on the response line. <code>Content-Type</code> is
+  <code>application/json</code> on every API answer.</li>
+<li><code>POST</code>, <code>PUT</code> and <code>DELETE</code> handlers that take a body parse it as JSON and answer 400
+  <code>Invalid JSON: ...</code> when they cannot, an empty body included. Send <code>{}</code> when a route has nothing to
+  say. The exceptions are <code>POST /api/strategies/:id/resume</code>, <code>POST /api/sim/replay</code> and
+  <code>DELETE /api/orders/cancel-all</code>, which ignore the body.</li>
+<li>A <code>202</code> means the request was queued for a broker or a strategy, not that it took effect. Watch the
+  WebSocket's <a href="../web-websocket/#order_update"><code>order_update</code></a> messages for the outcome.</li>
+<li>Path parameters are not percent-decoded, so a strategy id with a space or a slash cannot be
+  addressed.</li>
+</ul>
+<h3 id="status-codes">Status codes<a class="headerlink" href="#status-codes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>Done, or a read</td>
+</tr>
+<tr>
+<td>202</td>
+<td>Queued: a new order, a modify, a cancel, cancel-all, or a replay start</td>
+</tr>
+<tr>
+<td>302</td>
+<td><code>/app/&lt;token&gt;/</code> redirects to <code>/?grouped</code></td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bad JSON, a missing or invalid field, an unknown broker id, an unknown value for an enum-like field</td>
+</tr>
+<tr>
+<td>403</td>
+<td>A static path that leaves the web root</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Unknown strategy, order or workspace, a missing file, or <code>POST /api/sim/replay</code> off Sim</td>
+</tr>
+<tr>
+<td>409</td>
+<td><code>POST /api/sim/replay</code> while slick-sim is connected but cannot start yet</td>
+</tr>
+<tr>
+<td>422</td>
+<td>A new order turned down before it left the engine, by MANUAL's risk limits</td>
+</tr>
+<tr>
+<td>500</td>
+<td>An exception inside a handler, with its text</td>
+</tr>
+<tr>
+<td>503</td>
+<td>The order's broker takes no orders now, the config update could not be published, or slick-sim is not connected</td>
+</tr>
+</tbody>
+</table>
+<h2 id="clocks">Clocks<a class="headerlink" href="#clocks" title="Permanent link">&para;</a></h2>
+<p>Most <code>*_ns</code> fields come from the engine's <code>get_timestamp_ns()</code>, which reads <code>std::chrono::steady_clock</code>.
+That is nanoseconds since an arbitrary point (usually boot), so it orders events within one run of the
+engine and means nothing as a date.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Clock</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timestamp_ns</code> in <code>/api/pnl</code> and <code>/api/pnl/:id</code></td>
+<td>Steady, taken when the request is served</td>
+</tr>
+<tr>
+<td><code>last_update_time</code> in <code>/api/positions</code> and <code>/api/positions/:id</code></td>
+<td>Steady, from the last fill</td>
+</tr>
+<tr>
+<td><code>timestamp_ns</code> in fills (<code>/api/fills</code>, <code>order_update</code> messages)</td>
+<td>Steady, stamped by the connector</td>
+</tr>
+<tr>
+<td><code>created_time</code> in <code>/api/orders</code></td>
+<td>Wall clock (<code>system_clock</code>, nanoseconds since the Unix epoch) for an order placed through <code>POST /api/orders</code>. Steady for an order the server first saw in a broker ack</td>
+</tr>
+<tr>
+<td><code>last_update_time</code> in <code>/api/orders</code></td>
+<td>The same clock as <code>created_time</code> until the first ack or fill, then steady</td>
+</tr>
+<tr>
+<td>The number in a client order id (<code>MANUAL_&lt;n&gt;</code>)</td>
+<td>Steady</td>
+</tr>
+<tr>
+<td><code>timestamp</code> in <code>level2</code> messages</td>
+<td>Milliseconds of venue event time</td>
+</tr>
+</tbody>
+</table>
+<p>Do not compare or subtract values from different rows. <code>created_time</code> and <code>last_update_time</code> of one
+order can be on different clocks.</p>
+<h2 id="route-summary">Route summary<a class="headerlink" href="#route-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Success</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/health</code></td>
+<td>200</td>
+<td>Version and environment</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/sim</code></td>
+<td>200</td>
+<td>slick-sim's state, <a href="../simulator/">Simulator</a></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/sim/replay</code></td>
+<td>202</td>
+<td>Starts the pcap replay</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/brokers</code></td>
+<td>200</td>
+<td>Connection state of each broker</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/strategies</code></td>
+<td>200</td>
+<td>Name, status and type of each strategy</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/strategies/:id/control</code></td>
+<td>200</td>
+<td><code>start</code>, <code>stop</code>, <code>pause</code>, <code>resume</code></td>
+</tr>
+<tr>
+<td>GET, PUT</td>
+<td><code>/api/strategies/:id/risk</code></td>
+<td>200</td>
+<td>Risk limits, memory only</td>
+</tr>
+<tr>
+<td>GET, PUT</td>
+<td><code>/api/strategies/:id/config</code></td>
+<td>200</td>
+<td>Parameters, persisted by the PUT</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/strategies/:id/halt</code></td>
+<td>200</td>
+<td>Halts through the risk manager</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/strategies/:id/resume</code></td>
+<td>200</td>
+<td>Lifts a halt</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/positions</code>, <code>/api/positions/:id</code></td>
+<td>200</td>
+<td>Non-flat positions</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/pnl</code>, <code>/api/pnl/:id</code></td>
+<td>200</td>
+<td>P&amp;L snapshots</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/orders</code></td>
+<td>202</td>
+<td>A MANUAL order</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/orders</code></td>
+<td>200</td>
+<td>Open orders of every strategy</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/api/orders/:strategy/:order_id</code></td>
+<td>202</td>
+<td>Modify</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/api/orders/:strategy/:order_id</code></td>
+<td>202</td>
+<td>Cancel one</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/api/orders/cancel-all</code></td>
+<td>202</td>
+<td>Cancel everything</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/fills</code></td>
+<td>200</td>
+<td>The last 1,000 fills</td>
+</tr>
+<tr>
+<td>GET, PUT</td>
+<td><code>/api/ladder-config</code></td>
+<td>200</td>
+<td>Order size defaults, memory only</td>
+</tr>
+<tr>
+<td>GET, PUT, DELETE</td>
+<td><code>/api/workspaces</code></td>
+<td>200</td>
+<td>Saved window layouts</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/api/workspaces/last</code></td>
+<td>200</td>
+<td>Marks the last used</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/*</code></td>
+<td>200</td>
+<td>The dashboard's static files</td>
+</tr>
+</tbody>
+</table>
+<h2 id="health-and-sim">Health and sim<a class="headerlink" href="#health-and-sim" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>http://localhost:3000/api/health
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ok"</span><span class="p">,</span><span class="nt">"version"</span><span class="p">:</span><span class="s2">"0.10.0"</span><span class="p">,</span><span class="nt">"environment"</span><span class="p">:</span><span class="s2">"Production"</span><span class="p">,</span><span class="nt">"production"</span><span class="p">:</span><span class="kc">true</span><span class="p">}</span>
+</code></pre></div>
+<p><code>environment</code> is the config's top-level value, or <code>Live Sim</code> / <code>Historical Sim</code> once slick-sim's feeds
+are known. <code>production</code> is false for anything but empty, <code>production</code> or <code>prod</code> in any case.</p>
+<p><code>GET /api/sim</code> and <code>POST /api/sim/replay</code> are covered in <a href="../simulator/#rest-endpoints">Simulator</a>.
+Off the <code>Sim</code> environment <code>GET /api/sim</code> answers <code>{"enabled":false,"environment":"Production"}</code>.</p>
+<h2 id="brokers">Brokers<a class="headerlink" href="#brokers" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>http://localhost:3000/api/brokers
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="nt">"brokers"</span><span class="p">:[</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"Coinbase"</span><span class="p">,</span><span class="nt">"md"</span><span class="p">:{</span><span class="nt">"enabled"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"connected"</span><span class="p">:</span><span class="kc">true</span><span class="p">},</span><span class="nt">"order"</span><span class="p">:{</span><span class="nt">"enabled"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"connected"</span><span class="p">:</span><span class="kc">true</span><span class="p">}},</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"Hyperliquid"</span><span class="p">,</span><span class="nt">"md"</span><span class="p">:{</span><span class="nt">"enabled"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"connected"</span><span class="p">:</span><span class="kc">true</span><span class="p">},</span><span class="nt">"order"</span><span class="p">:{</span><span class="nt">"enabled"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">"connected"</span><span class="p">:</span><span class="kc">false</span><span class="p">}}</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">]}</span>
+</code></pre></div>
+<p><code>id</code> is the number <code>POST /api/orders</code> takes as <code>broker_id</code>. Ids are fixed by the
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/include/slick-trader/events/event.hpp"><code>BrokerId</code></a>
+enum: 1 is Coinbase and 3 is Hyperliquid. The enum names other brokers too (2, 4, 5 and 6), but only
+brokers this engine built and registered are listed, so read the list rather than assuming one. The same shape arrives as a
+<code>broker_status</code> WebSocket message whenever any flag changes.</p>
+<h2 id="strategies">Strategies<a class="headerlink" href="#strategies" title="Permanent link">&para;</a></h2>
+<h3 id="list">List<a class="headerlink" href="#list" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>http://localhost:3000/api/strategies
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">[</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"MANUAL"</span><span class="p">,</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"MANUAL"</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"running"</span><span class="p">,</span><span class="nt">"halt_reason"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"builtin"</span><span class="p">},</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"MM"</span><span class="p">,</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"MM"</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"halted"</span><span class="p">,</span><span class="nt">"halt_reason"</span><span class="p">:</span><span class="s2">"Loss limit breached"</span><span class="p">,</span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"plugin"</span><span class="p">}</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">]</span>
+</code></pre></div>
+<p><code>status</code> is one of:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>halted</code></td>
+<td>The risk manager has it halted. <code>halt_reason</code> says why</td>
+</tr>
+<tr>
+<td><code>paused</code></td>
+<td>The StrategyManager auto-paused it. <code>halt_reason</code> carries the pause reason</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Started</td>
+</tr>
+<tr>
+<td><code>stopped</code></td>
+<td>Not started</td>
+</tr>
+</tbody>
+</table>
+<p><code>type</code> is <code>builtin</code> for MANUAL and <code>plugin</code> for everything else. MANUAL is always registered and
+always running. The list carries no parameters or instruments.</p>
+<h3 id="control">Control<a class="headerlink" href="#control" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:3000/api/strategies/MM/control<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"action":"stop"}'</span>
+</code></pre></div>
+<p><code>action</code> is <code>start</code> or <code>resume</code> (both start it), <code>stop</code> or <code>pause</code> (both stop it). The answer is
+<code>{"success":true,"strategy_id":"MM","action":"stop"}</code>. An unknown id is a 404, any other action a 400.
+Starting also clears an auto-pause. Nothing is persisted: the strategy's <code>enabled</code> flag in its config
+file does not change.</p>
+<p><code>pause</code> and <code>resume</code> here are only aliases. They are not the risk manager's halt, which is below.</p>
+<h3 id="halt-and-resume">Halt and resume<a class="headerlink" href="#halt-and-resume" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:3000/api/strategies/MM/halt<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"reason":"desk call"}'</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:3000/api/strategies/MM/resume
+</code></pre></div>
+<p><code>reason</code> defaults to <code>Manual halt via API</code>. A halted strategy's new orders fail pre-trade risk
+(<code>Strategy halted: &lt;reason&gt;</code>). Neither route checks that the strategy exists, so a typo succeeds and
+halts a name nothing uses. Halts live in memory and are gone after a restart.</p>
+<div class="admonition warning">
+<p class="admonition-title">Halting MANUAL stops dashboard orders</p>
+<p>Dashboard and <code>POST /api/orders</code> orders are booked to MANUAL, so halting <code>MANUAL</code> makes every one
+of them come back 422.</p>
+</div>
+<h3 id="risk-limits">Risk limits<a class="headerlink" href="#risk-limits" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>curl<span class="w"> </span>http://localhost:3000/api/strategies/MM/risk
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://localhost:3000/api/strategies/MM/risk<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"max_position_size":5,"max_order_value":250000,"max_orders_per_second":20,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="s1">       "max_loss_per_strategy":-2000,"instrument_limits":{"BTC-USD":{"max_position_size":1}}}'</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_position_size</code></td>
+<td>number</td>
+<td>Per instrument, in quantity units</td>
+</tr>
+<tr>
+<td><code>max_order_value</code></td>
+<td>number</td>
+<td>Notional per order</td>
+</tr>
+<tr>
+<td><code>max_orders_per_second</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_loss_per_strategy</code></td>
+<td>number</td>
+<td>Negative, the loss at which it halts</td>
+</tr>
+<tr>
+<td><code>instrument_limits</code></td>
+<td>object</td>
+<td>Per instrument: <code>max_position_size</code>, <code>max_order_value</code>. Only present on GET when set</td>
+</tr>
+<tr>
+<td><code>halted</code></td>
+<td>boolean</td>
+<td>GET only</td>
+</tr>
+</tbody>
+</table>
+<p>The PUT merges: a field you leave out keeps its value, and each instrument you name replaces that
+instrument's whole entry. A strategy with no limits reads back the defaults
+(<code>max_position_size</code> 1,000,000, <code>max_order_value</code> 100,000, 100 orders per second, loss <code>-10000</code>), and
+a PUT on an unknown id quietly creates an entry for it. Limits are memory only: a restart goes back to
+the strategy's config file.</p>
+<h3 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl<span class="w"> </span>http://localhost:3000/api/strategies/MM/config
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://localhost:3000/api/strategies/MM/config<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"spread_bps":4,"max_inventory":2}'</span>
+</code></pre></div>
+<p>GET returns the strategy's current parameters object. PUT takes a JSON object and:</p>
+<ol>
+<li>Publishes it on the event bus, so the StrategyManager worker applies it with <code>on_config()</code> on the
+   thread that owns the strategy's state.</li>
+<li>Writes it to disk as the strategy's <code>parameters</code> block, replacing the old one whole. It looks for
+   the <code>*.config.json</code> under <code>strategies.strategy_configs_folder</code> whose <code>name</code> matches, else the inline
+   entry in a legacy <code>strategies</code> array in the main config. <code>enabled</code> and <code>risk_limits</code> stay as written.</li>
+</ol>
+<p>The <code>200</code> (<code>{"success":true,"message":"Config updated successfully","strategy_id":"MM"}</code>) comes after
+the publish, before the strategy has applied it. A failed write, or no file to write to, is only
+logged, so the strategy runs with the new values and loses them at a restart.</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>Not an object, or the strategy has no config support</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Unknown strategy</td>
+</tr>
+<tr>
+<td>503</td>
+<td>No bus producer, the JSON is over 64 KB, or the name is 64 bytes or longer</td>
+</tr>
+</tbody>
+</table>
+<p>An update replaces every parameter. MANUAL's <code>instruments</code> list is one of them: a PUT without it lists
+every instrument again (see <a href="../web-dashboard/#instruments-and-streams">Dashboard</a>).</p>
+<h2 id="positions-and-pl">Positions and P&amp;L<a class="headerlink" href="#positions-and-pl" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>curl<span class="w"> </span>http://localhost:3000/api/positions
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>curl<span class="w"> </span>http://localhost:3000/api/positions/MM
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>curl<span class="w"> </span>http://localhost:3000/api/pnl
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>curl<span class="w"> </span>http://localhost:3000/api/pnl/MM
+</code></pre></div>
+<p><code>/api/positions</code> is an object keyed by strategy, each an array. Flat positions are left out, and a
+strategy with none is left out altogether.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span><span class="nt">"MM"</span><span class="p">:[{</span><span class="nt">"instrument"</span><span class="p">:</span><span class="s2">"BTC-USD"</span><span class="p">,</span><span class="nt">"quantity"</span><span class="p">:</span><span class="mf">0.5</span><span class="p">,</span><span class="nt">"avg_price"</span><span class="p">:</span><span class="mf">64000.0</span><span class="p">,</span><span class="nt">"realized_pnl"</span><span class="p">:</span><span class="mf">12.3</span><span class="p">,</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">        </span><span class="nt">"unrealized_pnl"</span><span class="p">:</span><span class="mf">4.1</span><span class="p">,</span><span class="nt">"mark_price"</span><span class="p">:</span><span class="mf">64010.0</span><span class="p">,</span><span class="nt">"last_update_time"</span><span class="p">:</span><span class="mi">83412000000000</span><span class="p">}]}</span>
+</code></pre></div>
+<p><code>/api/positions/:id</code> is the same array for one strategy, without <code>unrealized_pnl</code> and <code>mark_price</code>,
+and <code>[]</code> for one with no position.</p>
+<p><code>/api/pnl</code> is an object keyed by strategy. <code>/api/pnl/:id</code> is the same entry with <code>strategy_id</code> added,
+and an unknown id gets zeros with a 200.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p">{</span><span class="nt">"MM"</span><span class="p">:{</span><span class="nt">"realized_pnl"</span><span class="p">:</span><span class="mf">11.8</span><span class="p">,</span><span class="nt">"unrealized_pnl"</span><span class="p">:</span><span class="mf">4.1</span><span class="p">,</span><span class="nt">"total_fees"</span><span class="p">:</span><span class="mf">0.5</span><span class="p">,</span><span class="nt">"total_pnl"</span><span class="p">:</span><span class="mf">15.9</span><span class="p">,</span><span class="nt">"timestamp_ns"</span><span class="p">:</span><span class="mi">83412000000000</span><span class="p">}}</span>
+</code></pre></div>
+<p><code>realized_pnl</code> here is net of realized fees, while the <code>realized_pnl</code> on a position is gross. Only
+strategies that have held a position appear. See <a href="../positions-pnl-risk/">Positions, P&amp;L and risk</a>.</p>
+<h2 id="orders">Orders<a class="headerlink" href="#orders" title="Permanent link">&para;</a></h2>
+<p>Every order the dashboard or this API places is booked to the built-in MANUAL strategy. Its risk
+limits apply before the order goes out.</p>
+<div class="admonition warning">
+<p class="admonition-title">Orders go wherever the broker URLs point</p>
+<p>With the example config that is the real Coinbase, so an order from the dashboard or <code>curl</code> is live.
+To try things out first, point the broker at a simulator, see <a href="../simulator/">Simulator</a>.</p>
+</div>
+<h3 id="place-an-order">Place an order<a class="headerlink" href="#place-an-order" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:3000/api/orders<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"instrument":"BTC-USD","broker_id":1,"side":"buy","type":"limit","price":50000,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="s1">       "quantity":0.01,"time_in_force":0}'</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instrument</code></td>
+<td>string</td>
+<td>yes</td>
+<td>As the broker names it. Event headers hold 31 characters, so a longer name is cut</td>
+</tr>
+<tr>
+<td><code>broker_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>An id from <code>/api/brokers</code>. Read as a 64-bit integer, then range checked, so 258 is not broker 2</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>string</td>
+<td>yes</td>
+<td><code>buy</code>, <code>sell</code>, <code>BUY</code> or <code>SELL</code></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>number</td>
+<td>yes</td>
+<td>Base units. The handler does not check the sign</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td>no</td>
+<td><code>market</code> (default) or <code>limit</code>, lower case only</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td>number</td>
+<td>limit orders</td>
+<td>A limit price of 0 or less is a 400</td>
+</tr>
+<tr>
+<td><code>time_in_force</code></td>
+<td>integer</td>
+<td>no</td>
+<td>0 to 4, default 0</td>
+</tr>
+</tbody>
+</table>
+<p>Time in force is a number, the
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/include/slick-trader/utils/order_types.hpp"><code>TimeInForce</code></a>
+enum:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>GTC</td>
+<td>The default</td>
+</tr>
+<tr>
+<td>1</td>
+<td>IOC</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>FOK</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>GTD</td>
+<td>The API has no field for the end time</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DAY</td>
+<td>Expires with the session. The crypto brokers reject it</td>
+</tr>
+</tbody>
+</table>
+<p>The API passes the number through. The dashboard is the one that turns a market order left on GTC or
+DAY into IOC, so a market order sent here with <code>time_in_force</code> 0 goes out as asked and the broker
+decides.</p>
+<p>The success answer is 202:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span><span class="nt">"success"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"message"</span><span class="p">:</span><span class="s2">"Order submitted successfully"</span><span class="p">,</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w"> </span><span class="nt">"order"</span><span class="p">:{</span><span class="nt">"strategy_id"</span><span class="p">:</span><span class="s2">"MANUAL"</span><span class="p">,</span><span class="nt">"instrument"</span><span class="p">:</span><span class="s2">"BTC-USD"</span><span class="p">,</span><span class="nt">"broker_id"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"side"</span><span class="p">:</span><span class="s2">"buy"</span><span class="p">,</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">          </span><span class="nt">"quantity"</span><span class="p">:</span><span class="mf">0.01</span><span class="p">,</span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"limit"</span><span class="p">,</span><span class="nt">"price"</span><span class="p">:</span><span class="mf">50000.0</span><span class="p">,</span><span class="nt">"time_in_force"</span><span class="p">:</span><span class="mi">0</span><span class="p">}}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">The answer carries no order id</p>
+<p>The engine makes the client order id, <code>MANUAL_&lt;nanosecond timestamp&gt;</code>, and the response does not
+repeat it. It is in <code>GET /api/orders</code> right away (status <code>PENDING_NEW</code>, empty <code>order_id</code>) and in
+the <code>order_update</code> acks. The broker's <code>order_id</code> shows up once the ack arrives. <code>price</code> reads
+<code>null</code> for a market order.</p>
+</div>
+<p>Errors, in the order the handler checks them:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td><code>Missing required fields: instrument, broker_id, side, quantity</code>, or a field of the wrong JSON type (<code>Invalid JSON: ...</code>)</td>
+</tr>
+<tr>
+<td>400</td>
+<td><code>No broker N in this engine. It has: ...</code>: the id is not a built, registered broker</td>
+</tr>
+<tr>
+<td>503</td>
+<td><code>&lt;broker&gt;: Broker order connector disabled</code> or <code>... disconnected</code></td>
+</tr>
+<tr>
+<td>400</td>
+<td><code>Invalid time_in_force</code>, <code>Invalid side</code>, <code>Invalid order type</code>, or <code>Limit orders require a valid price</code></td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>Strategy not found</code>, when MANUAL is missing</td>
+</tr>
+<tr>
+<td>422</td>
+<td><code>Order rejected: &lt;reason&gt;</code> from MANUAL's pre-trade checks: a position, order value or rate limit, or a halt</td>
+</tr>
+</tbody>
+</table>
+<p>A 202 only means the order was queued. A broker can still refuse it, and that arrives as an
+<code>order_update</code> with <code>event</code> <code>reject</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">A limit order with no price gets through the check</p>
+<p>The price check is <code>price &lt;= 0</code>, and a missing price is NaN, which fails that comparison. The
+order is queued as a limit with a null price. Always send <code>price</code> with <code>"type":"limit"</code>.</p>
+</div>
+<p><strong>post_only.</strong> The handler passes <code>post_only = true</code> for every order. The strategy base clears it for
+CME and ICE, which have no such instruction. What a connector does with it for a market or IOC order
+is up to the connector: the Hyperliquid connector turns the flag into an ALO (post only) order
+whatever the time in force.</p>
+<h3 id="list-open-orders">List open orders<a class="headerlink" href="#list-open-orders" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>curl<span class="w"> </span>http://localhost:3000/api/orders
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">[{</span><span class="nt">"strategy_id"</span><span class="p">:</span><span class="s2">"MANUAL"</span><span class="p">,</span><span class="nt">"order_id"</span><span class="p">:</span><span class="s2">"0a1b..."</span><span class="p">,</span><span class="nt">"client_order_id"</span><span class="p">:</span><span class="s2">"MANUAL_83412000000000"</span><span class="p">,</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nt">"instrument"</span><span class="p">:</span><span class="s2">"BTC-USD"</span><span class="p">,</span><span class="nt">"side"</span><span class="p">:</span><span class="s2">"buy"</span><span class="p">,</span><span class="nt">"type"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"price"</span><span class="p">:</span><span class="mf">50000.0</span><span class="p">,</span><span class="nt">"qty"</span><span class="p">:</span><span class="mf">0.01</span><span class="p">,</span><span class="nt">"filled_qty"</span><span class="p">:</span><span class="mf">0.0</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="nt">"remaining_qty"</span><span class="p">:</span><span class="mf">0.01</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ACKNOWLEDGED"</span><span class="p">,</span><span class="nt">"created_time"</span><span class="p">:</span><span class="mi">1764547200000000000</span><span class="p">,</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span><span class="nt">"last_update_time"</span><span class="p">:</span><span class="mi">83412100000000</span><span class="p">}]</span>
+</code></pre></div>
+<p>The web server keeps this list itself from the order events it reads off the bus, so it covers every
+strategy's orders, not only MANUAL's. <code>type</code> is the <code>OrderType</code> number (0 market, 1 limit, 2 stop,
+3 stop-limit, 4 bracket). <code>status</code> is <code>PENDING_NEW</code>, <code>PENDING_MODIFY</code>, <code>PENDING_CANCEL</code>,
+<code>ACKNOWLEDGED</code>, <code>PARTIALLY_FILLED</code>, <code>FILLED</code>, <code>CANCELLED</code> or <code>REJECTED</code>, as the last event set it. An
+order leaves the list when its fill, cancel or reject event arrives. <code>order_id</code> is empty until the ack.
+A strategy name is recovered from the client id (everything before the last <code>_</code>) for orders the web
+server did not place.</p>
+<h3 id="modify-cancel-cancel-all">Modify, cancel, cancel all<a class="headerlink" href="#modify-cancel-cancel-all" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># order_id and client_order_id as /api/orders lists them</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://localhost:3000/api/orders/MANUAL/&lt;order_id&gt;<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"client_order_id":"&lt;client_order_id&gt;","new_price":50010,"new_quantity":0.02}'</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span>http://localhost:3000/api/orders/MANUAL/&lt;order_id&gt;<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"client_order_id":"&lt;client_order_id&gt;"}'</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span>http://localhost:3000/api/orders/cancel-all
+</code></pre></div>
+<ul>
+<li><strong>Modify.</strong> <code>client_order_id</code> is required, and at least one of <code>new_price</code> and <code>new_quantity</code>. What
+  you leave out keeps the order's current value. <code>new_quantity</code> is the new total size, not a delta.
+  The order must be one the named strategy knows (404 <code>Order not found</code>), and <code>:order_id</code> in the path
+  is only logged. 202 <code>{"success":true,"message":"Modify request submitted"}</code>.</li>
+<li><strong>Cancel.</strong> <code>:order_id</code> is the broker's id and goes into the cancel request, so cancel only after
+  the ack has filled it in. <code>client_order_id</code> is required. Only the strategy is checked (404
+  <code>Strategy not found</code>): an order id the strategy does not know still answers 202. 202
+  <code>{"success":true,"message":"Cancel request submitted"}</code>.</li>
+<li><strong>Cancel all.</strong> Asks every strategy to cancel its open orders that already have a broker id, and
+  answers <code>{"success":true,"message":"Cancel all request submitted","strategies_affected":N}</code>, where <code>N</code>
+  counts strategies, not orders.</li>
+</ul>
+<p>In all three the order stays in <code>/api/orders</code> until the broker's cancel or fill event arrives, because
+a cancel can be refused. A cancel of an order the web server no longer tracks produces no
+<code>order_update</code>.</p>
+<h2 id="fills">Fills<a class="headerlink" href="#fills" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>curl<span class="w"> </span>http://localhost:3000/api/fills
+</code></pre></div>
+<p>The last 1,000 fills, oldest first, kept in memory. Each is the exact message the WebSocket sent,
+with a <code>seq</code> that grows by one per fill, so a client that fetched this and then listened can drop what
+it sees twice. The shapes are under <a href="../web-websocket/#order_update"><code>order_update</code></a>. Fills a broker
+replays from its journal at startup are not in the list. A restart empties it.</p>
+<h2 id="ladder-config">Ladder config<a class="headerlink" href="#ladder-config" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>curl<span class="w"> </span>http://localhost:3000/api/ladder-config
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://localhost:3000/api/ladder-config<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"default_qty":0.01,"per_instrument":{"BTC-USD":{"default_qty":0.001,"default_broker_id":1}}}'</span>
+</code></pre></div>
+<p>GET returns the config's <code>web_service.ladder_config</code> as it stands, or <code>{"default_qty":0.01,"per_instrument":{}}</code>
+when there is none. The PUT replaces the whole object, and the only check is that <code>default_qty</code>
+exists. Other keys come back as sent. The ladder's order quantity box reads <code>default_qty</code> and
+<code>per_instrument[&lt;instrument&gt;].default_qty</code>, and the Ticket reads <code>default_broker_id</code>.</p>
+<p>It is memory only. The dashboard PUTs it each time you type a new quantity on a ladder, and all of it
+is lost at a restart. Put what you want to keep in <code>web_service.ladder_config</code> in the config file.
+Each dashboard sends the whole object it loaded, so the last writer wins.</p>
+<h2 id="workspaces">Workspaces<a class="headerlink" href="#workspaces" title="Permanent link">&para;</a></h2>
+<p>A workspace is a named set of tool windows. The file is the one in <code>web_server_workspaces_file</code>
+(default <code>state/workspaces.json</code>), written on every change to a temp file that is renamed over the old
+one, so a crash leaves it whole. See <a href="../web-dashboard/#workspaces">Dashboard</a> for what the dashboard
+does with it.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>curl<span class="w"> </span>http://localhost:3000/api/workspaces
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://localhost:3000/api/workspaces<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"name":"Morning","windows":[{"tool":"ladder","left":-1280,"top":40,"width":360,"height":720,</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="s1">       "params":{"instrument":"ZNZ6"}}]}'</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://localhost:3000/api/workspaces/last<span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"name":"Default"}'</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span>http://localhost:3000/api/workspaces<span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"name":"Morning"}'</span>
+</code></pre></div>
+<p>GET returns the whole document:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="p">{</span><span class="nt">"last"</span><span class="p">:</span><span class="s2">"Morning"</span><span class="p">,</span><span class="nt">"workspaces"</span><span class="p">:{</span><span class="nt">"Default"</span><span class="p">:{</span><span class="nt">"windows"</span><span class="p">:[]},</span><span class="nt">"Morning"</span><span class="p">:{</span><span class="nt">"windows"</span><span class="p">:[]}}}</span>
+</code></pre></div>
+<p>The three writes answer <code>{"status":"ok"}</code>. The name travels in the body, so it needs no URL encoding.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PUT /api/workspaces</code></td>
+<td>Saves <code>windows</code> under <code>name</code> and makes it the last used. Replaces a workspace of that name</td>
+</tr>
+<tr>
+<td><code>PUT /api/workspaces/last</code></td>
+<td>Marks <code>name</code> the last used. 404 if it does not exist</td>
+</tr>
+<tr>
+<td><code>DELETE /api/workspaces</code></td>
+<td>Removes <code>name</code>. If it was the last used, <code>Default</code> becomes it</td>
+</tr>
+</tbody>
+</table>
+<p>Limits, all a 400 unless noted:</p>
+<ul>
+<li><code>name</code> is a string of 1 to 64 bytes with no control characters. ASCII blanks, no-break spaces and
+  ideographic spaces around it are trimmed (<code>"Morning "</code> is <code>Morning</code>).</li>
+<li><code>windows</code> is an array of at most 128. Each needs a <code>tool</code> (1 to 32 characters) and integer <code>left</code>,
+  <code>top</code>, <code>width</code> and <code>height</code>. A negative <code>left</code> or <code>top</code> is normal on a second screen.</li>
+<li><code>params</code> is optional: an object whose keys and values are strings of at most 128 bytes each.</li>
+<li>Any other key in a window is dropped.</li>
+<li><code>Default</code> always exists and cannot be deleted. Deleting or marking a missing name is a 404.</li>
+<li>A write that fails on disk is a 500, and the in-memory copy goes back to what it was.</li>
+</ul>
+<p>A file that is not valid, or a workspace in it that is, is dropped at startup with a warning, not
+the rest of the file.</p>
+<h2 id="static-files-and-the-app-path">Static files and the app path<a class="headerlink" href="#static-files-and-the-app-path" title="Permanent link">&para;</a></h2>
+<p>Every other <code>GET</code> is looked up under <code>web_server_static_path</code>:</p>
+<ul>
+<li><code>/</code> is <code>index.html</code>. <code>tool.html</code>, <code>css/</code>, <code>js/</code> and <code>lib/</code> are served as they are.</li>
+<li>The content type comes from the extension: <code>.html</code>, <code>.css</code>, <code>.js</code>, <code>.json</code>, <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>,
+  <code>.svg</code> and <code>.ico</code> are known, anything else is <code>application/octet-stream</code>. Browsers refuse a module
+  that is not <code>application/javascript</code>, so a vendored library keeps a <code>.js</code> name.</li>
+<li>Every file answers <code>Cache-Control: no-cache</code>, and the whole file is read from disk on each request.</li>
+<li>A path that resolves outside the web root is a 403 <code>Invalid path</code>, a missing file a 404
+  <code>File not found</code>. An unknown <code>GET /api/...</code> path falls through to here, so it also answers a 404.</li>
+<li><code>/app/&lt;anything&gt;</code> answers <code>302</code> with <code>Location: /?grouped</code>. The Windows helper
+  <code>slick-trader-app.exe</code> opens each dashboard at <code>/app/&lt;token&gt;/</code> so the browser names its windows
+  after the path. See <a href="../web-dashboard/#windows-only-parts">Dashboard</a>.</li>
+</ul>
+<h2 id="cors-and-unhandled-methods">CORS and unhandled methods<a class="headerlink" href="#cors-and-unhandled-methods" title="Permanent link">&para;</a></h2>
+<p>With <code>web_server_cors</code> true (the default) every answer carries
+<code>Access-Control-Allow-Origin: *</code>, <code>Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS</code> and
+<code>Access-Control-Allow-Headers: Content-Type</code>. Set it to false to drop all three.</p>
+<div class="admonition warning">
+<p class="admonition-title">OPTIONS has no route</p>
+<p>The server registers no <code>OPTIONS</code> handler, although it lists the method. uWebSockets closes the
+connection of a request no route matches, without a response. A browser's CORS preflight, which a
+cross-origin <code>PUT</code>, <code>DELETE</code> or JSON <code>POST</code> triggers, therefore fails. <code>HEAD</code>, <code>PATCH</code> and a <code>POST</code>
+to a path with no route get the same treatment. Cross-origin use works for plain <code>GET</code>s only, and
+the dashboard itself is same-origin.</p>
+</div>
+<h2 id="where-handlers-run">Where handlers run<a class="headerlink" href="#where-handlers-run" title="Permanent link">&para;</a></h2>
+<p>Every handler runs on the web server's thread. The ones that touch engine state do it directly:
+order, cancel and modify calls go to MANUAL's <code>StrategyBase</code> methods, start and stop to the
+<code>StrategyManager</code>, and halt, resume and risk limit writes to the <code>RiskManager</code>. Strategy parameter
+updates are the exception: they go over the event bus so the StrategyManager worker applies them. See
+<a href="../architecture/">Architecture</a>.</p>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../web-websocket/">WebSocket</a> for the live side of everything above.</li>
+<li><a href="../web-dashboard/">Web dashboard</a> for the UI that calls these routes.</li>
+<li><a href="../configuration/">Configuration</a> for the <code>web_service</code> keys.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SlickQuant/slick-trader" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

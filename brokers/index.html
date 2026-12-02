@@ -1,0 +1,2177 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard">
+      
+      
+      
+        <link rel="canonical" href="https://slickquant.github.io/slick-trader/brokers/">
+      
+      
+        <link rel="prev" href="../strategies-reference/">
+      
+      
+        <link rel="next" href="../extending/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Brokers - Slick Trader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#brokers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Slick Trader" class="md-header__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Slick Trader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Brokers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Slick Trader" class="md-nav__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Slick Trader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Order lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../market-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../positions-pnl-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brokers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-broker-plugs-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a broker plugs in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-broker-publishes-at-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a broker publishes at startup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side by side
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Side by side">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#market-data-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Market data requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-types-and-time-in-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order types and time in force
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Order types and time in force">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coinbase-order-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coinbase order types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hyperliquid-order-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hyperliquid order types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-state-and-duplicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order state and duplicates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Order state and duplicates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coinbase-order-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coinbase order state
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hyperliquid-order-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hyperliquid order state
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-fills-are-derived" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How fills are derived
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How fills are derived">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coinbase-fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coinbase fills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hyperliquid-fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hyperliquid fills
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reconnect-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconnect behaviour
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fees
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credentials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared helpers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and test
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build and test
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://slickquant.github.io/slick-trader/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-broker-plugs-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a broker plugs in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-broker-publishes-at-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a broker publishes at startup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side by side
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Side by side">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#market-data-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Market data requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-types-and-time-in-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order types and time in force
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Order types and time in force">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coinbase-order-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coinbase order types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hyperliquid-order-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hyperliquid order types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-state-and-duplicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order state and duplicates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Order state and duplicates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coinbase-order-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coinbase order state
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hyperliquid-order-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hyperliquid order state
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-fills-are-derived" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How fills are derived
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How fills are derived">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coinbase-fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coinbase fills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hyperliquid-fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hyperliquid fills
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reconnect-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconnect behaviour
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fees
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credentials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared helpers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SlickQuant/slick-trader/edit/master/docs/brokers.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="brokers">Brokers<a class="headerlink" href="#brokers" title="Permanent link">&para;</a></h1>
+<p>Two broker adapters are built in: Coinbase Advanced Trade and Hyperliquid. Each is a market data
+connector and an order connector, with a worker thread apiece, wrapped in one <code>IBroker</code>. The two adapters differ in what they
+accept, how they report fills, and what they do when a connection drops. Config keys are on
+<a href="../configuration/#brokers">Configuration</a>. To write another, see <a href="../extending/">Adding a broker</a>.</p>
+<p><code>BrokerId</code> also lists <code>ALPACA</code>, <code>SIMULATED</code>, <code>CME</code> and <code>ICE</code>. They are identifiers only. No Alpaca
+or simulated adapter exists in this repository, and CME and ICE are brokers kept out of tree.</p>
+<div class="admonition warning">
+<p class="admonition-title">Hyperliquid cannot place orders in this build</p>
+<p>The order connector's <code>private_key_</code> is never assigned, so <code>connect()</code> always fails with <code>Private key
+not set</code> and the connector never starts. Market data works. Nothing reads the environment variable the
+error message names. See <a href="#credentials">Credentials</a>.</p>
+</div>
+<h2 id="how-a-broker-plugs-in">How a broker plugs in<a class="headerlink" href="#how-a-broker-plugs-in" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/SlickQuant/slick-trader/blob/master/include/slick-trader/brokers/ibroker.hpp"><code>IBroker</code></a>
+is the whole surface the engine sees: <code>get_broker_id()</code>, <code>get_broker_name()</code>, <code>register_broker()</code>,
+<code>start()</code>, <code>stop()</code>, an optional <code>begin_stop()</code> and an optional <code>get_fees()</code>. The two connector interfaces
+(<code>IMarketDataConnector</code>, <code>IOrderConnector</code>) are internal to the adapter. The engine never touches them.</p>
+<p>A broker joins the build in three steps.</p>
+<ol>
+<li><strong>Register.</strong> One line at namespace scope in a <code>.cpp</code> of the adapter:
+   <code>SLICK_TRADER_REGISTER_BROKER("coinbase", CoinbaseBroker);</code>. It adds a factory to
+   <a href="https://github.com/SlickQuant/slick-trader/blob/master/include/slick-trader/core/broker_registry.hpp"><code>BrokerRegistry</code></a>
+   during static initialisation. The key is lower-cased and matched case-insensitively against the config's
+   <code>brokers[].name</code>. A duplicate key is refused and the first registration stays. The factory takes the broker's
+   JSON block, the event multiplexer, the control queue, the broker's own market data request queue and the
+   shared order request queue. A constructor that throws is caught and reported as <code>Failed to create broker</code>.</li>
+<li><strong>Build as an OBJECT library.</strong> <code>slick_trader_add_broker()</code> creates the target as <code>OBJECT</code> on purpose.
+   Nothing in the core names the registration, so from a static library the linker would drop the object file
+   and the broker would vanish from the registry without an error. Object files go to the linker one by one,
+   and the initialiser survives. <code>slick_trader_link_brokers()</code> links every enabled broker into both the
+   engine and the test binary.</li>
+<li><strong>Switch on.</strong> <code>SLICK_TRADER_ENABLE_COINBASE</code> and <code>SLICK_TRADER_ENABLE_HYPERLIQUID</code> are <code>ON</code> by default.
+   Out-of-tree brokers are listed in <code>SLICK_TRADER_EXTERNAL_BROKERS</code>. See
+   <a href="../building/#brokers">Building</a>.</li>
+</ol>
+<p>An enabled config entry with no adapter in the binary stops startup. The log names what the binary has.</p>
+<h2 id="what-a-broker-publishes-at-startup">What a broker publishes at startup<a class="headerlink" href="#what-a-broker-publishes-at-startup" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>sequenceDiagram
+    autonumber
+    participant E as Main thread
+    participant B as Broker
+    participant C as Control queue
+    participant MD as MD worker thread
+    participant O as Order worker thread
+    E-&gt;&gt;B: BrokerRegistry::create(config, ...)
+    Note over B: connectors built, producers added to the event bus,&lt;br/&gt;name and enabled flags written to BrokerStatusRegistry
+    E-&gt;&gt;B: register_broker()
+    B-&gt;&gt;C: RegisterEvent (market data), OrderConnectorRegisterEvent (order)
+    E-&gt;&gt;C: BrokerRegisterEndEvent
+    E-&gt;&gt;B: start()
+    B-&gt;&gt;MD: start, publish InstrumentDefinitionEvents
+    MD-&gt;&gt;MD: read the market data request queue
+    B-&gt;&gt;O: start, connect, publish acks, fills, rejects, cancels</code></pre>
+<ul>
+<li><strong>Status.</strong> The market data connector sets the broker's display name and <code>md_enabled</code>. The order
+  connector sets <code>order_enabled</code>. The <code>connected</code> flags change as sockets come and go. Strategies read all four
+  through <code>BrokerStatusRegistry</code>, and <code>submit_order()</code> refuses an order when the order flags say no. The
+  manager also uses <code>md_enabled</code> to decide whether to wait on a connector's request queue. A connector with
+  its block missing or empty, or <code>enabled: false</code>, is disabled.</li>
+<li><strong>Producers.</strong> Each connector adds its own producer buffer to the event multiplexer. That buffer has a single
+  writer, the connector's worker.</li>
+<li><strong>Registration.</strong> An enabled connector writes a register event on the control queue. The event carries the
+  producer id and, for a shared-memory producer, its segment name.</li>
+<li><strong>Definitions.</strong> Each market data connector publishes an <code>InstrumentDefinitionEvent</code> per tradable instrument
+  from its <code>start()</code>. The engine applies the contract multiplier and gives the list to the dashboard's
+  ladders. A failure to fetch the list is logged and leaves ladders with only what strategies subscribe.</li>
+<li><strong>Request cursor.</strong> The market data worker reports how far it has read its request queue. The manager
+  writes no further ahead of it than the queue holds.</li>
+</ul>
+<h2 id="side-by-side">Side by side<a class="headerlink" href="#side-by-side" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Coinbase</th>
+<th>Hyperliquid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Venue</td>
+<td>Advanced Trade REST and WebSocket</td>
+<td>Hyperliquid REST and WebSocket, through its SDK</td>
+</tr>
+<tr>
+<td>Instruments</td>
+<td>Every product in the public product list that is not disabled or view-only. Names like <code>BTC-USD</code>. The contract multiplier is 1 for all of them</td>
+<td>Definitions cover perpetuals only (asset index below 10000), named by bare coin such as <code>BTC</code>. A subscription to a name the SDK's metadata does not know is skipped with an error</td>
+</tr>
+<tr>
+<td>Instrument tick</td>
+<td><code>price_increment</code>, or <code>quote_increment</code> when that is 0</td>
+<td>0, since a perp's tick depends on price. The quantity step comes from the coin's size decimals. Currency <code>USDC</code></td>
+</tr>
+<tr>
+<td>Market data</td>
+<td><code>market_trades</code>, <code>ticker</code> and <code>level2</code> channels</td>
+<td><code>trades</code>, <code>bbo</code>, <code>l2</code> and <code>l2Book</code> channels</td>
+</tr>
+<tr>
+<td><code>TRADE</code></td>
+<td><code>market_trades</code>. The channel names the maker's side, and the connector flips it so <code>side</code> is the aggressor</td>
+<td><code>trades</code>. <code>side</code> is the taker's</td>
+</tr>
+<tr>
+<td><code>QUOTE</code></td>
+<td><code>ticker</code></td>
+<td><code>bbo</code></td>
+</tr>
+<tr>
+<td><code>LEVEL2</code></td>
+<td><code>level2</code>. A snapshot, then updates</td>
+<td><code>l2</code>, a compressed diff channel the connector expands with its own price index. Published as snapshot then updates</td>
+</tr>
+<tr>
+<td><code>ORDER_BOOK</code></td>
+<td>The same <code>level2</code> channel as <code>LEVEL2</code></td>
+<td><code>l2Book</code>, a full book on every message, each published as a snapshot</td>
+</tr>
+<tr>
+<td><code>MBO</code></td>
+<td>Logged and ignored</td>
+<td>Logged and ignored</td>
+</tr>
+<tr>
+<td>Not implemented</td>
+<td><code>candles</code> and <code>status</code> handlers are empty</td>
+<td></td>
+</tr>
+<tr>
+<td>Order entry</td>
+<td>REST. Order updates over the authenticated <code>user</code> WebSocket channel</td>
+<td>The SDK's <code>Exchange</code> (REST). Fills and cancels over the <code>userFills</code> and <code>orderUpdates</code> streams</td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td><code>COINBASE_API_KEY</code> and <code>COINBASE_API_SECRET</code> in the environment, read by the SDK</td>
+<td>None can be supplied: see <a href="#credentials">Credentials</a></td>
+</tr>
+<tr>
+<td>Fill journal</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Kill switch on stop</td>
+<td>None. Strategies cancel as they stop</td>
+<td>None. Strategies cancel as they stop</td>
+</tr>
+</tbody>
+</table>
+<p>Both brokers pass the strategy's instrument string to the venue unchanged. A Coinbase strategy that says
+<code>BTC/USD</code> subscribes to nothing.</p>
+<h3 id="market-data-requests">Market data requests<a class="headerlink" href="#market-data-requests" title="Permanent link">&para;</a></h3>
+<p><code>StrategyManager</code> sends one <code>MDSubscription</code> per broker, type and run of instruments, on that broker's own
+queue. Each connector's worker reads them with <code>process_md_request()</code>, which also reports the read position.
+Coinbase and Hyperliquid both add the instruments to their own lists and call the SDK's subscribe. The
+manager counts holders, so a connector sees one request per broker, type and instrument however many
+strategies and ladders want it.</p>
+<h2 id="order-types-and-time-in-force">Order types and time in force<a class="headerlink" href="#order-types-and-time-in-force" title="Permanent link">&para;</a></h2>
+<p>An order that a connector cannot express becomes an <code>OrderRejectEvent</code> on that connector's producer. The
+strategy sees <code>on_reject</code> with the venue's reason text, up to 127 characters.</p>
+<h3 id="coinbase-order-types">Coinbase order types<a class="headerlink" href="#coinbase-order-types" title="Permanent link">&para;</a></h3>
+<p>The connector converts the order type and TIF, then calls the SDK's <code>create_order()</code>, which builds the
+request body. The SDK refuses unsupported combinations locally, before any HTTP request. This table follows
+the SDK source at the minimum version the build requires (2.1.1).</p>
+<table>
+<thead>
+<tr>
+<th>Order type</th>
+<th>GTC</th>
+<th>IOC</th>
+<th>FOK</th>
+<th>GTD</th>
+<th>DAY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MARKET</code></td>
+<td>Rejected</td>
+<td>Sent</td>
+<td>Sent</td>
+<td>Rejected</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td><code>LIMIT</code></td>
+<td>Sent. <code>post_only</code> honoured</td>
+<td>Sent as a smart-order-routed IOC. <code>post_only</code> ignored</td>
+<td>Sent. <code>post_only</code> ignored</td>
+<td>Rejected</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td><code>STOP_LIMIT</code></td>
+<td>Sent. Needs a stop price</td>
+<td>Rejected</td>
+<td>Rejected</td>
+<td>Rejected</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td><code>STOP</code></td>
+<td>Rejected, whatever the TIF</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>BRACKET</code></td>
+<td>Sent as a trigger bracket, whatever the TIF. Needs a stop and a take-profit price, the latter taken from <code>price</code>. A spot BUY is rejected</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>DAY</code> fails in the connector (<code>Unsupported time in force</code>), the rest in the SDK. A <code>GTD</code> order has no end
+time to send, so it fails too. <code>MARKET</code> ignores the price. Orders are sized in base units, never in quote.</p>
+<p>Modify takes a price, a quantity and an optional stop. Cancel goes by broker order id.</p>
+<h3 id="hyperliquid-order-types">Hyperliquid order types<a class="headerlink" href="#hyperliquid-order-types" title="Permanent link">&para;</a></h3>
+<p>Order entry is unreachable today (see the warning at the top), so this is what the code does once a key is
+supplied.</p>
+<table>
+<thead>
+<tr>
+<th>Order type</th>
+<th>Sent as</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MARKET</code></td>
+<td><code>market_open</code> with 5% slippage</td>
+<td>TIF and <code>post_only</code> are not looked at, so <code>DAY</code> is accepted</td>
+</tr>
+<tr>
+<td><code>LIMIT</code>, <code>BRACKET</code></td>
+<td>A limit order</td>
+<td><code>BRACKET</code> is sent as a plain limit</td>
+</tr>
+<tr>
+<td><code>STOP</code></td>
+<td>A trigger order, market on trigger</td>
+<td>Trigger is <code>stop_price</code>, or <code>price</code> when there is none. Always a stop-loss trigger</td>
+</tr>
+<tr>
+<td><code>STOP_LIMIT</code></td>
+<td>A trigger order, limit on trigger</td>
+<td>Limit price is <code>price</code>, or the trigger when there is none</td>
+</tr>
+</tbody>
+</table>
+<p>For <code>LIMIT</code> the TIF maps like this:</p>
+<table>
+<thead>
+<tr>
+<th>TIF</th>
+<th>Sent as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GTC</code></td>
+<td><code>Gtc</code></td>
+</tr>
+<tr>
+<td><code>GTD</code></td>
+<td><code>Gtc</code>. No expiry is sent</td>
+</tr>
+<tr>
+<td><code>IOC</code></td>
+<td><code>Ioc</code></td>
+</tr>
+<tr>
+<td><code>FOK</code></td>
+<td><code>Ioc</code>. It is not fill-or-kill</td>
+</tr>
+<tr>
+<td><code>DAY</code></td>
+<td>Rejected: <code>Hyperliquid does not support time in force DAY</code></td>
+</tr>
+<tr>
+<td>any, with <code>post_only</code></td>
+<td><code>Alo</code>, which overrides the row above</td>
+</tr>
+</tbody>
+</table>
+<p>Modify re-sends the order as a limit with the new price and size, and ignores the new stop price. Cancel goes
+by numeric order id.</p>
+<h2 id="order-state-and-duplicates">Order state and duplicates<a class="headerlink" href="#order-state-and-duplicates" title="Permanent link">&para;</a></h2>
+<h3 id="coinbase-order-state">Coinbase order state<a class="headerlink" href="#coinbase-order-state" title="Permanent link">&para;</a></h3>
+<p>Coinbase reports most things twice. The REST response and the user channel both acknowledge a new order,
+both report a cancel, and the channel repeats updates. <code>CoinbaseOrderStates</code> remembers the last state
+published for each order id, so each change goes out once:</p>
+<ul>
+<li>An ack goes out only if its status, price, stop price or quantity differs from the last one. A price,
+  stop or quantity the update leaves out (the channel has no base size for a pending order) keeps the known
+  value.</li>
+<li>A <code>PENDING_NEW</code> ack is dropped once the order is open, since the REST response can arrive after the
+  channel.</li>
+<li>Once an order has ended, filled or cancelled, further acks and cancels for it are dropped. The last 1024
+  ended orders are remembered, oldest evicted first.</li>
+<li>A refused cancel does not mark the order ended, since the order may still be live.</li>
+</ul>
+<h3 id="hyperliquid-order-state">Hyperliquid order state<a class="headerlink" href="#hyperliquid-order-state" title="Permanent link">&para;</a></h3>
+<p>Fills from the <code>userFills</code> stream are deduplicated by trade id in a set that is never pruned. A fill the
+order response already reported (an order that fills on entry) is published again by the stream, since the
+response carries no trade id to remember.</p>
+<h2 id="how-fills-are-derived">How fills are derived<a class="headerlink" href="#how-fills-are-derived" title="Permanent link">&para;</a></h2>
+<h3 id="coinbase-fills">Coinbase fills<a class="headerlink" href="#coinbase-fills" title="Permanent link">&para;</a></h3>
+<p>Coinbase gives cumulative numbers per order, and the connector turns them into increments. It keeps the
+previous cumulative quantity, average price and total fees per order:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>last_qty   = cumulative_qty - prev_cumulative_qty
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>last_price = (avg * cumulative_qty - prev_avg * prev_cumulative_qty) / last_qty
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>fee        = total_fees - prev_total_fees
+</code></pre></div>
+<p>The average is <code>filled_value / cumulative_quantity</code> when both are positive. A fill is skipped, with a
+warning, when <code>last_qty</code> or <code>last_price</code> is not positive or the price exceeds 1e9. The skip leaves the saved
+state alone, so a sentinel price cannot corrupt the next fill. A fill goes out on an <code>OPEN</code> update when
+<code>number_of_fills</code> grew, and on <code>FILLED</code>. Its <code>fill_id</code> is the fill count and <code>remaining_quantity</code> is the
+order's leaves quantity.</p>
+<h3 id="hyperliquid-fills">Hyperliquid fills<a class="headerlink" href="#hyperliquid-fills" title="Permanent link">&para;</a></h3>
+<p>One fill per <code>userFills</code> entry: price, size, trade id as <code>fill_id</code>, time converted from milliseconds, and
+the fee as a positive amount. An order that fills at entry also produces a fill from the order response, at
+the average price.</p>
+<div class="admonition warning">
+<p class="admonition-title">Hyperliquid fills always report remaining quantity 0</p>
+<p>Every fill event from this connector sets <code>remaining_quantity</code> to 0 and <code>cumulative_filled</code> to that
+fill's own size. <code>StrategyBase</code> takes that as the order being complete, so a partial fill marks the
+order <code>FILLED</code>. MarketMaker treats <code>remaining &lt;= 0</code> as a full fill and clears its quote slot.</p>
+</div>
+<h2 id="reconnect-behaviour">Reconnect behaviour<a class="headerlink" href="#reconnect-behaviour" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Coinbase</th>
+<th>Hyperliquid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market data drops</td>
+<td><code>md_connected</code> goes false and the worker re-sends every subscription on its next pass. Auto-pause stops strategies subscribed to this broker until it returns</td>
+<td>Nothing marks it down. The connector sets <code>md_connected</code> once, in <code>connect()</code>, and has no handler for a dropped socket. A <code>connect()</code> that fails is not retried, and subscription requests made while there is no connection are dropped</td>
+</tr>
+<tr>
+<td>Order connection drops</td>
+<td><code>order_connected</code> goes false, new orders are refused with <code>Broker order connector disconnected</code>, and the connector subscribes the <code>user</code> channel again. The snapshot it gets is processed like any update</td>
+<td>Same as market data: no handler</td>
+</tr>
+<tr>
+<td>Error on the user channel</td>
+<td>Disconnect and reconnect</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>Orders working at the venue when a connection drops are not cancelled by the engine. The Coinbase user
+channel's snapshot after a reconnect re-publishes the state of open orders through the same dedupe.</p>
+<h2 id="fees">Fees<a class="headerlink" href="#fees" title="Permanent link">&para;</a></h2>
+<p>A fill's own fee is used when it is positive. Coinbase sets <code>fee_amount</code> from the order's <code>total_fees</code>
+increment and Hyperliquid from the stream's <code>fee</code> field, as an absolute value. Hyperliquid's fee field is
+signed and the connector takes its absolute value, so a rebate would book as a cost. Otherwise the position
+tracker falls back to its fee structure, which stays at rate 0 because nothing in the engine sets it.</p>
+<p>Both brokers implement <code>IBroker::get_fees()</code>: Coinbase fetches the taker rate and caches it, Hyperliquid
+returns 0.05%. Nothing calls it. The same rate goes into the <code>OrderConnectorRegisterEvent</code>
+at registration, where the engine does not read it. Coinbase makes its REST call for it while registering. The
+Hyperliquid register event names <code>BrokerId::COINBASE</code> and carries 0.5%. Neither value reaches PnL.</p>
+<h2 id="credentials">Credentials<a class="headerlink" href="#credentials" title="Permanent link">&para;</a></h2>
+<p>The engine reads no credentials. They come from environment variables, never from the config file.</p>
+<table>
+<thead>
+<tr>
+<th>Broker</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coinbase</td>
+<td><code>COINBASE_API_KEY</code> and <code>COINBASE_API_SECRET</code>, read by the Coinbase SDK the first time it signs a JWT, then kept for the process. The secret is a PEM EC key. Literal <code>\n</code> sequences and surrounding quotes in the value are fixed up. Market data channels are public and need none</td>
+</tr>
+<tr>
+<td>Hyperliquid</td>
+<td>None can be supplied. The connector wants a hex private key in <code>private_key_</code> and names <code>HYPERLIQUID_PRIVATE_KEY</code> in its error, but no code assigns the member or reads that variable, and the SDK's <code>Exchange</code> takes the key only as a constructor argument</td>
+</tr>
+</tbody>
+</table>
+<p>Market data from Hyperliquid and Coinbase's public channels need no secret. Against
+<a href="../simulator/">slick-sim</a> Coinbase still signs a JWT, so the variables need a valid key even though the
+simulator accepts any well-formed token.</p>
+<h2 id="shared-helpers">Shared helpers<a class="headerlink" href="#shared-helpers" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/SlickQuant/slick-trader/tree/master/include/slick-trader/brokers/common"><code>include/slick-trader/brokers/common/</code></a>
+holds the building blocks out-of-tree brokers share. The built-in brokers use only a few: <code>process_md_request()</code>
+and <code>publish_definition()</code> from <code>md_event_writer.hpp</code>, and <code>is_request_for()</code> from <code>iorder_connector.hpp</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Provides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>md_event_writer.hpp</code></td>
+<td><code>MdEventWriter</code> (trades, levels, orders, status and definitions into a producer buffer), <code>process_md_request()</code>, <code>publish_definition()</code>, the odd and even producer ids</td>
+</tr>
+<tr>
+<td><code>order_event_writer.hpp</code></td>
+<td><code>OrderEventWriter</code>, <code>dispatch_order_request()</code> and fill-journal replay</td>
+</tr>
+<tr>
+<td><code>connector_support.hpp</code></td>
+<td><code>env_or()</code> for credentials, wall clock helpers, <code>StatusLatch</code> for the connected flags</td>
+</tr>
+<tr>
+<td><code>order_entry.hpp</code></td>
+<td>Post-only policy for venues with no post-only order, lot rounding, a request rate limit, the local reject of a new order</td>
+</tr>
+<tr>
+<td><code>fill_journal.hpp</code>, <code>slot_store.hpp</code></td>
+<td>A memory-mapped ring of published fills, replayed after a restart, and the file layout it and session state share</td>
+</tr>
+<tr>
+<td><code>level_book.hpp</code>, <code>order_book_publisher.hpp</code>, <code>shared_top_of_book.hpp</code></td>
+<td>Turn an order-by-order feed into price levels, and share the top of book with the order worker</td>
+</tr>
+<tr>
+<td><code>price_scale.hpp</code></td>
+<td>Exact conversion between a venue's integer prices and <code>price_t</code></td>
+</tr>
+<tr>
+<td><code>polled_link.hpp</code>, <code>kill_switch.hpp</code></td>
+<td>Servicing sockets from the connector's own thread, and a cancel-everything pass when stopping</td>
+</tr>
+<tr>
+<td><code>instrument_directory.hpp</code></td>
+<td>Instruments by symbol and by the venue's numeric id</td>
+</tr>
+</tbody>
+</table>
+<p><code>MdEventWriter</code> and <code>OrderEventWriter</code> both read <code>shm_name</code> for the producer's segment. The in-tree order
+connectors read <code>callback_shm_name</code>. A broker built on <code>OrderEventWriter</code> therefore uses the shorter key.</p>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../extending/">Adding a broker</a></li>
+<li><a href="../market-data/">Market data</a>: the events connectors publish and how the manager builds books</li>
+<li><a href="../order-lifecycle/">Order lifecycle</a>: what happens between <code>submit_order()</code> and a connector</li>
+<li><a href="../configuration/#brokers">Configuration</a>: every connector key</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SlickQuant/slick-trader" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,13 @@
+<map id="slick::trader::FillJournal::Entry" name="slick::trader::FillJournal::Entry">
+<area shape="rect" id="Node000001" title=" " alt="" coords="52,935,212,1024"/>
+<area shape="rect" id="Node000002" href="$structslick_1_1trader_1_1FillJournal_1_1Source.html" title=" " alt="" coords="5,627,165,784"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,781,124,918,119,918,96,785"/>
+<area shape="rect" id="Node000003" href="$structslick_1_1trader_1_1OrderFillEvent.html" title=" " alt="" coords="190,549,344,862"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="214,859,189,912,182,923,178,919,184,909,210,863"/>
+<area shape="rect" id="Node000004" href="$structslick_1_1trader_1_1OrderEvent.html" title=" " alt="" coords="182,405,351,500"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="267,512,269,550,264,549,266,517"/>
+<area shape="rect" id="Node000005" href="$structslick_1_1trader_1_1OrderEventBase.html" title=" " alt="" coords="166,239,367,356"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="267,368,269,406,264,405,266,373"/>
+<area shape="rect" id="Node000006" href="$structslick_1_1trader_1_1Event.html" title=" " alt="" coords="199,5,334,189"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="267,202,269,240,264,239,266,207"/>
+</map>

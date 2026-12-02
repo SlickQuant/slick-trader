@@ -1,0 +1,17 @@
+<map id="slick::trader::RiskLimits" name="slick::trader::RiskLimits">
+<area shape="rect" id="Node000001" title=" " alt="" coords="122,554,307,693"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="105,375,324,481"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,479,217,538,212,536,213,483"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="31,187,107,260"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,257,170,360,165,362,94,262"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,5,133,95"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="69,107,72,188,67,188,69,112"/>
+<area shape="rect" id="Node000005" href="$structslick_1_1trader_1_1InstrumentRiskLimits.html" title=" " alt="" coords="131,168,298,279"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="215,276,217,358,212,357,214,281"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="322,179,462,268"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="357,278,302,352,278,377,274,373,298,349,354,282"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="342,14,362,86"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="350,83,352,114,356,143,362,164,357,163,351,144,347,115,348,89"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="422,14,441,86"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="425,84,408,164,403,161,423,88"/>
+</map>

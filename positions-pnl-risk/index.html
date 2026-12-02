@@ -1,0 +1,1938 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard">
+      
+      
+      
+        <link rel="canonical" href="https://slickquant.github.io/slick-trader/positions-pnl-risk/">
+      
+      
+        <link rel="prev" href="../market-data/">
+      
+      
+        <link rel="next" href="../strategy-guide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Positions, PnL and risk - Slick Trader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#positions-pnl-and-risk" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Slick Trader" class="md-header__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Slick Trader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Positions, PnL and risk
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Slick Trader" class="md-nav__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Slick Trader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Order lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../market-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#positions-and-fifo-lots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positions and FIFO lots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fees
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#futures-multipliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Futures multipliers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zero-and-negative-prices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero and negative prices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marks-and-unrealized-pnl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marks and unrealized PnL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Risk manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defaults
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-not-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not checked
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loss-limit-halts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loss-limit halts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auto-pause-on-broker-disconnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto-pause on broker disconnect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#position-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Position store
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Position store">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crash-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crash safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replay-of-fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replay of fills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#starting-flat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting flat
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brokers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and test
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build and test
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://slickquant.github.io/slick-trader/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#positions-and-fifo-lots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positions and FIFO lots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fees
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#futures-multipliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Futures multipliers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zero-and-negative-prices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero and negative prices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marks-and-unrealized-pnl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marks and unrealized PnL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Risk manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defaults
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-not-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not checked
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loss-limit-halts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loss-limit halts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auto-pause-on-broker-disconnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto-pause on broker disconnect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#position-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Position store
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Position store">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crash-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crash safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replay-of-fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replay of fills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#starting-flat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting flat
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SlickQuant/slick-trader/edit/master/docs/positions-pnl-risk.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="positions-pnl-and-risk">Positions, PnL and risk<a class="headerlink" href="#positions-pnl-and-risk" title="Permanent link">&para;</a></h1>
+<p>Every fill an owning strategy sees is booked into <code>PositionTracker</code>, one position per strategy and instrument. <code>PnLCalculator</code> marks those positions against prices from the market data stream. <code>RiskManager</code> checks each order before it leaves the engine, and the StrategyManager worker halts a strategy whose PnL passes its loss limit. An optional memory-mapped file keeps the positions across restarts.</p>
+<h2 id="positions-and-fifo-lots">Positions and FIFO lots<a class="headerlink" href="#positions-and-fifo-lots" title="Permanent link">&para;</a></h2>
+<p>A <code>Position</code> holds the signed quantity (positive long, negative short), the average entry price, gross realized PnL, <code>realized_fees</code>, <code>open_fees</code>, the contract multiplier and the time of the last fill. Beside it <code>PositionTracker</code> keeps a queue of open lots <code>(quantity, price, timestamp)</code>.</p>
+<p>A fill in the direction of the position, or onto a flat one, adds a lot and updates the average price. A fill against it consumes lots oldest first. Each lot closed realizes <code>(exit - entry) x quantity x multiplier</code> for a long and the reverse for a short, rounded to 1e-8 per lot. A fill larger than the whole position closes every lot, then opens a new lot at the fill price for the rest. A position that reaches 0 resets its average price to 0.</p>
+<div class="admonition warning">
+<p class="admonition-title">The average price is not recomputed after a FIFO close</p>
+<p><code>avg_price</code> is the weighted average of every entry since the position was last flat. Closing the oldest lot does not change it, but unrealized PnL is <code>quantity x (mark - avg_price) x multiplier</code>. Example: buy 1 at 100, buy 1 at 200 (average 150), sell 1 at 200. Realized is +100 (the 100 lot closed) and the open lot is the one at 200, but <code>avg_price</code> stays 150, so at a mark of 200 unrealized is +50 and total PnL reads 150 where the cash result is 100. The error stays until the position is flat. The same <code>avg_price</code> is what <code>GET /api/positions</code> returns and what the store keeps.</p>
+</div>
+<p>Fills of scope <code>ORDER</code> book no position, and <code>LEG</code> fills book the leg's instrument. See <a href="../order-lifecycle/#fill-scopes">Order lifecycle</a>. Positions are keyed by the owning strategy's name. Two strategies trading one instrument have two positions.</p>
+<p>There is no way to clear a position at runtime. <code>clear_strategy_positions</code> and <code>clear_all</code> exist on the tracker and nothing calls them.</p>
+<h2 id="fees">Fees<a class="headerlink" href="#fees" title="Permanent link">&para;</a></h2>
+<p>A fill's fee is <code>fee_amount</code> when it is above 0, otherwise <code>compute_fee()</code> over the tracker's fallback <code>FeeStructure</code>. Nothing in the engine sets that fallback. The <code>fee_structure</code> a connector sends in its register event is not read, so unless a host sets it the fallback rate is 0 and a fill with no <code>fee_amount</code> costs nothing. Fee types are <code>PERCENTAGE</code> (<code>|price x qty| x rate</code>), <code>PER_UNIT</code> (<code>|qty| x rate</code>) and <code>FIXED_AMOUNT</code> (<code>rate</code> per fill).</p>
+<p>Coinbase fills carry the increment of the order's <code>total_fees</code>. Hyperliquid fills carry <code>abs(fee)</code> from <code>userFills</code>, so a negative (rebate) fee is booked as a cost, and an immediate fill reported by the REST call carries 0.</p>
+<p>Fees move through the position like this:</p>
+<ul>
+<li>An entry fee is added to <code>open_fees</code> and reduces unrealized PnL while the lot is held.</li>
+<li>Closing a lot moves that lot's share of <code>open_fees</code> (by quantity) to <code>realized_fees</code>, together with the matching share of the closing fill's fee.</li>
+<li>On a reversal, the part of the closing fill's fee that belongs to the new quantity becomes the new <code>open_fees</code>.</li>
+</ul>
+<p><code>PnLSnapshot</code> reports net values: <code>realized_pnl</code> is gross realized minus <code>realized_fees</code>, <code>unrealized_pnl</code> is mark-to-market minus <code>open_fees</code>, <code>total_pnl</code> is their sum, and <code>total_fees</code> is <code>realized_fees + open_fees</code> for reference only.</p>
+<h2 id="futures-multipliers">Futures multipliers<a class="headerlink" href="#futures-multipliers" title="Permanent link">&para;</a></h2>
+<p>An instrument's contract multiplier is the currency value of a one-unit price move per unit held (ES is 50, a spot product is 1). It comes from the broker's <code>InstrumentDefinitionEvent</code>, or from a fill that carries <code>contract_multiplier</code> (as a replayed one does, before any definition arrives). <code>set_contract_multiplier</code> refuses a value that is not finite or not positive.</p>
+<p>A new multiplier applies to positions already held from then on, and to later fills. PnL realized earlier stays as booked. Realized PnL, unrealized PnL and the order value check (<code>|price x qty| x multiplier</code>) all use it. The multiplier is stored with each position, so it is known again after a restart before the definition arrives.</p>
+<h2 id="zero-and-negative-prices">Zero and negative prices<a class="headerlink" href="#zero-and-negative-prices" title="Permanent link">&para;</a></h2>
+<p>Calendar spreads and some outright futures trade at zero or below, so the engine treats only <code>NULL_PRICE</code> as a missing price. A fill at <code>NULL_PRICE</code> is skipped with an error. A mark is valid when it is not <code>NULL_PRICE</code> and its magnitude is below <code>NULL_PRICE / 100</code> (about 9.2e8 in price units), which also rejects the exchange sentinels some venues send. The risk order value takes the absolute value.</p>
+<p><code>POST /api/orders</code> still refuses a limit price of 0 or less, and <code>close_all_positions()</code> builds its price as 90% or 110% of the mark, which points the wrong way for a negative mark (see <a href="#loss-limit-halts">Loss-limit halts</a>).</p>
+<h2 id="marks-and-unrealized-pnl">Marks and unrealized PnL<a class="headerlink" href="#marks-and-unrealized-pnl" title="Permanent link">&para;</a></h2>
+<p><code>PnLCalculator</code> stores a bid mark and an ask mark per instrument. A long position is valued at the bid mark and a short one at the ask mark. An instrument with no mark yet contributes no unrealized PnL to the snapshot.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Bid mark</th>
+<th>Ask mark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any <code>TRADE</code> on the bus</td>
+<td>the trade price</td>
+<td>the trade price</td>
+</tr>
+<tr>
+<td>A fill, before strategies see it</td>
+<td>the fill price</td>
+<td>the fill price</td>
+</tr>
+<tr>
+<td>A <code>QUOTE</code> with both sides valid</td>
+<td>best bid</td>
+<td>best ask</td>
+</tr>
+<tr>
+<td>Top of an L2 or MBO book, both sides non-empty</td>
+<td>best bid</td>
+<td>best ask</td>
+</tr>
+</tbody>
+</table>
+<p>Prices that fail the validity rule are ignored. A one-sided book or quote marks nothing. A trade or fill overwrites both marks until a top of book with different prices arrives, so the bid and ask split holds only between a book change and the next trade. An instrument that only a dashboard ladder streams has trades and fills as its only marks, because <code>MANUAL</code>'s holds keep no strategy book. See <a href="../market-data/#marks-and-top-of-book">Market data</a>.</p>
+<p>The marks are not persisted. After a restart a restored position has no unrealized PnL until its instrument next trades, quotes or fills.</p>
+<div class="admonition note">
+<p class="admonition-title"><code>/api/positions</code> and <code>/api/pnl</code> value a position differently</p>
+<p><code>GET /api/positions</code> computes <code>unrealized_pnl</code> from the mid of the two marks, gross of fees, and a position whose instrument has no mark is valued against a mark of 0. <code>GET /api/pnl</code> and the WebSocket <code>pnl_update</code> use the bid or ask side and net of open fees. <code>GET /api/positions/:strategy_id</code> returns no marks or unrealized PnL.</p>
+</div>
+<h2 id="risk-manager">Risk manager<a class="headerlink" href="#risk-manager" title="Permanent link">&para;</a></h2>
+<p><code>submit_order</code> calls <code>RiskManager::validate_order</code> before any order is queued. It runs these checks in order and stops at the first failure.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Check</th>
+<th>Rejects when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Halted</td>
+<td>The strategy is halted. Reason <code>Strategy halted: &lt;reason&gt;</code>.</td>
+</tr>
+<tr>
+<td>-</td>
+<td>No limits</td>
+<td>The strategy has no limits registered: every other check is skipped and the order passes.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Position</td>
+<td>The position after the order exceeds <code>max_position_size</code> in magnitude and the order does not reduce it. Uses the instrument's override if there is one.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Order value</td>
+<td><code>abs(price x quantity) x multiplier</code> is above <code>max_order_value</code> (instrument override if any).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rate</td>
+<td>The strategy already placed <code>max_orders_per_second</code> orders in the current one-second window.</td>
+</tr>
+</tbody>
+</table>
+<p>The window is fixed (it starts at the first order after the previous one ended) and counts only orders that passed checks 1 to 3. A limit of 0 rejects every order.</p>
+<p>A reducing order is one that leaves the position smaller in magnitude, even if it flips the sign.</p>
+<h3 id="defaults">Defaults<a class="headerlink" href="#defaults" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Key in <code>risk_limits</code></th>
+<th>Struct default</th>
+<th>No <code>&lt;name&gt;.config.json</code> at all (plugin)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_position_size</code></td>
+<td>1,000,000</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>max_order_value</code></td>
+<td>100,000</td>
+<td>50,000</td>
+</tr>
+<tr>
+<td><code>max_orders_per_second</code></td>
+<td>100</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>max_loss_per_strategy</code></td>
+<td>-10,000</td>
+<td>-10,000</td>
+</tr>
+<tr>
+<td><code>instruments</code></td>
+<td>none</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>A strategy with a config file that leaves out <code>risk_limits</code>, or any key in it, gets the struct default for that key, which is looser than having no file. <code>MANUAL</code> takes the struct defaults unless a file named <code>MANUAL</code> gives limits. The per-instrument block is <code>risk_limits.instruments.&lt;name&gt;.{max_position_size, max_order_value}</code>, and the REST endpoints call it <code>instrument_limits</code>. <code>PUT /api/strategies/:id/risk</code> replaces the limits at once. See <a href="../web-api/">REST API</a>.</p>
+<h3 id="what-is-not-checked">What is not checked<a class="headerlink" href="#what-is-not-checked" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Working orders. The position check sees only what has filled, so many orders at the size limit can rest together and fill past it.</li>
+<li>Market orders have no order value check: their price is <code>NULL_PRICE</code>, the notional is NaN, and NaN is never above the limit.</li>
+<li>Total exposure across instruments, strategies or brokers. Every limit is per strategy, and per instrument for position and value.</li>
+<li>Modifies. <code>modify_order</code> publishes with no risk or broker status check.</li>
+<li>Order quantity: zero, negative or below the instrument's minimum. The definition's tick size and quantity limits are passed to strategies and are not enforced.</li>
+<li>The loss limit. It is polled once a second, not applied to an order.</li>
+<li><code>close_all_positions()</code>, which bypasses risk and the broker status check by design.</li>
+<li>Currency. PnL and order value sum raw price units across instruments.</li>
+</ul>
+<h2 id="loss-limit-halts">Loss-limit halts<a class="headerlink" href="#loss-limit-halts" title="Permanent link">&para;</a></h2>
+<p>Once a second the worker computes <code>calculate_pnl</code> for every strategy that is not halted, <code>MANUAL</code> included. If <code>total_pnl</code> is below <code>max_loss_per_strategy</code> (strictly), it logs an error and runs:</p>
+<ol>
+<li><code>close_all_positions()</code>: <code>cancel_all_orders()</code>, then for every non-flat position a limit order for the whole quantity, with time in force <code>IOC</code> and <code>post_only</code> false, priced 10% through the mark (a long sells at 0.90 x mark, a short buys at 1.10 x mark). The mark is the mid of the instrument's bid and ask marks when it has any, otherwise the position's average price. These orders skip risk and the broker status check.</li>
+<li><code>RiskManager::halt_strategy</code>: every later <code>submit_order</code> is refused until a resume.</li>
+<li><code>strategy-&gt;stop()</code>.</li>
+</ol>
+<p><code>POST /api/strategies/:id/halt</code> sets only the halt flag, so it refuses new orders but does not stop the strategy or cancel anything. <code>POST .../resume</code> clears only the flag. A strategy halted by a loss limit stays stopped after a resume, and needs <code>POST .../control</code> with <code>start</code>. Halted strategies are skipped by the 1 s checks.</p>
+<div class="admonition warning">
+<p class="admonition-title">Emergency close has limits</p>
+<ul>
+<li>It needs the broker of each instrument, and that map is filled only when this process's <code>submit_order</code> places an order in it. Positions restored from the store, and any instrument the strategy has not traded since the start, are skipped with a warning and stay open.</li>
+<li>The 90% and 110% factors work only for positive prices. A negative mark gives a limit price on the wrong side of the market.</li>
+<li>A halted or stopped strategy still receives every market data and order callback. Its code decides whether to react.</li>
+<li>The loss counts everything the position store holds. It is cumulative, not daily, and it restarts from the stored realized PnL, so a strategy that is already past its limit when the engine starts is halted at the first check.</li>
+</ul>
+</div>
+<h2 id="auto-pause-on-broker-disconnect">Auto-pause on broker disconnect<a class="headerlink" href="#auto-pause-on-broker-disconnect" title="Permanent link">&para;</a></h2>
+<p>At the same 1 s tick, <code>check_broker_status()</code> looks at the brokers named in each strategy's <code>get_subscriptions()</code> when it was added. If one of them has market data enabled and not connected, the strategy is stopped through its normal <code>stop()</code>, recorded as auto-paused with the reason <code>MD disconnected for broker &lt;name&gt;</code>, and shown as <code>paused</code> in <code>GET /api/strategies</code>. When every such broker is connected again it is started again.</p>
+<ul>
+<li>A start or stop through <code>POST /api/strategies/:id/control</code> clears the auto-pause record, so a reconnect does not override it.</li>
+<li>Only market data counts. A disconnected order connector does not pause anything: orders are refused by the broker status check with <code>Broker order connector disconnected</code>.</li>
+<li>Halted strategies are skipped. <code>MANUAL</code> has no subscriptions when added and is never auto-paused.</li>
+<li>A paused strategy still receives callbacks, as a stopped one does. Its own <code>on_stop()</code> is what cancels its orders.</li>
+</ul>
+<h2 id="position-store">Position store<a class="headerlink" href="#position-store" title="Permanent link">&para;</a></h2>
+<p><code>position_store</code> makes positions survive a restart. Without it, positions live in memory and a restart starts every strategy flat, whatever it holds at the broker.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">"position_store"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"state/positions.dat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"capacity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>position_store</code></td>
+<td>object</td>
+<td>absent</td>
+<td>Its presence turns the store on.</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>string</td>
+<td><code>state/positions.dat</code></td>
+<td>Created with any missing directories.</td>
+</tr>
+<tr>
+<td><code>capacity</code></td>
+<td>integer</td>
+<td>1024</td>
+<td>Positions, one slot per strategy and instrument. An existing file grows if this is larger and never shrinks. At the default the file is about 1.8 MiB.</td>
+</tr>
+</tbody>
+</table>
+<p>The engine opens the store in <code>initialize()</code>, before any fill can be booked. If the file cannot be opened, because it is not a position store or was written with a different layout, startup stops. It is never overwritten.</p>
+<p>What is stored for each position: quantity, average price, realized PnL, realized and open fees, the multiplier, the last update time and the open lots. What is not: marks, orders and anything a broker holds. The store knows what the engine booked. A fill that happened while the engine was down is booked after the restart only if the broker reports it again.</p>
+<h3 id="file-format">File format<a class="headerlink" href="#file-format" title="Permanent link">&para;</a></h3>
+<p>All integers are little-endian as the host writes them. The layout is the format, with no checksum.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Size</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header</td>
+<td>192 bytes</td>
+<td>Magic <code>SLKPOSN1</code>, version (1), slot size, max lots (32), reserved, then <code>journaled[16]</code>: a <code>uint64</code> per <code>BrokerId</code></td>
+</tr>
+<tr>
+<td>Slot</td>
+<td>1,816 bytes</td>
+<td><code>state</code> byte (0 empty, 1 or 2 names the current record), 7 reserved, strategy id (63 characters and NUL), instrument (63 and NUL), two records</td>
+</tr>
+<tr>
+<td>Record</td>
+<td>840 bytes</td>
+<td><code>quantity</code>, <code>avg_price</code>, <code>realized_pnl</code>, <code>realized_fees</code>, <code>open_fees</code> (<code>int64</code>), <code>multiplier</code> (<code>double</code>), <code>last_update_time</code>, <code>lot_count</code>, <code>journal_broker</code>, <code>journal_seq</code>, then 32 lots of <code>(quantity, price, timestamp)</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="crash-safety">Crash safety<a class="headerlink" href="#crash-safety" title="Permanent link">&para;</a></h3>
+<p>Recording a fill is a copy into mapped memory on the worker thread: no system call, no wait for the disk. A slot holds two copies of its position. An update writes the copy that is not current in full, then flips the <code>state</code> byte. A process that dies mid-update leaves the position as it was before the fill, never half of each.</p>
+<p>A position recorded before the process is killed is in the file, because the operating system writes mapped pages out even when the process dies. The engine never calls <code>PositionStore::flush()</code>, so against a power loss or kernel crash that guarantee does not hold: the file is whatever the OS had written by then.</p>
+<h3 id="replay-of-fills">Replay of fills<a class="headerlink" href="#replay-of-fills" title="Permanent link">&para;</a></h3>
+<p>A broker that journals its fills numbers each one (<code>OrderFillEvent::journal_seq</code>) and replays its journal at startup with <code>replayed = true</code>. The store keeps, per broker, how far the strategies have got: a mark in the header, and in each position the journal number of the fill it was last booked from. At startup the store takes the highest of those, so a process that died after booking and before marking is repaired. Then <code>fill_handled()</code> drops a replayed fill at or below the mark. A replayed fill above it is booked, once.</p>
+<p>Without a store, every replayed fill is dropped, since positions began flat. A fill with <code>journal_seq</code> 0 is never dropped by this mechanism. The in-tree brokers do not journal, so for them the store protects positions that were booked and does not protect against a fill reported twice. The journal and its dedupe are described in <a href="../order-lifecycle/#fill-dedupe-and-the-position-store">Order lifecycle</a>.</p>
+<h3 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A slot keeps 32 open lots. A position built from more keeps the oldest 31 as they are and the rest as one lot at their average price. FIFO closes the oldest first, so this matters once those are gone. The in-memory lots are not merged, so the position and the store differ until a restart.</li>
+<li>A strategy name or instrument over 63 characters cannot be kept. It is logged and the position lives in memory only.</li>
+<li>When the store is full, new positions are not kept (logged once, raise <code>capacity</code>) and existing ones still update.</li>
+</ul>
+<h3 id="starting-flat">Starting flat<a class="headerlink" href="#starting-flat" title="Permanent link">&para;</a></h3>
+<p>Stop the engine and delete the file. Nothing in the engine clears a store.</p>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../architecture/">Architecture</a></li>
+<li><a href="../order-lifecycle/">Order lifecycle</a></li>
+<li><a href="../market-data/">Market data</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SlickQuant/slick-trader" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

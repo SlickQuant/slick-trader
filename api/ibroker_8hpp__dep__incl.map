@@ -1,0 +1,24 @@
+<map id="slick&#45;trader/brokers/ibroker.hpp" name="slick&#45;trader/brokers/ibroker.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="362,5,509,50"/>
+<area shape="rect" id="Node000002" href="$coinbase__broker_8hpp.html" title=" " alt="" coords="5,106,226,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="349,57,187,108,185,103,353,53"/>
+<area shape="rect" id="Node000004" href="$hyperliquid__broker_8hpp.html" title=" " alt="" coords="249,98,424,160"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="406,60,368,100,365,95,401,62"/>
+<area shape="rect" id="Node000006" href="$broker__registry_8hpp.html" title=" " alt="" coords="448,106,620,151"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="468,59,515,107,510,106,467,64"/>
+<area shape="rect" id="Node000009" href="$trading__engine_8hpp.html" title=" " alt="" coords="647,106,824,151"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="516,53,672,106,667,106,516,58"/>
+<area shape="rect" id="Node000003" href="$coinbase__broker_8cpp.html" title=" " alt="" coords="26,208,219,252"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="120,165,123,208,118,206,116,169"/>
+<area shape="rect" id="Node000005" href="$hyperliquid__broker_8cpp.html" title=" " alt="" coords="249,208,422,252"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="338,174,338,209,334,206,334,177"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="453,155,437,162,220,212,219,207,436,157,448,157"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="480,158,380,210,378,205,475,159"/>
+<area shape="rect" id="Node000007" href="$broker__registry_8cpp.html" title=" " alt="" coords="446,216,622,244"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="536,165,536,218,532,214,532,168"/>
+<area shape="rect" id="Node000008" href="$trading__engine_8cpp.html" title=" " alt="" coords="647,216,824,244"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="593,156,711,216,706,215,591,161"/>
+<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="737,165,738,218,733,214,734,168"/>
+<area shape="rect" id="Node000010" href="$main_8cpp.html" title=" " alt="" coords="848,216,930,244"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="783,157,871,216,866,215,781,162"/>
+</map>

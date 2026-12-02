@@ -1,0 +1,25 @@
+<map id="slick&#45;trader/brokers/common/md_event_writer.hpp" name="slick&#45;trader/brokers/common/md_event_writer.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="392,5,615,50"/>
+<area shape="rect" id="Node000002" href="$coinbase__md__connector_8cpp.html" title=" " alt="" coords="5,216,199,261"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="374,38,303,48,230,60,168,78,145,88,129,100,112,126,103,158,101,189,102,216,96,215,95,189,98,157,107,124,125,96,143,84,167,73,229,55,302,43,379,36"/>
+<area shape="rect" id="Node000003" href="$hyperliquid__md__connector_8cpp.html" title=" " alt="" coords="544,216,767,261"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="528,60,599,158,641,216,636,215,595,161,526,65"/>
+<area shape="rect" id="Node000004" href="$strategy__manager_8cpp.html" title=" " alt="" coords="336,115,534,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="482,61,446,117,442,113,478,65"/>
+<area shape="rect" id="Node000005" href="$coinbase__md__connector_8hpp.html" title=" " alt="" coords="139,98,313,160"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="426,57,312,100,310,95,431,54"/>
+<area shape="rect" id="Node000008" href="$order__event__writer_8hpp.html" title=" " alt="" coords="609,106,846,151"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="566,54,681,106,676,106,566,59"/>
+<area shape="rect" id="Node000009" href="$hyperliquid__md__connector_8hpp.html" title=" " alt="" coords="869,98,1044,160"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="630,48,742,69,859,95,871,101,866,101,857,101,741,75,631,53"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="178,172,129,218,125,214,182,168"/>
+<area shape="rect" id="Node000006" href="$coinbase__broker_8hpp.html" title=" " alt="" coords="222,216,443,261"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="267,168,314,216,309,216,266,173"/>
+<area shape="rect" id="Node000007" href="$coinbase__broker_8cpp.html" title=" " alt="" coords="236,317,429,362"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="335,274,335,319,330,315,331,278"/>
+<area shape="poly" id="edge10_Node000009_Node000003" title=" " alt="" coords="860,165,717,218,715,213,855,166"/>
+<area shape="rect" id="Node000010" href="$hyperliquid__broker_8hpp.html" title=" " alt="" coords="869,208,1044,269"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="958,173,959,209,955,205,955,177"/>
+<area shape="rect" id="Node000011" href="$hyperliquid__broker_8cpp.html" title=" " alt="" coords="870,317,1043,362"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="959,283,959,319,955,315,955,287"/>
+</map>

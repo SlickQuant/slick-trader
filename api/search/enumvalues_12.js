@@ -1,0 +1,5 @@
+var searchData=
+[
+  ['unknown_0',['UNKNOWN',['../classslick_1_1trader_1_1OrderBookPublisher.html#aba4ecb17039fd40dba424d22c1577135a696b031073e74bf2cb98e5ef201d4aa3',1,'slick::trader::OrderBookPublisher::UNKNOWN'],['../namespaceslick_1_1trader.html#a35b74fc8d24ace69d205137f9392f672a9c518a81f5aad10a663ab2ca4f673fba',1,'slick::trader::UNKNOWN'],['../namespaceslick_1_1trader.html#a20819a6b84d874e095798f791209e88ba696b031073e74bf2cb98e5ef201d4aa3',1,'slick::trader::UNKNOWN'],['../namespaceslick_1_1trader.html#a5570176bc7a78cea89a86d5c01b0a93da696b031073e74bf2cb98e5ef201d4aa3',1,'slick::trader::UNKNOWN'],['../namespaceslick_1_1trader.html#a5addd7bd18f08768df7143586c76060fa696b031073e74bf2cb98e5ef201d4aa3',1,'slick::trader::UNKNOWN'],['../namespaceslick_1_1trader.html#abfd6b2657063e3724089810843567506a696b031073e74bf2cb98e5ef201d4aa3',1,'slick::trader::UNKNOWN']]],
+  ['unsubscribe_1',['UNSUBSCRIBE',['../namespaceslick_1_1trader.html#a09f80b2257801a3249e8ab13171887b9a62b18b8274e34fd701d0b684a32c633f',1,'slick::trader']]]
+];

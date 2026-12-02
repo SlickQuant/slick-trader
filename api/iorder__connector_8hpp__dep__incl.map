@@ -1,0 +1,23 @@
+<map id="slick&#45;trader/brokers/iorder_connector.hpp" name="slick&#45;trader/brokers/iorder_connector.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="336,5,497,50"/>
+<area shape="rect" id="Node000002" href="$trading__engine_8cpp.html" title=" " alt="" coords="5,115,183,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="330,57,138,117,136,112,332,53"/>
+<area shape="rect" id="Node000003" href="$coinbase__order__connector_8hpp.html" title=" " alt="" coords="206,98,392,160"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="382,58,337,100,333,96,378,62"/>
+<area shape="rect" id="Node000007" href="$order__event__writer_8hpp.html" title=" " alt="" coords="417,106,654,151"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="454,57,512,106,507,106,453,62"/>
+<area shape="rect" id="Node000008" href="$hyperliquid__order__connector_8hpp.html" title=" " alt="" coords="677,98,852,160"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="511,52,667,95,679,101,674,101,665,101,511,57"/>
+<area shape="rect" id="Node000004" href="$coinbase__order__connector_8cpp.html" title=" " alt="" coords="25,216,219,261"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="234,170,159,218,156,214,238,166"/>
+<area shape="rect" id="Node000005" href="$coinbase__broker_8hpp.html" title=" " alt="" coords="242,216,463,261"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="322,171,345,216,339,215,320,176"/>
+<area shape="rect" id="Node000006" href="$coinbase__broker_8cpp.html" title=" " alt="" coords="256,317,449,362"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="355,274,355,319,350,315,351,278"/>
+<area shape="rect" id="Node000009" href="$hyperliquid__order__connector_8cpp.html" title=" " alt="" coords="593,216,830,261"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="745,172,724,218,720,214,741,175"/>
+<area shape="rect" id="Node000010" href="$hyperliquid__broker_8hpp.html" title=" " alt="" coords="853,208,1028,269"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="828,165,894,208,889,207,826,171"/>
+<area shape="rect" id="Node000011" href="$hyperliquid__broker_8cpp.html" title=" " alt="" coords="854,317,1027,362"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="943,283,943,319,939,315,939,287"/>
+</map>

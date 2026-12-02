@@ -1,0 +1,16 @@
+<map id="slick&#45;trader/events/strategy_config_event.hpp" name="slick&#45;trader/events/strategy_config_event.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="312,5,510,50"/>
+<area shape="rect" id="Node000002" href="$strategy__manager_8hpp.html" title=" " alt="" coords="253,98,438,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="389,61,363,100,359,96,385,64"/>
+<area shape="rect" id="Node000007" href="$web__server_8cpp.html" title=" " alt="" coords="429,199,582,227"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="433,61,454,97,503,199,497,198,449,99,431,66"/>
+<area shape="rect" id="Node000003" href="$strategy__manager_8cpp.html" title=" " alt="" coords="5,199,204,227"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="273,151,141,201,139,196,276,146"/>
+<area shape="rect" id="Node000004" href="$trading__engine_8hpp.html" title=" " alt="" coords="228,191,405,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="336,156,325,192,321,189,332,159"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="398,148,485,199,480,199,397,153"/>
+<area shape="rect" id="Node000005" href="$trading__engine_8cpp.html" title=" " alt="" coords="150,283,328,311"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="288,246,253,285,250,280,283,248"/>
+<area shape="rect" id="Node000006" href="$main_8cpp.html" title=" " alt="" coords="352,283,433,311"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="348,244,383,283,378,282,346,249"/>
+</map>

@@ -1,0 +1,2057 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard">
+      
+      
+      
+        <link rel="canonical" href="https://slickquant.github.io/slick-trader/simulator/">
+      
+      
+        <link rel="prev" href="../web-dashboard/">
+      
+      
+        <link rel="next" href="../building/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Simulator - Slick Trader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#simulator" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Slick Trader" class="md-header__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Slick Trader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Simulator
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Slick Trader" class="md-nav__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Slick Trader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Order lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../market-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../positions-pnl-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brokers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pointing-the-brokers-at-slick-sim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pointing the brokers at slick-sim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slick-sims-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        slick-sim's side
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-control-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The control link
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The control link">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feed-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feed states
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-environment-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the environment is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rest-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REST endpoints
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="REST endpoints">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-apisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/sim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apisimreplay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /api/sim/replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#websocket-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebSocket messages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-simulator-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Simulator panel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and test
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build and test
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://slickquant.github.io/slick-trader/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pointing-the-brokers-at-slick-sim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pointing the brokers at slick-sim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slick-sims-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        slick-sim's side
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-control-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The control link
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The control link">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feed-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feed states
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-environment-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the environment is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rest-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REST endpoints
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="REST endpoints">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-apisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/sim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apisimreplay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /api/sim/replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#websocket-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebSocket messages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-simulator-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Simulator panel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SlickQuant/slick-trader/edit/master/docs/simulator.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="simulator">Simulator<a class="headerlink" href="#simulator" title="Permanent link">&para;</a></h1>
+<p>slick-trader can trade against <a href="https://slickquant.github.io/slick-sim/">slick-sim</a>, an exchange simulator
+that serves a venue's own order-entry and market-data protocols on local ports. The broker connectors
+need nothing special: you point their URLs at slick-sim. On top of that, the engine keeps a second,
+separate connection to slick-sim's CLI port in the <code>Sim</code> environment. It asks which feeds slick-sim
+runs, shows them on the dashboard, and starts a pcap replay on request.</p>
+<p>Two pieces, then:</p>
+<ul>
+<li><strong>Trading path.</strong> Broker URLs in <code>brokers[]</code>. Ordinary connectors, ordinary events.</li>
+<li><strong>Control link.</strong> <a href="https://github.com/SlickQuant/slick-trader/blob/master/src/web/sim_control.cpp"><code>SimControlLink</code></a>
+  inside the web server, driven by <code>sim_control_addr</code> and <code>sim_control_port</code>.</li>
+</ul>
+<h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sim"</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"sim_control_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"127.0.0.1"</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">"sim_control_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">17400</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">"brokers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"coinbase"</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">      </span><span class="nt">"market_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="nt">"rest_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:4000"</span><span class="p">,</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="nt">"websocket_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ws://localhost:5000"</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">      </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">        </span><span class="nt">"rest_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:4000"</span><span class="p">,</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">        </span><span class="nt">"websocket_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ws://localhost:4001"</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="p">}</span>
+</code></pre></div>
+<p>The shape of the broker block is the one in
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/config/config_example.json"><code>config/config_example.json</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>environment</code></td>
+<td>string</td>
+<td><code>Production</code></td>
+<td><code>Sim</code> in any case turns the control link on. Anything that is not a string stops startup</td>
+</tr>
+<tr>
+<td><code>sim_control_addr</code></td>
+<td>string</td>
+<td>none</td>
+<td>slick-sim's address. Required in <code>Sim</code>. Use an IPv4 address: resolving a host name holds up the dashboard</td>
+</tr>
+<tr>
+<td><code>sim_control_port</code></td>
+<td>integer</td>
+<td>none</td>
+<td>slick-sim's <code>cli.port</code>, 1 to 65535. Required in <code>Sim</code></td>
+</tr>
+</tbody>
+</table>
+<p>There are no defaults on purpose. A missing, empty or wrongly typed key stops startup with a message
+naming the key (<code>Environment Sim: config 'sim_control_port' must be slick-sim's cli.port, 1 to 65535</code>).
+A guess that landed on the wrong port would hide the pcap feeds and never say so. The check runs before
+the web service is read, so a <code>Sim</code> config without the keys fails even with <code>web_service</code> turned off.</p>
+<p>Outside <code>Sim</code> the two keys are ignored with a warning.</p>
+<div class="admonition note">
+<p class="admonition-title">No web service, no link</p>
+<p>The link lives in the web server. With <code>web_service.enabled</code> false the engine still trades against
+slick-sim, but nothing asks about feeds, so the environment stays plain <code>Sim</code> and there is no
+Simulator panel.</p>
+</div>
+<h3 id="pointing-the-brokers-at-slick-sim">Pointing the brokers at slick-sim<a class="headerlink" href="#pointing-the-brokers-at-slick-sim" title="Permanent link">&para;</a></h3>
+<p>The ports above are slick-sim's samples, and yours come from its own config. Market data can come from
+slick-sim's market-data WebSocket (sample port 5000) or stay on the real venue, and the connectors read
+the same keys either way. Use both order-entry
+endpoints for Coinbase, REST for submitting and the WebSocket <code>user</code> channel for what happens to the
+order. A REST-only client never learns that its order traded. See slick-sim's
+<a href="https://slickquant.github.io/slick-sim/integration-coinbase/">Coinbase integration</a> and
+<a href="https://slickquant.github.io/slick-sim/integration-hyperliquid/">Hyperliquid integration</a> pages for
+the endpoints, ports and what differs from the real venue.</p>
+<ul>
+<li>Coinbase's connectors read <code>market_data.rest_url</code> (product listing), <code>market_data.websocket_url</code>,
+  <code>order.rest_url</code> and <code>order.websocket_url</code>.</li>
+<li>Hyperliquid's read one <code>api_url</code> per connector. slick-sim serves Hyperliquid's order entry and market
+  data on separate ports, so check its page before pointing both at one. Order entry is disabled in the
+  sample configs.</li>
+</ul>
+<p>CME and ICE ids exist in the engine, but those brokers are not part of this repository's build. See
+<a href="../brokers/">Brokers</a>.</p>
+<h3 id="slick-sims-side">slick-sim's side<a class="headerlink" href="#slick-sims-side" title="Permanent link">&para;</a></h3>
+<p>The control port is slick-sim's <a href="https://slickquant.github.io/slick-sim/cli/">CLI</a>, turned on by a
+top-level <code>cli</code> block:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">"cli"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">17400</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>slick-sim key</th>
+<th>Default</th>
+<th>Why it matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>port</code></td>
+<td>17400</td>
+<td>Must match <code>sim_control_port</code>. <code>0</code> lets the OS pick, which the engine cannot guess</td>
+</tr>
+<tr>
+<td><code>max_connections</code></td>
+<td>4</td>
+<td>The engine uses one. A connection past the limit is closed on accept</td>
+</tr>
+<tr>
+<td><code>idle_timeout</code></td>
+<td>300 s</td>
+<td>Closes a silent connection. The engine reconnects at once, see below</td>
+</tr>
+</tbody>
+</table>
+<p>The port binds all interfaces and has no authentication.</p>
+<h2 id="the-control-link">The control link<a class="headerlink" href="#the-control-link" title="Permanent link">&para;</a></h2>
+<p>The link is a plain TCP client with a packed little-endian framing, serviced from the web server's
+event loop thread. It never blocks the loop: connect and send timeouts are 3 s and 100 ms, and the
+link is stepped every 10 ms. The wire format is slick-sim's, in its
+<a href="https://slickquant.github.io/slick-sim/cli/#wire-format">CLI wire format</a> section.</p>
+<p><code>sim_cli::Request</code> is 105 bytes: a 3-byte header (<code>u16</code> length, <code>u8</code> type 3), a <code>u32</code> request id the
+reply echoes, a <code>u8</code> command, a <code>u8</code> flag, a 32-byte NUL-padded target and a 64-byte argument. A reply is
+type 4, with a <code>u32</code> request id and a <code>u8</code> status (0 is OK), then UTF-8 text up to the frame's length.
+Replies are matched by request id, and id 0 means none is pending.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Code</th>
+<th>Target</th>
+<th>Asked</th>
+<th>Reply the engine reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td>10</td>
+<td>none</td>
+<td>First on every connection</td>
+<td>The version text, such as <code>0.10.1</code></td>
+</tr>
+<tr>
+<td><code>feeds</code></td>
+<td>9</td>
+<td>none</td>
+<td>After <code>version</code>, and again each second until a list parses</td>
+<td>One <code>live &lt;name&gt;</code> or <code>pcap &lt;name&gt;</code> per line</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>8</td>
+<td><code>pcap</code></td>
+<td>Each second, only when the list has a pcap feed</td>
+<td>One <code>pcap/&lt;feed&gt;: &lt;STATE&gt; &lt;pct&gt;%, capture &lt;t&gt;, window &lt;t&gt;..&lt;t&gt;, speed &lt;n&gt;[ - &lt;message&gt;]</code> per feed</td>
+</tr>
+<tr>
+<td><code>replay</code></td>
+<td>7</td>
+<td><code>pcap</code></td>
+<td>When a client asks, see below</td>
+<td>One <code>&lt;endpoint&gt;: &lt;what it said&gt;</code> per feed</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>sequenceDiagram
+    autonumber
+    participant D as Dashboard
+    participant W as WebServer&lt;br/&gt;(uWS thread)
+    participant S as slick-sim&lt;br/&gt;(CLI port)
+
+    W-&gt;&gt;S: version
+    W-&gt;&gt;S: feeds
+    S--&gt;&gt;W: live coinbase / pcap cme/310
+    loop every 1 s while a pcap feed exists
+        W-&gt;&gt;S: status (target pcap)
+        S--&gt;&gt;W: pcap/cme/310: LOADING 40.0%, ...
+        W--&gt;&gt;D: sim_status (only if the reply changed)
+    end
+    D-&gt;&gt;W: POST /api/sim/replay
+    W-&gt;&gt;S: replay (target pcap)
+    W--&gt;&gt;D: 202 Replay start sent
+    S--&gt;&gt;W: reply, status OK
+    W--&gt;&gt;D: sim_replay {ok, message}</code></pre>
+<h3 id="behaviour">Behaviour<a class="headerlink" href="#behaviour" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Connected means answered.</strong> <code>connected</code> turns true when slick-sim has answered what feeds it has,
+  and, with pcap feeds, their status. Its version alone does not count. The engine reports <code>connected</code>
+  as false before that, and <code>version</code> is empty while it is.</li>
+<li><strong>Polling.</strong> With a pcap feed the status is asked once a second, never two at once. With none (live
+  feeds only, or nothing) the feeds do not change while slick-sim is up, so nothing more is asked.</li>
+<li><strong>Timeouts.</strong> A poll or a replay request with no reply in 5 s closes the link. slick-sim answers within
+  2 s even when a feed does not, so five seconds means something is wrong. A malformed reply closes it
+  too.</li>
+<li><strong>Reconnect.</strong> A dropped link is made again 5 s later, and every 5 s after that. While down,
+  <code>connected</code> is false and <code>version</code> and <code>feeds</code> are cleared. The environment is not: it keeps what the
+  last list said, so a blip does not flip the dashboard to plain <code>Sim</code>. A slick-sim that comes back with
+  other feeds changes the environment again.</li>
+<li><strong>Idle drops.</strong> With no pcap feed the link goes silent, and slick-sim closes it after <code>cli.idle_timeout</code>.
+  The engine reconnects immediately and asks again, and no window sees a drop. If the reconnect fails,
+  it shows as dropped then.</li>
+<li><strong>Dedup.</strong> An answer identical to the last one changes nothing, so a window hears only real changes.</li>
+<li><strong>Replies in pieces.</strong> TCP can split a reply, and the engine puts it together before reading it.</li>
+<li><strong>Odd answers.</strong> A <code>status</code> with no parsable feed line becomes the <code>error</code> field (<code>slick-sim gave no
+  status</code> when empty). A <code>feeds</code> refusal other than <code>unknown command</code> becomes the <code>error</code> and is asked
+  again. A reply cut inside a UTF-8 character is shown with the bad bytes replaced.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">A pcap feed that gives no state</p>
+<p>A status line that names a feed but starts with no known state keeps the line as the feed's
+<code>message</code>, with state <code>UNKNOWN</code>. It blocks the start, see below.</p>
+</div>
+<h3 id="feed-states">Feed states<a class="headerlink" href="#feed-states" title="Permanent link">&para;</a></h3>
+<p>The state is the first word of a feed's answer: <code>IDLE</code>, <code>LOADING</code>, <code>SYNCING</code>, <code>READY</code>, <code>REPLAYING</code>,
+<code>FINISHED</code>, or <code>ERROR</code> (reported as <code>ERROR</code>, held internally as a failure). Progress is the percentage
+through the window, kept as a tenth of a percent. See slick-sim's
+<a href="https://slickquant.github.io/slick-sim/pcap-replay/#states">PCAP replay</a> for what each state means on
+its side.</p>
+<h2 id="what-the-environment-is">What the environment is<a class="headerlink" href="#what-the-environment-is" title="Permanent link">&para;</a></h2>
+<p>The engine derives the environment from the feeds slick-sim lists:</p>
+<table>
+<thead>
+<tr>
+<th>slick-sim runs</th>
+<th>Environment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At least one live feed</td>
+<td><code>Live Sim</code></td>
+</tr>
+<tr>
+<td>No live feed, at least one pcap feed</td>
+<td><code>Historical Sim</code></td>
+</tr>
+<tr>
+<td>Neither, or the list is not known yet</td>
+<td>the config's value, <code>Sim</code></td>
+</tr>
+</tbody>
+</table>
+<p>Live wins. A venue's feeds are all live or all pcap, but different venues can differ, and then it says
+<code>Live Sim</code> while the pcap venue's replay is still there to start. <code>/api/health</code> reports the derived
+name, with <code>production</code> false, and every window's amber environment bar and title prefix (<code>[Live Sim]</code>)
+follow it. When it changes, the engine logs <code>Environment: &lt;name&gt; (not production)</code>.</p>
+<h2 id="rest-endpoints">REST endpoints<a class="headerlink" href="#rest-endpoints" title="Permanent link">&para;</a></h2>
+<h3 id="get-apisim">GET /api/sim<a class="headerlink" href="#get-apisim" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>http://localhost:3000/api/sim
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="nt">"enabled"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"address"</span><span class="p">:</span><span class="s2">"127.0.0.1:17400"</span><span class="p">,</span><span class="nt">"environment"</span><span class="p">:</span><span class="s2">"Historical Sim"</span><span class="p">,</span><span class="nt">"connected"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="s2">"0.10.1"</span><span class="p">,</span><span class="nt">"live_feeds"</span><span class="p">:[],</span><span class="nt">"pcap"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"can_start"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"start_blocked"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w"> </span><span class="nt">"starting"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">"error"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w"> </span><span class="nt">"feeds"</span><span class="p">:[{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"cme/310"</span><span class="p">,</span><span class="nt">"state"</span><span class="p">:</span><span class="s2">"READY"</span><span class="p">,</span><span class="nt">"progress"</span><span class="p">:</span><span class="mf">100.0</span><span class="p">,</span><span class="nt">"capture"</span><span class="p">:</span><span class="s2">"2026-11-06T00:30:00.000Z"</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">           </span><span class="nt">"begin"</span><span class="p">:</span><span class="s2">"2026-11-06T00:30:00.000Z"</span><span class="p">,</span><span class="nt">"end"</span><span class="p">:</span><span class="s2">"2026-11-06T01:30:00.000Z"</span><span class="p">,</span><span class="nt">"speed"</span><span class="p">:</span><span class="s2">"1"</span><span class="p">,</span><span class="nt">"message"</span><span class="p">:</span><span class="s2">""</span><span class="p">}]}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>The control link exists. False off <code>Sim</code>, and then only <code>environment</code> is present</td>
+</tr>
+<tr>
+<td><code>address</code></td>
+<td><code>&lt;addr&gt;:&lt;port&gt;</code> the link uses</td>
+</tr>
+<tr>
+<td><code>environment</code></td>
+<td>As derived above</td>
+</tr>
+<tr>
+<td><code>connected</code></td>
+<td>slick-sim has answered, see above</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>slick-sim's version, empty while not connected or when slick-sim is too old to say</td>
+</tr>
+<tr>
+<td><code>live_feeds</code></td>
+<td>Names of the live feeds, each once. An instance with several shows once</td>
+</tr>
+<tr>
+<td><code>pcap</code></td>
+<td>slick-sim has pcap feeds. Known while disconnected too</td>
+</tr>
+<tr>
+<td><code>feeds</code></td>
+<td>The pcap feeds' status: <code>name</code>, <code>state</code>, <code>progress</code> (0 to 100), <code>capture</code>, <code>begin</code>, <code>end</code> (UTC), <code>speed</code> (text, <code>0</code> means as fast as it can), <code>message</code></td>
+</tr>
+<tr>
+<td><code>can_start</code></td>
+<td>The replay can be started now</td>
+</tr>
+<tr>
+<td><code>start_blocked</code></td>
+<td>Why not, empty when <code>can_start</code></td>
+</tr>
+<tr>
+<td><code>starting</code></td>
+<td>A start was sent and has not shown in a status yet</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>The last problem, such as <code>too old to list its feeds, update it</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>start_blocked</code> is the first of these that applies:</p>
+<ol>
+<li><code>Not connected to slick-sim</code></li>
+<li>The <code>error</code> text, when there is one</li>
+<li><code>Waiting for the feeds' status</code> (pcap feeds are listed but no status yet), or
+   <code>slick-sim has no pcap feed</code></li>
+<li><code>Starting</code>, for up to 5 s after a start was sent</li>
+<li><code>&lt;feed&gt; is in ERROR</code></li>
+<li><code>N of M feeds ready</code>, while some feed has not reached <code>READY</code></li>
+<li><code>Replaying</code> or <code>Finished</code>, when no feed is <code>READY</code> any more</li>
+</ol>
+<p>A start therefore needs every feed loaded (<code>READY</code>, <code>REPLAYING</code> or <code>FINISHED</code>) and at least one still
+<code>READY</code>. A feed that gave no state counts as not loaded.</p>
+<h3 id="post-apisimreplay">POST /api/sim/replay<a class="headerlink" href="#post-apisimreplay" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:3000/api/sim/replay
+</code></pre></div>
+<p>The body is ignored. It sends slick-sim's <code>replay</code> to <code>pcap</code>, which starts every loaded pcap feed.</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>202</td>
+<td><code>{"success":true,"message":"Replay start sent"}</code>. slick-sim's own answer arrives later as <code>sim_replay</code></td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>Not a Sim environment</code>: no control link</td>
+</tr>
+<tr>
+<td>409</td>
+<td>Connected, but <code>start_blocked</code> says why not. A second click lands here with <code>Starting</code></td>
+</tr>
+<tr>
+<td>503</td>
+<td>Not connected to slick-sim. The body is the same <code>Not connected to slick-sim</code> text</td>
+</tr>
+</tbody>
+</table>
+<p>A start slick-sim refuses, or one whose link drops before the answer, still got a 202. The refusal comes
+over the WebSocket, as <code>sim_replay</code> with <code>ok</code> false (<code>the link to slick-sim dropped before it answered</code>
+for a drop).</p>
+<h2 id="websocket-messages">WebSocket messages<a class="headerlink" href="#websocket-messages" title="Permanent link">&para;</a></h2>
+<p>Every client receives:</p>
+<ul>
+<li><strong><code>sim_status</code></strong> on connect, and after each change. It is the <code>/api/sim</code> body plus <code>"type":"sim_status"</code>.</li>
+<li><strong><code>sim_replay</code></strong> once per start answered: <code>{"type":"sim_replay","ok":true,"message":"..."}</code>.
+  <code>message</code> is slick-sim's text, a line per endpoint (<code>&lt;endpoint&gt;: &lt;what it said&gt;</code>), and can run to
+  several lines. Every window hears it, not only the one that clicked.</li>
+</ul>
+<p>Only the <code>Sim</code> environment sends these. A client that reconnects gets a <code>sim_status</code> after the
+<code>welcome</code>, or none if the engine it reached is not in <code>Sim</code>, which the bundled client takes as "clear the
+panel". See <a href="../web-websocket/">WebSocket</a>.</p>
+<h2 id="the-simulator-panel">The Simulator panel<a class="headerlink" href="#the-simulator-panel" title="Permanent link">&para;</a></h2>
+<p>The main window shows a Simulator panel while the engine is in <code>Sim</code> with a link
+(<a href="https://github.com/SlickQuant/slick-trader/blob/master/web/static/js/components/sim-panel.js"><code>sim-panel.js</code></a>).
+Off <code>Sim</code> it is not there.</p>
+<ul>
+<li><strong>Header.</strong> A dot for the link, <code>slick-sim</code>, its version (<code>v0.10.1</code>, when known) and the address.</li>
+<li><strong>Start replay.</strong> Shown only when slick-sim has pcap feeds. It is enabled by <code>can_start</code>, and the text
+  beside it says what it waits for (<code>start_blocked</code>). The click calls <code>POST /api/sim/replay</code>, and a
+  failure shows as a toast and a log entry.</li>
+<li><strong>Note line.</strong> <code>Not connected to slick-sim at &lt;address&gt;, retrying...</code> while down. <code>slick-sim: &lt;error&gt;</code> when
+  slick-sim answered with a problem. <code>Live feeds: &lt;names&gt;</code>. <code>No feeds: the books hold only the orders
+  sent to slick-sim</code> when it lists none.</li>
+<li><strong>Feeds table.</strong> For each pcap feed: state badge, progress bar, capture time, window and speed (all UTC,
+  speed <code>max</code> for 0), and slick-sim's message, which carries the reason in <code>ERROR</code>.</li>
+<li><strong>Log.</strong> A feed that changes state writes a line to the Log window: <code>ERROR</code> as an error, <code>UNKNOWN</code> as a
+  warning, <code>READY</code> and <code>REPLAYING</code> as success. <code>sim_replay</code> writes that slick-sim started the replay, or
+  the failure.</li>
+</ul>
+<p>Every window, tool windows included, also shows the environment bar and a <code>[Live Sim]</code> or
+<code>[Historical Sim]</code> title prefix, as the derived environment says.</p>
+<h2 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>slick-sim</th>
+<th>What the engine does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.9.0 and earlier</td>
+<td>No <code>feeds</code> command. The panel says <code>too old to list its feeds, update it</code>, the environment stays <code>Sim</code>, and the start is blocked</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>Lists feeds and replays. No <code>version</code> command, so <code>version</code> stays empty</td>
+</tr>
+<tr>
+<td>Later</td>
+<td>Also reports its version, shown in the panel and <code>/api/sim</code></td>
+</tr>
+</tbody>
+</table>
+<p>The engine asks <code>version</code> before anything else. An unknown command only leaves <code>version</code> empty and
+changes nothing else. slick-sim's own pages cover the rest: <a href="https://slickquant.github.io/slick-sim/cli/">CLI</a>,
+<a href="https://slickquant.github.io/slick-sim/pcap-replay/">PCAP replay</a> and
+<a href="https://slickquant.github.io/slick-sim/architecture/#operating-modes">Architecture</a>.</p>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../web-api/#health-and-sim">REST API</a> and <a href="../web-websocket/">WebSocket</a> for the shared plumbing.</li>
+<li><a href="../web-dashboard/">Web dashboard</a> for the rest of the main window.</li>
+<li><a href="../configuration/">Configuration</a> for every config key.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SlickQuant/slick-trader" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

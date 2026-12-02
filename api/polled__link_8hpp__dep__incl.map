@@ -1,0 +1,13 @@
+<map id="slick&#45;trader/brokers/common/polled_link.hpp" name="slick&#45;trader/brokers/common/polled_link.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="185,5,371,50"/>
+<area shape="rect" id="Node000002" href="$sim__control_8hpp.html" title=" " alt="" coords="201,98,355,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="279,63,280,99,276,97,277,68"/>
+<area shape="rect" id="Node000003" href="$web__server_8hpp.html" title=" " alt="" coords="110,191,267,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,152,211,193,208,188,244,155"/>
+<area shape="rect" id="Node000006" href="$sim__control_8cpp.html" title=" " alt="" coords="291,199,446,227"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="311,151,358,199,353,198,310,156"/>
+<area shape="rect" id="Node000004" href="$trading__engine_8cpp.html" title=" " alt="" coords="5,283,183,311"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="155,245,111,285,108,281,150,246"/>
+<area shape="rect" id="Node000005" href="$web__server_8cpp.html" title=" " alt="" coords="207,283,360,311"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="226,243,271,283,265,282,224,248"/>
+</map>

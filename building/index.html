@@ -1,0 +1,1893 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard">
+      
+      
+      
+        <link rel="canonical" href="https://slickquant.github.io/slick-trader/building/">
+      
+      
+        <link rel="prev" href="../simulator/">
+      
+      
+        <link rel="next" href="../testing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Building - Slick Trader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#building" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Slick Trader" class="md-header__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Slick Trader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Building
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Slick Trader" class="md-nav__button md-logo" aria-label="Slick Trader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Slick Trader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SlickQuant/slick-trader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SlickQuant/slick-trader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Order lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../market-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../positions-pnl-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positions, PnL and risk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brokers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and test
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build and test
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configure-and-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure and build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brokers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brokers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Brokers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#out-of-tree-brokers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out-of-tree brokers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sanitizer-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sanitizer builds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-these-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building these docs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ci-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI workflows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versioning-and-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versioning and releases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known gaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://slickquant.github.io/slick-trader/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configure-and-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure and build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brokers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brokers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Brokers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#out-of-tree-brokers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out-of-tree brokers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sanitizer-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sanitizer builds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-these-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building these docs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ci-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI workflows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versioning-and-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versioning and releases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SlickQuant/slick-trader/edit/master/docs/building.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="building">Building<a class="headerlink" href="#building" title="Permanent link">&para;</a></h1>
+<p><code>slick-trader</code> is a CMake project. A normal build gives you the engine, the example strategy plugins and the
+test binary.</p>
+<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CMake</td>
+<td>3.28 or later (<code>cmake_minimum_required(VERSION 3.28)</code>)</td>
+</tr>
+<tr>
+<td>C++ standard</td>
+<td>C++23, no compiler extensions</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>Visual Studio 2022 (MSVC). CI uses the runner's default toolset</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>GCC 14. CI sets <code>gcc-14</code> and <code>g++-14</code> explicitly, because the runner's default GCC 13 falls short of C++23</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Apple clang from a current Xcode (CI uses the runner's default, on arm64)</td>
+</tr>
+<tr>
+<td>Package manager</td>
+<td><a href="https://github.com/microsoft/vcpkg">vcpkg</a> in classic mode. The repository has no <code>vcpkg.json</code> on purpose</td>
+</tr>
+</tbody>
+</table>
+<p>Plugin libraries are <code>.dll</code>, <code>.so</code> and <code>.dylib</code> respectively. The whole build is position-independent
+(<code>CMAKE_POSITION_INDEPENDENT_CODE ON</code>) because plugins link <code>slick-trader-core</code> statically. On MSVC the
+build defines <code>_WIN32_WINNT=0x0601</code>. <code>DEBUG</code> is defined when <code>CMAKE_BUILD_TYPE</code> matches <code>Debug</code> and
+<code>NDEBUG</code> when it matches <code>Release</code>, which only happens for single-config generators.</p>
+<h2 id="dependencies">Dependencies<a class="headerlink" href="#dependencies" title="Permanent link">&para;</a></h2>
+<p>Each dependency is looked up as an installed package first. Where there is a minimum version, a miss means
+CMake fetches that version with <code>FetchContent</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Dependency</th>
+<th>Minimum</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unofficial-uwebsockets</code></td>
+<td>none</td>
+<td><code>find_package(... CONFIG REQUIRED)</code>. Install <code>uwebsockets[core,ssl,zlib]</code> with vcpkg</td>
+</tr>
+<tr>
+<td><code>nlohmann_json</code></td>
+<td>none</td>
+<td><code>find_package(... REQUIRED)</code></td>
+</tr>
+<tr>
+<td><code>slick-logger</code></td>
+<td>2.4.0</td>
+<td>Package, else fetched at tag <code>v2.4.0</code></td>
+</tr>
+<tr>
+<td><code>slick-orderbook</code></td>
+<td>1.1.0</td>
+<td>Package, else fetched at tag <code>v1.1.0</code>. No vcpkg port exists</td>
+</tr>
+<tr>
+<td><code>slick-socket</code></td>
+<td>1.4.0</td>
+<td>Package, else a source tree at <code>SLICK_TRADER_SLICK_SOCKET_DIR</code> (default <code>../slick-socket</code>), else fetched at <code>v1.4.0</code> from <code>SLICK_TRADER_SLICK_SOCKET_GIT_REPOSITORY</code></td>
+</tr>
+<tr>
+<td><code>slick-queue</code>, <code>slick-shm</code>, <code>slick-stream-buffer</code>, <code>slick-stream-buffer-multiplexer</code>, <code>slick-dynamic_buffer</code></td>
+<td>none</td>
+<td><code>find_package(... CONFIG QUIET)</code>. They normally arrive with the broker SDKs. With no broker built, install them yourself</td>
+</tr>
+<tr>
+<td><code>slick-net</code></td>
+<td>by the SDKs</td>
+<td><code>find_package(slick-net CONFIG REQUIRED)</code>, but only when an enabled broker calls <code>slick_trader_use_slick_net()</code></td>
+</tr>
+<tr>
+<td><code>coinbase-advanced-cpp</code></td>
+<td>2.1.1</td>
+<td>Looked up only when <code>SLICK_TRADER_ENABLE_COINBASE</code> is ON. Package, else fetched at <code>v2.1.1</code></td>
+</tr>
+<tr>
+<td><code>hyperliquid</code> (hyperliquid-cpp)</td>
+<td>0.4.2</td>
+<td>Looked up only when <code>SLICK_TRADER_ENABLE_HYPERLIQUID</code> is ON. Package, else fetched at <code>v0.4.2</code></td>
+</tr>
+<tr>
+<td><code>slick-stacker</code></td>
+<td>0.2.0</td>
+<td>Only for the <code>order_stacker</code> plugin, so only when <code>SLICK_TRADER_BUILD_STRATEGIES</code> is ON. Package, else fetched at <code>v0.2.0</code>. No vcpkg port</td>
+</tr>
+<tr>
+<td>GTest</td>
+<td>none</td>
+<td><code>find_package(GTest CONFIG REQUIRED)</code> in <code>tests/</code>, only when <code>SLICK_TRADER_BUILD_TESTS</code> is ON</td>
+</tr>
+<tr>
+<td>Python3, Lua 5.4</td>
+<td>none</td>
+<td>Optional. See the options table</td>
+</tr>
+<tr>
+<td>Doxygen, Graphviz</td>
+<td>none</td>
+<td>Optional, for the <code>docs</code> target</td>
+</tr>
+</tbody>
+</table>
+<p>The vcpkg packages CI installs are the working list:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vcpkg<span class="w"> </span>install<span class="w"> </span>nlohmann-json<span class="w"> </span>gtest<span class="w"> </span>slick-logger<span class="w"> </span>slick-net<span class="w"> </span>slick-queue<span class="w"> </span>slick-shm<span class="w"> </span>slick-socket<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>slick-stream-buffer<span class="w"> </span>slick-stream-buffer-multiplexer<span class="w"> </span>slick-dynamic-buffer<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>coinbase-advanced-cpp<span class="w"> </span>slickquant-hyperliquid-cpp<span class="w"> </span><span class="s2">"uwebsockets[core,ssl,zlib]"</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Release builds of the SlickQuant libraries use -march=native</p>
+<p>A vcpkg binary cache restored onto a CPU with a narrower instruction set dies with <code>SIGILL</code>. Key any
+cache on the CPU features and the compiler, as <code>ci.yml</code> does.</p>
+</div>
+<h2 id="configure-and-build">Configure and build<a class="headerlink" href="#configure-and-build" title="Permanent link">&para;</a></h2>
+<p><code>&lt;vcpkg&gt;</code> is your vcpkg checkout. The same two commands work on every platform.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_TOOLCHAIN_FILE<span class="o">=</span>&lt;vcpkg&gt;/scripts/buildsystems/vcpkg.cmake
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Release<span class="w"> </span>--parallel<span class="w"> </span><span class="m">8</span>
+</code></pre></div>
+<p>On Linux and macOS also pass <code>-DCMAKE_BUILD_TYPE=Release</code> (or <code>Debug</code>) at configure time, since those are
+single-config generators. On Linux add <code>-DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14</code> when GCC 14
+is not your default. Give <code>--parallel</code> a number. A bare <code>--parallel</code> becomes an unlimited <code>make -j</code> and has
+run CI out of memory.</p>
+<p>On Windows the default generator is the Visual Studio one, so <code>--config</code> picks Debug or Release and the
+outputs land in a per-config folder. To use Ninja, configure with <code>-G Ninja</code> from a shell that has the MSVC
+environment (<code>vcvars64.bat</code> or a Developer prompt), and pass <code>-DCMAKE_BUILD_TYPE</code> instead of <code>--config</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Single-config (Linux, macOS, Ninja)</th>
+<th>Visual Studio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engine</td>
+<td><code>build/src/slick-trader</code></td>
+<td><code>build/src/&lt;Config&gt;/slick-trader.exe</code></td>
+</tr>
+<tr>
+<td>Strategy plugins</td>
+<td><code>build/strategies/*.so</code> or <code>*.dylib</code></td>
+<td><code>build/strategies/&lt;Config&gt;/*.dll</code></td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><code>build/tests/slick-trader-tests</code></td>
+<td><code>build/tests/&lt;Config&gt;/slick-trader-tests.exe</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>cmake --install build</code> installs the engine to <code>bin</code>, the headers to <code>include/slick-trader</code> and the
+dashboard to <code>share/slick-trader/web</code>.</p>
+<h2 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SLICK_TRADER_BUILD_STRATEGIES</code></td>
+<td>ON at top level, OFF as a subproject</td>
+<td>Build the example plugins <code>market_maker</code> and <code>order_stacker</code>. OFF also skips fetching <code>slick-stacker</code>. The engine does not link plugins, it loads them at runtime</td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_BUILD_TESTS</code></td>
+<td>ON at top level, OFF as a subproject</td>
+<td>Build <code>slick-trader-tests</code> and its two test plugins. Needs GTest</td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_ENABLE_COINBASE</code></td>
+<td>ON</td>
+<td>Build the Coinbase broker. OFF skips its SDK lookup too</td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_ENABLE_HYPERLIQUID</code></td>
+<td>ON</td>
+<td>Build the Hyperliquid broker. OFF skips its SDK lookup too</td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_EXTERNAL_BROKERS</code></td>
+<td>empty</td>
+<td><code>;</code>-separated directories of out-of-tree brokers. See <a href="#out-of-tree-brokers">Out-of-tree brokers</a></td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_SANITIZER</code></td>
+<td>empty</td>
+<td><code>address,undefined</code> or <code>thread</code>. GCC and Clang only. See <a href="#sanitizer-builds">Sanitizer builds</a></td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_DISABLE_CXX_MODULE_SCAN</code></td>
+<td>ON</td>
+<td>Skip C++ module dependency scanning, which speeds up MSVC builds</td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_FAST_FETCHCONTENT</code></td>
+<td>ON</td>
+<td>Set <code>FETCHCONTENT_UPDATES_DISCONNECTED</code> for the fetched dependencies, so a configure does not contact the remote</td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_SUPPRESS_VS_REGEN</code></td>
+<td>ON</td>
+<td>With a Visual Studio generator, set <code>CMAKE_SUPPRESS_REGENERATION</code> to avoid the <code>ZERO_CHECK</code> re-check on each build</td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_ENABLE_PYTHON_STRATEGY</code></td>
+<td>ON</td>
+<td>Look for Python3 development files and define <code>SLICK_TRADER_PYTHON_SUPPORT</code>. Nothing in the code reads that define yet</td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_ENABLE_LUA_STRATEGY</code></td>
+<td>OFF</td>
+<td>The same for Lua 5.4 and <code>SLICK_TRADER_LUA_SUPPORT</code></td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_SLICK_SOCKET_DIR</code></td>
+<td><code>../slick-socket</code></td>
+<td>Source tree used when no installed <code>slick-socket</code> 1.4.0 is found</td>
+</tr>
+<tr>
+<td><code>SLICK_TRADER_SLICK_SOCKET_GIT_REPOSITORY</code></td>
+<td>the SlickQuant repository</td>
+<td>Where to fetch <code>slick-socket</code> from when neither a package nor a tree is found</td>
+</tr>
+</tbody>
+</table>
+<h2 id="brokers">Brokers<a class="headerlink" href="#brokers" title="Permanent link">&para;</a></h2>
+<p>Each broker is an OBJECT library under <code>src/brokers/&lt;name&gt;/</code>, declared with <code>slick_trader_add_broker()</code> from
+<a href="https://github.com/SlickQuant/slick-trader/blob/master/cmake/slick_trader_broker.cmake"><code>cmake/slick_trader_broker.cmake</code></a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">slick_trader_add_broker</span><span class="p">(</span><span class="s">coinbase</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="s">SOURCES</span><span class="w"> </span><span class="s">coinbase_broker.cpp</span><span class="w"> </span><span class="s">coinbase_md_connector.cpp</span><span class="w"> </span><span class="s">coinbase_order_connector.cpp</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="s">DEPENDS</span><span class="w"> </span><span class="s">slick::coinbase-advanced-cpp</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="s">TESTS</span><span class="w">   </span><span class="o">${</span><span class="nv">CMAKE_SOURCE_DIR</span><span class="o">}</span><span class="s">/tests/test_coinbase_trades.cpp</span><span class="p">)</span>
+</code></pre></div>
+<p><code>DEPENDS</code> is linked publicly, so the SDK reaches both <code>slick-trader</code> and <code>slick-trader-tests</code>. <code>TESTS</code> are
+compiled into the test binary, which is how a broker's suite travels with it. The target is an OBJECT
+library so the linker keeps the namespace-scope <code>SLICK_TRADER_REGISTER_BROKER("coinbase", CoinbaseBroker)</code>
+initializer. From a static library it would drop that object and the broker would silently vanish from the
+registry. <code>slick_trader_link_brokers(target)</code> links every enabled broker into the engine and the test binary,
+so the two cannot differ.</p>
+<p>Configure prints <code>slick-trader brokers: &lt;list&gt;</code> (or <code>none</code>). CI greps that line, so a misspelled option cannot
+pass by building the defaults. A broker the binary lacks fails startup when a config enables it. See
+<a href="../configuration/#brokers">Configuration</a>.</p>
+<h3 id="out-of-tree-brokers">Out-of-tree brokers<a class="headerlink" href="#out-of-tree-brokers" title="Permanent link">&para;</a></h3>
+<p>A broker kept in its own repository calls <code>slick_trader_add_broker()</code> from its own <code>CMakeLists.txt</code> and is
+built in by pointing the configure step at it. No file in this repository changes.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span><span class="s2">"-DSLICK_TRADER_EXTERNAL_BROKERS=/path/to/broker-a;/path/to/broker-b"</span>
+</code></pre></div>
+<p>Quote the whole argument. Bash and PowerShell read a bare <code>;</code> as the end of the command. Configure
+prints each directory as it adds it, the brokers it registered and its own <code>project()</code> version. A directory
+that registers nothing gets a warning, and a directory with no <code>CMakeLists.txt</code> is a fatal error. Keep the
+setting in a git-ignored <code>CMakeUserPresets.json</code> so a local path never reaches the repository.</p>
+<p>Two helpers serve brokers that share wire layouts with a simulator.
+<code>slick_trader_find_codec()</code> finds a codec library as a package, then a sibling source tree, then a git
+fetch. <code>slick_trader_require_slick_socket()</code> guarantees <code>slick-socket</code> at a minimum version and refuses a
+broker that needs a later one than the engine took. See <a href="../extending/">Adding a broker</a>.</p>
+<h2 id="sanitizer-builds">Sanitizer builds<a class="headerlink" href="#sanitizer-builds" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-asan<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>-DSLICK_TRADER_SANITIZER<span class="o">=</span>address,undefined<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>-DCMAKE_TOOLCHAIN_FILE<span class="o">=</span>&lt;vcpkg&gt;/scripts/buildsystems/vcpkg.cmake
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-asan<span class="w"> </span>--parallel<span class="w"> </span><span class="m">8</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-asan<span class="w"> </span>--output-on-failure
+</code></pre></div>
+<p><code>address,undefined</code> is ASan with UBSan. <code>thread</code> is TSan, which cannot share a build with ASan. The flags
+apply to every target from that point on, fetched dependencies and strategy plugins included, and in every
+build type, so a configure never quietly gives an unsanitized build. MSVC is refused with a fatal error.
+Plugins share the engine's runtime, which is why they are instrumented too. Use a separate build directory
+per sanitizer. The options CI sets are in <a href="#ci-workflows">CI workflows</a>.</p>
+<h2 id="building-these-docs">Building these docs<a class="headerlink" href="#building-these-docs" title="Permanent link">&para;</a></h2>
+<p>The narrative docs are MkDocs Material. The C++ reference is Doxygen. CI builds both and publishes them as
+one site.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-docs.txt
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>mkdocs<span class="w"> </span>serve<span class="w">              </span><span class="c1"># live preview on http://127.0.0.1:8000</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict<span class="w">     </span><span class="c1"># site/, fails on a broken link or anchor</span>
+</code></pre></div>
+<p><code>mkdocs serve</code> does not show the API reference, because the nav entry is the published URL
+<code>https://slickquant.github.io/slick-trader/api/</code>. To build that part:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>docs<span class="w">   </span><span class="c1"># needs Doxygen at configure time, output in doxygen-out/html</span>
+</code></pre></div>
+<p>The <code>docs</code> target is a local convenience. CI skips it so the docs job needs no vcpkg and no configure. It
+stamps the version from <code>CMakeLists.txt</code> into <code>Doxyfile.in</code>. Doxygen reads <code>include/slick-trader</code> and <code>src/</code>
+(tests and <code>web/static</code> are excluded) and uses Graphviz for diagrams.</p>
+<h2 id="ci-workflows">CI workflows<a class="headerlink" href="#ci-workflows" title="Permanent link">&para;</a></h2>
+<p>All four live in <a href="https://github.com/SlickQuant/slick-trader/tree/master/.github/workflows"><code>.github/workflows/</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Triggers</th>
+<th>What it does and asserts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ci.yml</code></td>
+<td>Push and pull request to <code>master</code></td>
+<td><code>build-and-test</code>: Ubuntu, Windows and macOS, each Debug and Release (six jobs, <code>fail-fast: false</code>). Installs the vcpkg packages above, builds, runs <code>ctest</code>. The Release jobs stage the engine, plugins and shared libraries as <code>slick-trader-&lt;OS&gt;-release</code> artifacts. <code>broker-options</code>: Ubuntu Debug with no brokers, Coinbase only and Hyperliquid only. Each installs only its own SDK, asserts the <code>slick-trader brokers:</code> line, builds and runs the tests. The no-broker job also runs the engine on <code>config_example.json</code> and asserts a non-zero exit and <code>No broker adapter for 'coinbase'</code> in the log</td>
+</tr>
+<tr>
+<td><code>sanitizers.yml</code></td>
+<td>Push and pull request to <code>master</code>, manual</td>
+<td>Ubuntu, GCC 14, Debug, one job for ASan with UBSan and one for TSan, 90-minute ceiling. Lowers <code>vm.mmap_rnd_bits</code> to 28 for the sanitizer runtimes. Checks with <code>nm</code> that the sanitizer runtime is in the test binary, then runs <code>ctest</code> with <code>halt_on_error</code> for UBSan and TSan so a finding fails the job</td>
+</tr>
+<tr>
+<td><code>documentation.yml</code></td>
+<td>Push and pull request to <code>master</code> touching <code>include/</code>, <code>src/</code>, <code>strategies/</code>, <code>docs/</code>, <code>mkdocs.yml</code>, <code>Doxyfile.in</code>, <code>requirements-docs.txt</code> or a root <code>*.md</code>, plus manual</td>
+<td><code>build-docs</code>: <code>mkdocs build --strict</code>, Doxygen, combines them into <code>site/</code> with the API under <code>site/api/</code>, uploads it, and deploys to GitHub Pages on <code>master</code> pushes. <code>check-links</code>: <code>markdown-link-check</code>. <code>markdown-lint</code>: <code>.markdownlint.json</code> over <code>README.md</code>, <code>CHANGELOG.md</code> and <code>docs/*.md</code></td>
+</tr>
+<tr>
+<td><code>release.yml</code></td>
+<td>Tags matching <code>v*</code></td>
+<td>See below</td>
+</tr>
+</tbody>
+</table>
+<h2 id="versioning-and-releases">Versioning and releases<a class="headerlink" href="#versioning-and-releases" title="Permanent link">&para;</a></h2>
+<p>The version lives in one place, the root <code>project(SlickTrader VERSION x.y.z)</code>. It becomes the
+<code>SLICK_TRADER_VERSION</code> compile definition (the startup banner and <code>GET /api/health</code> report it) and the
+Doxygen project number. The docs workflow reads it with <code>sed</code> from the same line.</p>
+<p>To release:</p>
+<ol>
+<li>Bump the version in <code>CMakeLists.txt</code> and add a <code># vX.Y.Z - MM-DD-YYYY</code> section at the top of
+   <code>CHANGELOG.md</code>.</li>
+<li>Merge to <code>master</code> and wait for <code>ci.yml</code> to pass on that commit.</li>
+<li>Tag the commit <code>vX.Y.Z</code> and push the tag.</li>
+</ol>
+<p><code>release.yml</code> does not rebuild. It finds the successful <code>ci.yml</code> run for the tagged commit (it fails if there
+is none) and downloads the three Release artifacts from it. It then packs each into a folder with the engine,
+<code>strategies/</code>, <code>web/static/</code>, a <code>config/config_example.json</code> whose plugin folder is rewritten to
+<code>strategies</code>, plus <code>README.md</code>, <code>LICENSE</code> and <code>CHANGELOG.md</code>. The archives are
+<code>slick-trader-&lt;version&gt;-windows-x64.zip</code>, <code>slick-trader-&lt;version&gt;-linux-x64.tar.gz</code> and
+<code>slick-trader-&lt;version&gt;-macos-arm64.tar.gz</code>.</p>
+<p>The release notes are the <code>CHANGELOG.md</code> section whose header starts with the tag, for example
+<code># v0.10.0</code>, up to the next top-level header, with leading and trailing blank lines trimmed. With no such
+section the body says <code>No changelog entry found for this version.</code> The release is created as a draft,
+so publish it by hand after checking the notes.</p>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../testing/">Testing</a> for running the suite these workflows run.</li>
+<li><a href="../configuration/">Configuration</a> for the runtime config.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      MIT licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SlickQuant/slick-trader" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

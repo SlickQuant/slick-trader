@@ -1,0 +1,31 @@
+<map id="slick&#45;trader/core/risk_manager.hpp" name="slick&#45;trader/core/risk_manager.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="264,5,419,50"/>
+<area shape="rect" id="Node000002" href="$risk__manager_8cpp.html" title=" " alt="" coords="5,106,174,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="266,58,128,108,125,104,269,53"/>
+<area shape="rect" id="Node000003" href="$strategy__config_8hpp.html" title=" " alt="" coords="249,191,434,235"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="343,63,344,191,339,190,340,68"/>
+<area shape="rect" id="Node000005" href="$trading__engine_8hpp.html" title=" " alt="" coords="178,376,356,421"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="310,64,273,121,254,155,240,191,233,242,238,293,248,339,260,376,255,375,243,341,232,294,228,242,235,190,249,153,268,118,313,60"/>
+<area shape="rect" id="Node000008" href="$strategy__base_8hpp.html" title=" " alt="" coords="514,98,668,143"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="415,53,534,97,529,98,416,58"/>
+<area shape="rect" id="Node000010" href="$web__server_8cpp.html" title=" " alt="" coords="614,384,768,412"/>
+<area shape="poly" id="edge18_Node000001_Node000010" title=" " alt="" coords="434,35,505,44,577,57,640,74,664,84,682,96,707,122,725,147,736,174,742,201,739,259,725,329,715,360,701,386,697,382,710,358,720,327,734,259,736,201,731,175,720,150,703,125,678,100,662,89,638,79,576,62,504,49,435,40"/>
+<area shape="rect" id="Node000004" href="$strategy__manager_8cpp.html" title=" " alt="" coords="380,384,578,412"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="344,248,353,289,370,327,386,344,405,359,447,384,442,384,402,364,383,348,366,329,348,291,342,253"/>
+<area shape="rect" id="Node000006" href="$trading__engine_8cpp.html" title=" " alt="" coords="518,469,696,496"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="371,422,555,468,549,468,371,427"/>
+<area shape="rect" id="Node000007" href="$main_8cpp.html" title=" " alt="" coords="226,469,308,496"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="269,435,269,470,265,467,265,438"/>
+<area shape="poly" id="edge8_Node000008_Node000006" title=" " alt="" coords="659,148,688,166,713,189,746,234,763,275,773,319,783,375,788,399,788,410,782,422,765,441,744,456,697,474,695,469,741,451,762,437,778,419,783,409,783,400,778,377,768,320,758,277,741,237,709,192,685,170,659,153"/>
+<area shape="rect" id="Node000009" href="$strategy__manager_8hpp.html" title=" " alt="" coords="380,283,565,328"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="540,150,518,171,501,192,490,215,482,239,475,284,471,281,477,238,485,213,497,189,515,168,535,154"/>
+<area shape="poly" id="edge17_Node000008_Node000010" title=" " alt="" coords="649,149,670,167,686,189,697,216,704,243,708,299,703,349,696,386,692,382,698,348,702,299,699,244,692,217,682,192,667,171,648,154"/>
+<area shape="rect" id="Node000011" href="$manual__strategy_8hpp.html" title=" " alt="" coords="510,191,672,235"/>
+<area shape="poly" id="edge13_Node000008_Node000011" title=" " alt="" coords="592,156,593,192,588,189,589,160"/>
+<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="477,342,480,385,476,383,473,346"/>
+<area shape="poly" id="edge11_Node000009_Node000005" title=" " alt="" coords="412,334,317,378,315,373,407,336"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="539,332,662,384,657,384,538,337"/>
+<area shape="poly" id="edge14_Node000011_Node000004" title=" " alt="" coords="596,249,594,290,588,310,580,329,565,348,548,364,511,386,509,382,545,359,562,344,575,327,583,309,588,289,592,253"/>
+<area shape="poly" id="edge15_Node000011_Node000009" title=" " alt="" coords="553,244,502,285,499,281,548,246"/>
+<area shape="poly" id="edge16_Node000011_Node000010" title=" " alt="" coords="611,247,686,385,681,383,608,251"/>
+</map>
