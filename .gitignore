@@ -58,3 +58,9 @@ state/
 # Ignore all config files except the checked-in example
 config/*
 !config/config_example.json
+
+# Documentation build output
+doxygen-out/
+site/
+.cache/
+Doxyfile

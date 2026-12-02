@@ -1,3 +1,17 @@
+# Unreleased
+
+## Added
+
+- A documentation site, built with MkDocs Material and Doxygen like slick-sim's, from `docs/`, including
+  a Known gaps page listing the stubs and sharp edges found by reading the code. The `docs` CMake target
+  builds the API reference, and a Documentation workflow publishes the site.
+
+## Changed
+
+- The README is now an overview and quick start. Its long sections, `strategies/README.md` and the
+  guides in `web/static/` moved into `docs/`, corrected against the code (for instance, plugins are
+  loaded once at startup and only their parameters change live).
+
 # v0.10.0 - 12-01-2026
 
 ## Added
