@@ -94,7 +94,7 @@ script test.
 | `test_broker_state_files.cpp` | The fill journal (numbering, ring behaviour, duplicate refusal, foreign file refusal) and the slot store (reopen, full, foreign session) that out-of-tree order connectors use |
 | `test_broker_registry.cpp` | Every built broker is found by its config name, case-insensitively, duplicates keep the first, a throwing constructor is reported not thrown |
 | `test_environment.cpp` | `environment` parsing: default, non-string refusal, production aliases, `Sim` and its two control keys |
-| `test_sim_control.cpp` | The control link to slick-sim: version and feed discovery, status polling, parsing every feed state and field, reply framing across pieces, start-replay rules |
+| `test_sim_control.cpp` | The control link to slick-sim: version and feed discovery, status watching and polling, parsing every feed state and field, reply framing across pieces, start-replay rules |
 | `test_web_server_http.cpp` | HTTP and WebSocket answers read off a raw socket: static files, error statuses, order entry refusals, ladder holds and releases, health, sim control, workspaces, non-UTF-8 reasons |
 | `test_web_server_shutdown.cpp` | `stop()` returns while WebSocket or keep-alive clients are open, sends close frames, is idempotent, and joins a worker whose listen failed |
 | `test_workspace_store.cpp` | Saved window layouts: persistence, defaults, name rules, failed writes, tolerant loading |

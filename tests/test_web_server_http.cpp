@@ -428,6 +428,12 @@ constexpr const char* FEED_READY =
     "pcap/cme/310: READY 0.0%, capture 2026-11-06T00:30:00.000Z, window 2026-11-06T00:30:00.000Z.."
     "2026-11-06T01:30:00.000Z, speed 1";
 
+// FEED_READY in another state.
+std::string feed_in(std::string_view state) {
+    std::string feed(FEED_READY);
+    return feed.replace(feed.find("READY"), 5, state);
+}
+
 // In Sim, with slick-sim's CLI port at sim_port_: nothing is on it until a test makes sim_.
 class WebServerSimControlTest : public WebServerSimTest {
 protected:
@@ -598,6 +604,37 @@ TEST_F(WebServerSimVersionTest, WithNoPcapFeedItIsAskedOnce) {
     EXPECT_EQ(wait_connected()["environment"], "Sim");
 }
 
+// With pcap feeds it watches them: the status isn't asked for, and each change slick-sim sends reaches
+// the windows.
+TEST_F(WebServerSimControlTest, WithPcapFeedsItWatchesThem) {
+    sim_->set_status(true, FEED_READY);
+    ASSERT_EQ(wait_state("READY")["connected"], true);
+    const int watches = sim_->watches();
+    const int lists = sim_->lists();
+    EXPECT_GE(watches, 1);
+    RawClient browser(port_);
+    ASSERT_TRUE(browser.upgrade());
+    EXPECT_EQ(next_of(browser, "sim_status")["feeds"][0]["state"], "READY");   // as it connects
+    std::this_thread::sleep_for(std::chrono::milliseconds(2500));
+    EXPECT_EQ(sim_->statuses(), 0);
+    EXPECT_EQ(sim_->watches(), watches);
+    EXPECT_EQ(sim_->lists(), lists);
+
+    sim_->set_status(true, feed_in("FINISHED"));
+    const auto status = next_of(browser, "sim_status");
+    ASSERT_TRUE(status.is_object());
+    EXPECT_EQ(status["feeds"][0]["state"], "FINISHED");
+}
+
+TEST_F(WebServerSimControlTest, ASlickSimTooOldToWatchIsAskedEachSecond) {
+    sim_->set_no_watch();
+    sim_->set_status(true, FEED_READY);
+    EXPECT_EQ(wait_state("READY")["error"], "");
+    sim_->set_status(true, feed_in("FINISHED"));
+    EXPECT_EQ(wait_state("FINISHED")["feeds"][0]["state"], "FINISHED");
+    EXPECT_GT(sim_->statuses(), 0);
+}
+
 TEST_F(WebServerSimControlTest, ASlickSimTooOldToListItsFeedsSaysSo) {
     sim_->set_too_old();
     const auto sim = wait_for([](const auto& sim) { return sim.value("error", "") != ""; });
@@ -623,8 +660,7 @@ TEST_F(WebServerSimControlTest, TheReplayStartsOnceAndEveryWindowHears) {
 }
 
 TEST_F(WebServerSimControlTest, AFeedNotReadyRefusesTheStart) {
-    std::string loading(FEED_READY);
-    loading.replace(loading.find("READY"), 5, "SYNCING");
+    std::string loading = feed_in("SYNCING");
     sim_->set_status(true, std::string(FEED_READY) + "\n" + loading.replace(loading.find("310"), 3, "320"));
     ASSERT_EQ(wait_state("READY")["start_blocked"], "1 of 2 feeds ready");
     EXPECT_EQ(post_replay(), "HTTP/1.1 409");

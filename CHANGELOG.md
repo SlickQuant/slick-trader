@@ -1,6 +1,11 @@
-# Unreleased
+# v0.11.0 - 12-02-2026
 
 ## Added
+
+- With pcap feeds the engine sends slick-sim's new CLI `watch` once, and slick-sim sends the feeds'
+  status as it changes, so the engine stops asking every second while captures load. A slick-sim
+  without the command (0.10.1 and before) still gets polled. When slick-sim closes a watched link for
+  its silence, the engine makes it again and the dashboard shows no drop.
 
 - A documentation site, built with MkDocs Material and Doxygen like slick-sim's, from `docs/`, including
   a Known gaps page listing the stubs and sharp edges found by reading the code. The `docs` CMake target

@@ -101,7 +101,7 @@ curl http://localhost:3000/api/health
 ```
 
 ```json
-{"status":"ok","version":"0.10.0","environment":"Production","production":true}
+{"status":"ok","version":"0.11.0","environment":"Production","production":true}
 ```
 
 `environment` is the config's top-level value, or `Live Sim` / `Historical Sim` once slick-sim's feeds

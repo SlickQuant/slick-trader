@@ -209,7 +209,7 @@ is none) and downloads the three Release artifacts from it. It then packs each i
 `slick-trader-<version>-macos-arm64.tar.gz`.
 
 The release notes are the `CHANGELOG.md` section whose header starts with the tag, for example
-`# v0.10.0`, up to the next top-level header, with leading and trailing blank lines trimmed. With no such
+`# v0.11.0`, up to the next top-level header, with leading and trailing blank lines trimmed. With no such
 section the body says `No changelog entry found for this version.` The release is created as a draft,
 so publish it by hand after checking the notes.
 

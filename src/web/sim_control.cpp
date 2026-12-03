@@ -154,7 +154,7 @@ SimControl::Pending SimControl::send(uint8_t command, uint64_t now_ns) {
     request.header = {static_cast<uint16_t>(sizeof(request)), sim_cli::REQUEST};
     request.request_id = last_request_id_;
     request.command = command;
-    if (command == sim_cli::PCAP_STATUS || command == sim_cli::START_REPLAY) {   // the others have no target
+    if (command != sim_cli::LIST_FEEDS && command != sim_cli::GET_VERSION) {   // these have no target
         std::memcpy(request.target, TARGET.data(), TARGET.size());
     }
     transport_.send(reinterpret_cast<const uint8_t*>(&request), sizeof(request));
@@ -162,7 +162,9 @@ SimControl::Pending SimControl::send(uint8_t command, uint64_t now_ns) {
 }
 
 void SimControl::send_poll(uint64_t now_ns) {
-    poll_command_ = listed_ && list_.pcap ? sim_cli::PCAP_STATUS : sim_cli::LIST_FEEDS;
+    poll_command_ = !(listed_ && list_.pcap) ? sim_cli::LIST_FEEDS
+                    : can_watch_             ? sim_cli::WATCH_STATUS
+                                             : sim_cli::PCAP_STATUS;
     poll_ = send(poll_command_, now_ns);
     next_poll_ns_ = now_ns + POLL_NS;
 }
@@ -192,7 +194,12 @@ size_t SimControl::on_data(const uint8_t* data, size_t size, uint64_t now_ns) {
         const bool ok = reply.status == sim_cli::STATUS_OK;
         if (poll_.is(reply.request_id)) {
             poll_ = {};
-            on_poll(ok, text, now_ns);
+            if (poll_command_ == sim_cli::WATCH_STATUS && ok) {
+                watch_id_ = reply.request_id;   // each change comes under it
+            }
+            on_poll(poll_command_, ok, text, now_ns);
+        } else if (watch_id_ != 0 && reply.request_id == watch_id_) {
+            on_poll(sim_cli::WATCH_STATUS, ok, text, now_ns);
         } else if (replay_.is(reply.request_id)) {
             replay_ = {};
             on_replay(ok, text, now_ns);
@@ -231,9 +238,10 @@ void SimControl::on_disconnected() {
     poll_ = {};
     replay_ = {};
     version_request_ = {};
+    watch_id_ = 0;
+    can_watch_ = true;
     starting_ = false;
     listed_ = false;
-    feeds_.clear();
     last_command_ = 0;
     last_text_.clear();
     if (!held_) {
@@ -249,18 +257,24 @@ void SimControl::on_lost() {
     connected_ = false;
     error_.clear();
     version_.clear();
+    feeds_.clear();
 }
 
-void SimControl::on_poll(bool ok, std::string_view text, uint64_t now_ns) {
-    if (connected_ && poll_command_ == last_command_ && ok == last_ok_ && text == last_text_) {
+void SimControl::on_poll(uint8_t command, bool ok, std::string_view text, uint64_t now_ns) {
+    if (command == sim_cli::WATCH_STATUS && !ok && text.starts_with(NO_COMMAND)) {
+        can_watch_ = false;   // too old to: asked each second instead
+        send_poll(now_ns);
+        return;
+    }
+    if (connected_ && command == last_command_ && ok == last_ok_ && text == last_text_) {
         return;
     }
     changed_ = true;
-    last_command_ = poll_command_;
+    last_command_ = command;
     last_ok_ = ok;
     last_text_ = text;
     error_.clear();
-    if (poll_command_ == sim_cli::LIST_FEEDS) {
+    if (command == sim_cli::LIST_FEEDS) {
         on_list(ok, text, now_ns);
     } else {
         on_status(text);
@@ -268,15 +282,18 @@ void SimControl::on_poll(bool ok, std::string_view text, uint64_t now_ns) {
 }
 
 void SimControl::on_list(bool ok, std::string_view text, uint64_t now_ns) {
+    // A failed list: this one's feeds aren't known, whatever the one before it had.
+    list_ = ok ? parse_sim_feed_list(text) : SimFeedList{};
+    if (!list_.pcap) {
+        feeds_.clear();   // kept through a held link, which another slick-sim may have taken
+    }
     if (!ok) {
         connected_ = true;
-        list_ = {};   // this one's aren't known, whatever the one before it had
         listed_ = text.starts_with(NO_COMMAND);
         error_ = listed_ ? std::string_view("too old to list its feeds, update it") : text;
         return;
     }
     listed_ = true;
-    list_ = parse_sim_feed_list(text);
     if (list_.pcap) {
         send_poll(now_ns);   // connected with their status, rather than shown without it
     } else {
@@ -321,6 +338,10 @@ std::string SimControl::start_blocked() const {
     }
     if (feeds_.empty()) {
         return list_.pcap ? "Waiting for the feeds' status" : "slick-sim has no pcap feed";
+    }
+    if (!status_fresh()) {
+        // Held, or made again and not yet given the feeds' status, which may have changed meanwhile.
+        return "Reconnecting to slick-sim";
     }
     if (starting_) {
         return "Starting";

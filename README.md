@@ -11,7 +11,7 @@ exchanges over WebSocket/REST, routes market data and order events through a loc
 messaging core, runs trading strategies as plugins, and serves a real-time web dashboard for
 monitoring and manual trading.
 
-> **Status**: 0.10.0. The Coinbase and Hyperliquid brokers are built in, and more can be built in
+> **Status**: 0.11.0. The Coinbase and Hyperliquid brokers are built in, and more can be built in
 > from their own repositories. Order execution needs broker credentials. The sample config is
 > production (`"environment": "Production"`): Coinbase market data and orders go to the real
 > exchange. See [Known gaps](https://slickquant.github.io/slick-trader/known-gaps/) before you

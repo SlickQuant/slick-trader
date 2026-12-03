@@ -42,8 +42,8 @@ public:
     FakeSim(const FakeSim&) = delete;
     FakeSim& operator=(const FakeSim&) = delete;
 
-    /// What every status is answered with from now on. One that names a pcap feed puts one in the
-    /// list of feeds for good.
+    /// What every status is answered with from now on, and sent to a watch. One that names a pcap feed
+    /// puts one in the list of feeds for good.
     void set_status(bool ok, std::string text) {
         const std::lock_guard lock(mutex_);
         ok_ = ok;
@@ -67,9 +67,15 @@ public:
         const std::lock_guard lock(mutex_);
         version_ = std::move(version);
     }
+    /// Refuses to watch the status, as a slick-sim without the command does.
+    void set_no_watch() {
+        const std::lock_guard lock(mutex_);
+        no_watch_ = true;
+    }
     /// How many starts came. One makes every READY in the status REPLAYING.
     [[nodiscard]] int starts() const { return starts_; }
     [[nodiscard]] int statuses() const { return statuses_; }
+    [[nodiscard]] int watches() const { return watches_; }
     /// How often it was asked what feeds it has, and how many connections came.
     [[nodiscard]] int lists() const { return lists_; }
     [[nodiscard]] int connections() const { return connections_; }
@@ -110,6 +116,7 @@ private:
             {
                 const std::lock_guard lock(mutex_);
                 listed_ = false;
+                watch_id_.clear();
                 drop_ = false;   // meant for the one before
             }
             serve(client);
@@ -120,6 +127,9 @@ private:
     void serve(socket_t client) {
         std::string buffer;
         while (!stop_ && !drop_.exchange(false)) {
+            if (const std::string change = watched(); !change.empty()) {
+                ::send(client, change.data(), static_cast<int>(change.size()), SEND_FLAGS);
+            }
             if (!readable(client)) {
                 continue;
             }
@@ -157,12 +167,37 @@ private:
         } else if (request[7] == 10) {   // version
             ok = !version_.empty();
             text = ok ? version_ : "unknown command 10";
+        } else if (request[7] == 11) {   // watch, kept when OK
+            ++watches_;
+            if (no_watch_) {
+                ok = false;
+                text = "unknown command 11";
+            } else if (ok) {
+                watch_id_ = request.substr(3, 4);
+                watched_ok_ = ok;
+                watched_text_ = text;
+            }
         } else {
             ++statuses_;
         }
+        return frame(request.substr(3, 4), ok, text);
+    }
+
+    // A watched status that changed, framed under the watch's id, or empty when it hasn't.
+    std::string watched() {
+        const std::lock_guard lock(mutex_);
+        if (watch_id_.empty() || (ok_ == watched_ok_ && text_ == watched_text_)) {
+            return {};
+        }
+        watched_ok_ = ok_;
+        watched_text_ = text_;
+        return frame(watch_id_, ok_, text_);
+    }
+
+    static std::string frame(const std::string& id, bool ok, const std::string& text) {
         const size_t length = 8 + text.size();
         std::string out{static_cast<char>(length & 0xFF), static_cast<char>(length >> 8), '\x04'};
-        out.append(request, 3, 4);   // the request id
+        out += id;
         out += static_cast<char>(ok ? 0 : 1);
         return out + text;
     }
@@ -172,6 +207,7 @@ private:
     std::atomic<bool> stop_{false};
     std::atomic<int> starts_{0};
     std::atomic<int> statuses_{0};
+    std::atomic<int> watches_{0};
     std::atomic<int> lists_{0};
     std::atomic<int> connections_{0};
     std::atomic<bool> drop_{false};
@@ -183,6 +219,10 @@ private:
     bool too_old_ = false;
     bool listed_ = false;   // to the connection there is
     std::string version_;
+    bool no_watch_ = false;
+    std::string watch_id_;       // the connection's watch, empty for none
+    bool watched_ok_ = false;
+    std::string watched_text_;   // what it was last sent
 };
 
 } // namespace slick::trader::test

@@ -16,6 +16,7 @@ constexpr uint8_t STATUS = 8;   // slick-sim's command codes, as its docs/cli.md
 constexpr uint8_t REPLAY = 7;
 constexpr uint8_t FEEDS = 9;
 constexpr uint8_t VERSION = 10;
+constexpr uint8_t WATCH = 11;
 constexpr uint64_t SECOND = 1'000'000'000;
 
 struct FakeTransport : ByteTransport {
@@ -121,21 +122,40 @@ protected:
     }
 };
 
-// It has a pcap feed, whose first status is asked for and not yet answered.
+// It has a pcap feed and is too old to watch it, so the feed's first status is asked for and not yet
+// answered.
 class SimControlTest : public SimControlListTest {
 protected:
     void SetUp() override {
         SimControlListTest::SetUp();
         answer(true, "pcap cme/310");
+        ASSERT_EQ(transport_.sent.back()[7], WATCH);
+        answer(false, "unknown command 11");
         ASSERT_EQ(transport_.sent.back()[7], STATUS);
         transport_.sent.erase(transport_.sent.begin(), transport_.sent.end() - 1);
         (void)control_.take_changed();
     }
 };
 
+// It has a pcap feed, whose watch is asked for and not yet answered.
+class SimControlWatchTest : public SimControlListTest {
+protected:
+    void SetUp() override {
+        SimControlListTest::SetUp();
+        answer(true, "pcap cme/310");
+        ASSERT_EQ(transport_.sent.back()[7], WATCH);
+        watch_ = request_id(transport_.sent.back());
+        (void)control_.take_changed();
+    }
+    // What slick-sim sends the watch: its answer, then each change.
+    void push(bool ok, const std::string& text) { receive(reply(watch_, ok, text)); }
+
+    uint32_t watch_ = 0;
+};
+
 } // namespace
 
-TEST_F(SimControlListTest, AsksItsVersionAndFeedsAsSoonAsItConnectsThenForThePcapOnesStatus) {
+TEST_F(SimControlListTest, AsksItsVersionAndFeedsAsSoonAsItConnectsThenWatchesThePcapOnes) {
     ASSERT_EQ(transport_.sent.size(), 2u);
     answer(true, "pcap cme/310");
     ASSERT_EQ(transport_.sent.size(), 3u);
@@ -152,7 +172,7 @@ TEST_F(SimControlListTest, AsksItsVersionAndFeedsAsSoonAsItConnectsThenForThePca
     EXPECT_EQ(transport_.sent[0].substr(9, 32), std::string(32, '\0'));
     EXPECT_EQ(transport_.sent[1][7], FEEDS);
     EXPECT_EQ(transport_.sent[1].substr(9, 32), std::string(32, '\0'));
-    EXPECT_EQ(transport_.sent[2][7], STATUS);
+    EXPECT_EQ(transport_.sent[2][7], WATCH);
     EXPECT_EQ(transport_.sent[2].substr(9, 32), std::string("pcap") + std::string(28, '\0'));
     EXPECT_NE(request_id(transport_.sent[0]), request_id(transport_.sent[1]));
     EXPECT_NE(request_id(transport_.sent[1]), request_id(transport_.sent[2]));
@@ -229,6 +249,7 @@ TEST_F(SimControlListTest, TheFeedsSayWhatASimIs) {
     EXPECT_EQ(control_.start_blocked(), "");
 
     control_.on_disconnected();
+    control_.on_lost();   // and couldn't be made again
     EXPECT_EQ(control_.environment(), "Live Sim");
     EXPECT_FALSE(control_.connected());
     EXPECT_TRUE(control_.feeds().empty());
@@ -326,12 +347,12 @@ TEST_F(SimControlSettledTest, WhatComesBackIsAskedAnew) {
     answer(true, "pcap cme/310");
     EXPECT_EQ(control_.environment(), "Historical Sim");
     EXPECT_EQ(control_.start_blocked(), "Waiting for the feeds' status");
-    ASSERT_EQ(transport_.sent.back()[7], STATUS);
+    ASSERT_EQ(transport_.sent.back()[7], WATCH);
     answer(true, feed("cme/310", "READY"));
     EXPECT_EQ(control_.start_blocked(), "");
-    control_.on_disconnected();   // with pcap feeds it's never silent, so a drop is one
-    EXPECT_FALSE(control_.held());
-    EXPECT_FALSE(control_.connected());
+    control_.on_disconnected();   // watched, so nothing was left to ask
+    EXPECT_TRUE(control_.held());
+    EXPECT_TRUE(control_.connected());
 }
 
 TEST_F(SimControlListTest, ASlickSimThatCannotListItsFeedsSaysSo) {
@@ -550,4 +571,134 @@ TEST_F(SimControlTest, OnlyAChangeIsReported) {
     EXPECT_TRUE(control_.take_changed());
     control_.on_disconnected();
     EXPECT_FALSE(control_.take_changed());
+}
+
+// While watching it asks nothing and waits for no reply. Each change slick-sim sends is taken.
+TEST_F(SimControlWatchTest, AsksNothingMoreAndTakesEachChange) {
+    push(true, feed("cme/310", "LOADING"));
+    EXPECT_TRUE(control_.connected());
+    EXPECT_TRUE(control_.take_changed());
+    const size_t before = transport_.sent.size();
+    for (int i = 0; i < 600; ++i) {
+        now_ += SECOND;
+        control_.on_timer(now_);
+    }
+    EXPECT_EQ(transport_.sent.size(), before);
+    EXPECT_EQ(transport_.closes, 0);
+
+    push(true, feed("cme/310", "READY"));
+    EXPECT_TRUE(control_.take_changed());
+    ASSERT_EQ(control_.feeds().size(), 1u);
+    EXPECT_EQ(control_.feeds()[0].state, SimFeedState::READY);
+    EXPECT_EQ(control_.start_blocked(), "");
+    push(true, feed("cme/310", "READY"));
+    EXPECT_FALSE(control_.take_changed());
+    EXPECT_EQ(sent(STATUS), 0);
+}
+
+TEST_F(SimControlWatchTest, AStartShowsInTheChangeThatFollows) {
+    push(true, feed("cme/310", "READY"));
+    ASSERT_TRUE(control_.start_replay(now_));
+    answer(true, "pcap/cme/310: starting; READY 0.0%");
+    EXPECT_EQ(control_.start_blocked(), "Starting");
+    push(true, feed("cme/310", "REPLAYING"));
+    EXPECT_EQ(control_.start_blocked(), "Replaying");
+    now_ += 10 * SECOND;
+    control_.on_timer(now_);
+    EXPECT_EQ(sent(WATCH) + sent(STATUS), 1);
+}
+
+// A drop is held, with the feeds, until the link is made again or can't be. No start goes out meanwhile.
+TEST_F(SimControlWatchTest, ADropKeepsTheFeedsWhileHeld) {
+    push(true, feed("cme/310", "READY"));
+    (void)control_.take_changed();
+    control_.on_disconnected();
+    EXPECT_TRUE(control_.held());
+    EXPECT_FALSE(control_.take_changed());
+    EXPECT_TRUE(control_.connected());
+    EXPECT_EQ(control_.feeds().size(), 1u);
+    EXPECT_EQ(control_.start_blocked(), "Reconnecting to slick-sim");
+    EXPECT_FALSE(control_.start_replay(now_));
+
+    control_.on_connected(now_);
+    answer(true, "pcap cme/310");
+    ASSERT_EQ(transport_.sent.back()[7], WATCH);
+    EXPECT_EQ(control_.start_blocked(), "Reconnecting to slick-sim");
+    answer(true, feed("cme/310", "REPLAYING"));
+    EXPECT_EQ(control_.start_blocked(), "Replaying");
+
+    // Another slick-sim, with no pcap feed, took its place.
+    control_.on_disconnected();
+    control_.on_connected(now_);
+    answer(true, "live coinbase");
+    EXPECT_TRUE(control_.feeds().empty());
+    EXPECT_EQ(control_.start_blocked(), "slick-sim has no pcap feed");
+
+    // One that can't be made again loses them.
+    control_.on_disconnected();
+    control_.on_connected(now_);
+    answer(true, "pcap cme/310");
+    answer(true, feed("cme/310", "READY"));
+    control_.on_disconnected();
+    control_.on_lost();
+    EXPECT_FALSE(control_.connected());
+    EXPECT_TRUE(control_.feeds().empty());
+    EXPECT_TRUE(control_.take_changed());
+}
+
+// The feeds kept through a held drop belong to the old link. The one made again may hold other feeds,
+// or the same ones loading again, so no start goes out until it answers with their status.
+TEST_F(SimControlWatchTest, AStartWaitsForTheStatusOfTheLinkMadeAgain) {
+    push(true, feed("cme/310", "READY"));
+    control_.on_disconnected();
+    control_.on_connected(now_);
+    EXPECT_EQ(control_.start_blocked(), "Reconnecting to slick-sim");
+    answer(true, "pcap cme/310");
+    ASSERT_EQ(transport_.sent.back()[7], WATCH);
+    EXPECT_EQ(control_.feeds()[0].state, SimFeedState::READY);
+    EXPECT_FALSE(control_.start_replay(now_));
+    answer(false, "'pcap' is busy");   // tells nothing of the feeds
+    EXPECT_FALSE(control_.start_replay(now_));
+    now_ += SECOND;
+    control_.on_timer(now_);
+    ASSERT_EQ(transport_.sent.back()[7], WATCH);
+    answer(true, feed("cme/310", "LOADING"));
+    EXPECT_EQ(control_.start_blocked(), "0 of 1 feeds ready");
+    EXPECT_FALSE(control_.start_replay(now_));
+    EXPECT_EQ(sent(REPLAY), 0);
+    answer(true, feed("cme/310", "READY"));   // a change, under the new watch
+    EXPECT_TRUE(control_.start_replay(now_));
+}
+
+// slick-sim keeps no watch whose answer failed, so it's asked for again.
+TEST_F(SimControlWatchTest, AWatchThatFailedIsAskedForAgain) {
+    push(false, feed("cme/310", "READY") + "\npcap/ice/silo: no answer within 2000 ms");
+    EXPECT_EQ(control_.feeds().size(), 2u);
+    EXPECT_EQ(control_.start_blocked(), "1 of 2 feeds ready");
+    now_ += SECOND;
+    control_.on_timer(now_);
+    EXPECT_EQ(sent(WATCH), 2);
+    EXPECT_EQ(transport_.sent.back()[7], WATCH);
+    answer(true, feed("cme/310", "READY") + "\n" + feed("ice/silo", "READY"));
+    EXPECT_EQ(control_.start_blocked(), "");
+    push(false, "pcap/cme/310: no answer within 2000 ms");   // under the first: no longer its
+    EXPECT_EQ(control_.start_blocked(), "");
+}
+
+// Too old to watch, it is asked each second, first straight away, and the refusal shows in no error.
+// The one that reconnects may be newer.
+TEST_F(SimControlWatchTest, ASlickSimTooOldToWatchIsAskedEachSecond) {
+    answer(false, "unknown command 11");
+    EXPECT_FALSE(control_.take_changed());
+    ASSERT_EQ(transport_.sent.back()[7], STATUS);
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_TRUE(control_.connected());
+    EXPECT_EQ(control_.to_json()["error"], "");
+    now_ += SECOND;
+    control_.on_timer(now_);
+    EXPECT_EQ(sent(STATUS), 2);
+    control_.on_disconnected();
+    control_.on_connected(now_);
+    answer(true, "pcap cme/310");
+    EXPECT_EQ(transport_.sent.back()[7], WATCH);
 }
