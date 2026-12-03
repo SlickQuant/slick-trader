@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"structslick_1_1trader_1_1BrokerStatus.html#a011a656af46481a2777baccb55e5d18f":[0,0,2,0,34,5],
 "structslick_1_1trader_1_1BrokerStatus.html#a011a656af46481a2777baccb55e5d18f":[1,0,0,0,34,5],
 "structslick_1_1trader_1_1BrokerStatus.html#a0349398c855cc27bd97c7e58b5b16753":[0,0,2,0,34,4],
 "structslick_1_1trader_1_1BrokerStatus.html#a0349398c855cc27bd97c7e58b5b16753":[1,0,0,0,34,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "structslick_1_1trader_1_1NewOrderEvent.html#a9fa6022169cb72b006e3adfb2d71a7f5":[0,0,2,0,67,1],
 "structslick_1_1trader_1_1NewOrderEvent.html#a9fa6022169cb72b006e3adfb2d71a7f5":[1,0,0,0,67,1],
 "structslick_1_1trader_1_1NewOrderEvent.html#aba0673b2d756b3d6f281cf55cf76fe19":[0,0,2,0,67,5],
-"structslick_1_1trader_1_1NewOrderEvent.html#aba0673b2d756b3d6f281cf55cf76fe19":[1,0,0,0,67,5],
-"structslick_1_1trader_1_1NewOrderEvent.html#ad9eea5895507a6b2967d06d7c2f48fca":[0,0,2,0,67,4]
+"structslick_1_1trader_1_1NewOrderEvent.html#aba0673b2d756b3d6f281cf55cf76fe19":[1,0,0,0,67,5]
 };

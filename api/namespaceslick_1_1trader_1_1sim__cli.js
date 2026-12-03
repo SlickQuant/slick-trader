@@ -9,5 +9,6 @@ var namespaceslick_1_1trader_1_1sim__cli =
     [ "REPLY", "namespaceslick_1_1trader_1_1sim__cli.html#a079484b8bc1a771f0af4bdbf0127938b", null ],
     [ "REQUEST", "namespaceslick_1_1trader_1_1sim__cli.html#a100bdeb975db69351b41caa8b9b0f2af", null ],
     [ "START_REPLAY", "namespaceslick_1_1trader_1_1sim__cli.html#afde9aa6db676eb54306aa22243862678", null ],
-    [ "STATUS_OK", "namespaceslick_1_1trader_1_1sim__cli.html#aec63fbabe8933f9fb6ce54d66b614fd4", null ]
+    [ "STATUS_OK", "namespaceslick_1_1trader_1_1sim__cli.html#aec63fbabe8933f9fb6ce54d66b614fd4", null ],
+    [ "WATCH_STATUS", "namespaceslick_1_1trader_1_1sim__cli.html#a7d1ddcac3d810b35524127bb07433baf", null ]
 ];

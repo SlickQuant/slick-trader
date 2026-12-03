@@ -126,6 +126,7 @@ var NAVTREEINDEX6 =
 "namespaceslick_1_1trader_1_1sim__cli.html#a102cf857e07298ca180396ef84683a39":[0,0,2,0,1,5],
 "namespaceslick_1_1trader_1_1sim__cli.html#a6ad98d23d7446f239f63136501b079c4":[0,0,2,0,1,4],
 "namespaceslick_1_1trader_1_1sim__cli.html#a79c03c34f7fb76e7274aef52dbb13912":[0,0,2,0,1,3],
+"namespaceslick_1_1trader_1_1sim__cli.html#a7d1ddcac3d810b35524127bb07433baf":[0,0,2,0,1,10],
 "namespaceslick_1_1trader_1_1sim__cli.html#aec63fbabe8933f9fb6ce54d66b614fd4":[0,0,2,0,1,9],
 "namespaceslick_1_1trader_1_1sim__cli.html#afde9aa6db676eb54306aa22243862678":[0,0,2,0,1,8],
 "order_8hpp.html":[2,0,2,1,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "structslick_1_1trader_1_1BrokerRegisterEndEvent.html#ac17f928b51dd4253cea06ba570be8014":[0,0,2,0,79,0],
 "structslick_1_1trader_1_1BrokerRegisterEndEvent.html#ac17f928b51dd4253cea06ba570be8014":[1,0,0,0,79,0],
 "structslick_1_1trader_1_1BrokerStatus.html":[0,0,2,0,34],
-"structslick_1_1trader_1_1BrokerStatus.html":[1,0,0,0,34],
-"structslick_1_1trader_1_1BrokerStatus.html#a011a656af46481a2777baccb55e5d18f":[0,0,2,0,34,5]
+"structslick_1_1trader_1_1BrokerStatus.html":[1,0,0,0,34]
 };

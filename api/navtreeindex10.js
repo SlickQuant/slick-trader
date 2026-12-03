@@ -1,5 +1,6 @@
 var NAVTREEINDEX10 =
 {
+"structslick_1_1trader_1_1StrategyConfigEvent.html#afb3d02c5c68253fdaa3aab53aaa48436":[0,0,2,0,81,7],
 "structslick_1_1trader_1_1StrategyConfigEvent.html#afb3d02c5c68253fdaa3aab53aaa48436":[1,0,0,0,81,7],
 "structslick_1_1trader_1_1StringHash.html":[0,0,2,0,89],
 "structslick_1_1trader_1_1StringHash.html":[1,0,0,0,89],

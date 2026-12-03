@@ -1698,10 +1698,17 @@ Replies are matched by request id, and id 0 means none is pending.</p>
 <td>One <code>live &lt;name&gt;</code> or <code>pcap &lt;name&gt;</code> per line</td>
 </tr>
 <tr>
+<td><code>watch</code></td>
+<td>11</td>
+<td><code>pcap</code></td>
+<td>Once the list has a pcap feed, and again each second until slick-sim keeps it</td>
+<td>As <code>status</code>, then again under the same request id each time it changes</td>
+</tr>
+<tr>
 <td><code>status</code></td>
 <td>8</td>
 <td><code>pcap</code></td>
-<td>Each second, only when the list has a pcap feed</td>
+<td>Each second instead, when slick-sim is too old to watch (0.10.1 and before)</td>
 <td>One <code>pcap/&lt;feed&gt;: &lt;STATE&gt; &lt;pct&gt;%, capture &lt;t&gt;, window &lt;t&gt;..&lt;t&gt;, speed &lt;n&gt;[ - &lt;message&gt;]</code> per feed</td>
 </tr>
 <tr>
@@ -1722,9 +1729,10 @@ Replies are matched by request id, and id 0 means none is pending.</p>
     W-&gt;&gt;S: version
     W-&gt;&gt;S: feeds
     S--&gt;&gt;W: live coinbase / pcap cme/310
-    loop every 1 s while a pcap feed exists
-        W-&gt;&gt;S: status (target pcap)
-        S--&gt;&gt;W: pcap/cme/310: LOADING 40.0%, ...
+    W-&gt;&gt;S: watch (target pcap)
+    S--&gt;&gt;W: pcap/cme/310: LOADING 40.0%, ...
+    loop each time a feed's status changes
+        S--&gt;&gt;W: pcap/cme/310: LOADING 41.0%, ... (the watch's request id)
         W--&gt;&gt;D: sim_status (only if the reply changed)
     end
     D-&gt;&gt;W: POST /api/sim/replay
@@ -1737,18 +1745,22 @@ Replies are matched by request id, and id 0 means none is pending.</p>
 <li><strong>Connected means answered.</strong> <code>connected</code> turns true when slick-sim has answered what feeds it has,
   and, with pcap feeds, their status. Its version alone does not count. The engine reports <code>connected</code>
   as false before that, and <code>version</code> is empty while it is.</li>
-<li><strong>Polling.</strong> With a pcap feed the status is asked once a second, never two at once. With none (live
-  feeds only, or nothing) the feeds do not change while slick-sim is up, so nothing more is asked.</li>
-<li><strong>Timeouts.</strong> A poll or a replay request with no reply in 5 s closes the link. slick-sim answers within
-  2 s even when a feed does not, so five seconds means something is wrong. A malformed reply closes it
-  too.</li>
+<li><strong>Watching.</strong> With a pcap feed the engine sends <code>watch</code> once, and slick-sim sends the status again
+  whenever it changes: about once a second while a feed loads or replays, and never while it waits at
+  <code>READY</code>. slick-sim keeps no watch whose answer failed, so the engine asks again a second later. A
+  slick-sim too old to watch gets <code>status</code> once a second instead, never two at once. With no pcap feed
+  (live feeds only, or nothing) the feeds do not change while slick-sim is up, so nothing more is asked.</li>
+<li><strong>Timeouts.</strong> A request with no reply in 5 s closes the link. slick-sim answers within 2 s even when
+  a feed does not, so five seconds means something is wrong. A malformed reply closes it too. Once
+  watching, no reply is awaited, so a slick-sim that hangs without closing its link goes unnoticed.</li>
 <li><strong>Reconnect.</strong> A dropped link is made again 5 s later, and every 5 s after that. While down,
   <code>connected</code> is false and <code>version</code> and <code>feeds</code> are cleared. The environment is not: it keeps what the
   last list said, so a blip does not flip the dashboard to plain <code>Sim</code>. A slick-sim that comes back with
   other feeds changes the environment again.</li>
-<li><strong>Idle drops.</strong> With no pcap feed the link goes silent, and slick-sim closes it after <code>cli.idle_timeout</code>.
-  The engine reconnects immediately and asks again, and no window sees a drop. If the reconnect fails,
-  it shows as dropped then.</li>
+<li><strong>Idle drops.</strong> With no pcap feed, or a watch whose status doesn't change (a feed waiting at <code>READY</code>),
+  the link goes silent, and slick-sim closes it after <code>cli.idle_timeout</code>. The engine reconnects
+  immediately and asks again, and no window sees a drop. The feeds stay shown meanwhile, and a start is
+  refused until the new link gives their status. If the reconnect fails, it shows as dropped then.</li>
 <li><strong>Dedup.</strong> An answer identical to the last one changes nothing, so a window hears only real changes.</li>
 <li><strong>Replies in pieces.</strong> TCP can split a reply, and the engine puts it together before reading it.</li>
 <li><strong>Odd answers.</strong> A <code>status</code> with no parsable feed line becomes the <code>error</code> field (<code>slick-sim gave no
@@ -1868,6 +1880,7 @@ follow it. When it changes, the engine logs <code>Environment: &lt;name&gt; (not
 <li>The <code>error</code> text, when there is one</li>
 <li><code>Waiting for the feeds' status</code> (pcap feeds are listed but no status yet), or
    <code>slick-sim has no pcap feed</code></li>
+<li><code>Reconnecting to slick-sim</code>, while a dropped link is made again and until it gives the feeds' status</li>
 <li><code>Starting</code>, for up to 5 s after a start was sent</li>
 <li><code>&lt;feed&gt; is in ERROR</code></li>
 <li><code>N of M feeds ready</code>, while some feed has not reached <code>READY</code></li>
