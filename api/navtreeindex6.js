@@ -1,5 +1,13 @@
 var NAVTREEINDEX6 =
 {
+"namespaceslick_1_1trader.html#a52e0593737e3f46c9b87ea1ef59a60bf":[0,0,2,0,108],
+"namespaceslick_1_1trader.html#a530c9f63184b44eec299d00b7c966bc0":[0,0,2,0,135],
+"namespaceslick_1_1trader.html#a534566c295374060e62920f2ae7fe43f":[0,0,2,0,181],
+"namespaceslick_1_1trader.html#a54b3c421b78f0939f07c38281fb3f816":[0,0,2,0,155],
+"namespaceslick_1_1trader.html#a5570176bc7a78cea89a86d5c01b0a93d":[0,0,2,0,134],
+"namespaceslick_1_1trader.html#a5570176bc7a78cea89a86d5c01b0a93da110ccf2f5d2ff4eda1fd1a494293467d":[0,0,2,0,134,4],
+"namespaceslick_1_1trader.html#a5570176bc7a78cea89a86d5c01b0a93da25e019a90065951a0c1a32d81716d6c2":[0,0,2,0,134,1],
+"namespaceslick_1_1trader.html#a5570176bc7a78cea89a86d5c01b0a93da696b031073e74bf2cb98e5ef201d4aa3":[0,0,2,0,134,0],
 "namespaceslick_1_1trader.html#a5570176bc7a78cea89a86d5c01b0a93daa38bd5138bf35514df41a1795ebbf5c3":[0,0,2,0,134,2],
 "namespaceslick_1_1trader.html#a5570176bc7a78cea89a86d5c01b0a93daf5f2dce96169ec6b4e8d56954ed20bb0":[0,0,2,0,134,3],
 "namespaceslick_1_1trader.html#a57957de8b7e4008e30d5b95a8db4c34c":[0,0,2,0,144],
@@ -241,13 +249,5 @@ var NAVTREEINDEX6 =
 "structslick_1_1trader_1_1BookOrderChange.html#ae07ad28f07d6cdc64d13d3f62ba2fc79":[0,0,2,0,13,7],
 "structslick_1_1trader_1_1BookOrderChange.html#ae07ad28f07d6cdc64d13d3f62ba2fc79":[1,0,0,0,13,7],
 "structslick_1_1trader_1_1BookOrderChange.html#af9d487aa55aaeddaab97af3eb756f9a8":[0,0,2,0,13,2],
-"structslick_1_1trader_1_1BookOrderChange.html#af9d487aa55aaeddaab97af3eb756f9a8":[1,0,0,0,13,2],
-"structslick_1_1trader_1_1BrokerRegisterEndEvent.html":[0,0,2,0,79],
-"structslick_1_1trader_1_1BrokerRegisterEndEvent.html":[1,0,0,0,79],
-"structslick_1_1trader_1_1BrokerRegisterEndEvent.html#a2ba1646596aa5a686e1f3693b8810eb9":[0,0,2,0,79,1],
-"structslick_1_1trader_1_1BrokerRegisterEndEvent.html#a2ba1646596aa5a686e1f3693b8810eb9":[1,0,0,0,79,1],
-"structslick_1_1trader_1_1BrokerRegisterEndEvent.html#ac17f928b51dd4253cea06ba570be8014":[0,0,2,0,79,0],
-"structslick_1_1trader_1_1BrokerRegisterEndEvent.html#ac17f928b51dd4253cea06ba570be8014":[1,0,0,0,79,0],
-"structslick_1_1trader_1_1BrokerStatus.html":[0,0,2,0,34],
-"structslick_1_1trader_1_1BrokerStatus.html":[1,0,0,0,34]
+"structslick_1_1trader_1_1BookOrderChange.html#af9d487aa55aaeddaab97af3eb756f9a8":[1,0,0,0,13,2]
 };

@@ -1,5 +1,13 @@
 var NAVTREEINDEX4 =
 {
+"classslick_1_1trader_1_1StrategyBase.html#a399d91633a7556a01824b2e3c5a0524a":[1,0,0,0,86,34],
+"classslick_1_1trader_1_1StrategyBase.html#a3d98d542a876c05c4c7b7232089fe292":[0,0,2,0,86,19],
+"classslick_1_1trader_1_1StrategyBase.html#a3d98d542a876c05c4c7b7232089fe292":[1,0,0,0,86,19],
+"classslick_1_1trader_1_1StrategyBase.html#a3e5ee72dd9713db748e15e364a864c7f":[0,0,2,0,86,45],
+"classslick_1_1trader_1_1StrategyBase.html#a3e5ee72dd9713db748e15e364a864c7f":[1,0,0,0,86,45],
+"classslick_1_1trader_1_1StrategyBase.html#a47a5a7bdb8e01cd6d11e3d8154225815":[0,0,2,0,86,38],
+"classslick_1_1trader_1_1StrategyBase.html#a47a5a7bdb8e01cd6d11e3d8154225815":[1,0,0,0,86,38],
+"classslick_1_1trader_1_1StrategyBase.html#a4e42889a911efbe8748ac7f5acc02270":[0,0,2,0,86,39],
 "classslick_1_1trader_1_1StrategyBase.html#a4e42889a911efbe8748ac7f5acc02270":[1,0,0,0,86,39],
 "classslick_1_1trader_1_1StrategyBase.html#a52b2f9ec5f2b6e7353ce877c92f23c8f":[0,0,2,0,86,7],
 "classslick_1_1trader_1_1StrategyBase.html#a52b2f9ec5f2b6e7353ce877c92f23c8f":[1,0,0,0,86,7],
@@ -241,13 +249,5 @@ var NAVTREEINDEX4 =
 "dir_83cb18f5be722f5bd8b8ce2ab3fb8d14.html":[2,0,2],
 "dir_94dbdce10cc6f9a0f62943595c6f14de.html":[2,0,2,6],
 "dir_aebb8dcc11953d78e620bbef0b9e2183.html":[2,0,1],
-"dir_e63b44ae47b1820a95e84d104af1e702.html":[2,0,2,0,0],
-"dir_ee204b0db6f776db505ab739d9f97715.html":[2,0,2,0],
-"environment_8hpp.html":[2,0,2,1,2],
-"environment_8hpp_source.html":[2,0,2,1,2],
-"event_8hpp.html":[2,0,2,2,0],
-"event_8hpp_source.html":[2,0,2,2,0],
-"event__serializer_8hpp.html":[2,0,2,2,1],
-"event__serializer_8hpp_source.html":[2,0,2,2,1],
-"fee__structure_8hpp.html":[2,0,2,5,0]
+"dir_e63b44ae47b1820a95e84d104af1e702.html":[2,0,2,0,0]
 };

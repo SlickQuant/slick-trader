@@ -1,5 +1,13 @@
 var NAVTREEINDEX7 =
 {
+"structslick_1_1trader_1_1BrokerRegisterEndEvent.html":[0,0,2,0,79],
+"structslick_1_1trader_1_1BrokerRegisterEndEvent.html":[1,0,0,0,79],
+"structslick_1_1trader_1_1BrokerRegisterEndEvent.html#a2ba1646596aa5a686e1f3693b8810eb9":[0,0,2,0,79,1],
+"structslick_1_1trader_1_1BrokerRegisterEndEvent.html#a2ba1646596aa5a686e1f3693b8810eb9":[1,0,0,0,79,1],
+"structslick_1_1trader_1_1BrokerRegisterEndEvent.html#ac17f928b51dd4253cea06ba570be8014":[0,0,2,0,79,0],
+"structslick_1_1trader_1_1BrokerRegisterEndEvent.html#ac17f928b51dd4253cea06ba570be8014":[1,0,0,0,79,0],
+"structslick_1_1trader_1_1BrokerStatus.html":[0,0,2,0,34],
+"structslick_1_1trader_1_1BrokerStatus.html":[1,0,0,0,34],
 "structslick_1_1trader_1_1BrokerStatus.html#a011a656af46481a2777baccb55e5d18f":[0,0,2,0,34,5],
 "structslick_1_1trader_1_1BrokerStatus.html#a011a656af46481a2777baccb55e5d18f":[1,0,0,0,34,5],
 "structslick_1_1trader_1_1BrokerStatus.html#a0349398c855cc27bd97c7e58b5b16753":[0,0,2,0,34,4],
@@ -241,13 +249,5 @@ var NAVTREEINDEX7 =
 "structslick_1_1trader_1_1ModifyOrderEvent.html#a995eb597bedd0383d2784bc20a3ae0a9":[0,0,2,0,68,0],
 "structslick_1_1trader_1_1ModifyOrderEvent.html#a995eb597bedd0383d2784bc20a3ae0a9":[1,0,0,0,68,0],
 "structslick_1_1trader_1_1NewOrderEvent.html":[0,0,2,0,67],
-"structslick_1_1trader_1_1NewOrderEvent.html":[1,0,0,0,67],
-"structslick_1_1trader_1_1NewOrderEvent.html#a38b610d7faba2a6ccab4f61b3a0ac918":[0,0,2,0,67,6],
-"structslick_1_1trader_1_1NewOrderEvent.html#a38b610d7faba2a6ccab4f61b3a0ac918":[1,0,0,0,67,6],
-"structslick_1_1trader_1_1NewOrderEvent.html#a5b962194088bb2e48bcd001618d2f05e":[0,0,2,0,67,3],
-"structslick_1_1trader_1_1NewOrderEvent.html#a5b962194088bb2e48bcd001618d2f05e":[1,0,0,0,67,3],
-"structslick_1_1trader_1_1NewOrderEvent.html#a9fa6022169cb72b006e3adfb2d71a7f5":[0,0,2,0,67,1],
-"structslick_1_1trader_1_1NewOrderEvent.html#a9fa6022169cb72b006e3adfb2d71a7f5":[1,0,0,0,67,1],
-"structslick_1_1trader_1_1NewOrderEvent.html#aba0673b2d756b3d6f281cf55cf76fe19":[0,0,2,0,67,5],
-"structslick_1_1trader_1_1NewOrderEvent.html#aba0673b2d756b3d6f281cf55cf76fe19":[1,0,0,0,67,5]
+"structslick_1_1trader_1_1NewOrderEvent.html":[1,0,0,0,67]
 };

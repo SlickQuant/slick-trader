@@ -1062,6 +1062,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#backtest-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backtest mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#post-apisimreplay" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1451,6 +1462,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#backtest-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backtest mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#post-apisimreplay" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1708,7 +1730,7 @@ Replies are matched by request id, and id 0 means none is pending.</p>
 <td><code>status</code></td>
 <td>8</td>
 <td><code>pcap</code></td>
-<td>Each second instead, when slick-sim is too old to watch (0.10.1 and before)</td>
+<td>Each second instead, when slick-sim is too old to watch (0.10.1 and before). On a watched link, once a second while a backtest waits for a status after a refused or lost start</td>
 <td>One <code>pcap/&lt;feed&gt;: &lt;STATE&gt; &lt;pct&gt;%, capture &lt;t&gt;, window &lt;t&gt;..&lt;t&gt;, speed &lt;n&gt;[ - &lt;message&gt;]</code> per feed</td>
 </tr>
 <tr>
@@ -1812,7 +1834,7 @@ follow it. When it changes, the engine logs <code>Environment: &lt;name&gt; (not
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="nt">"enabled"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"address"</span><span class="p">:</span><span class="s2">"127.0.0.1:17400"</span><span class="p">,</span><span class="nt">"environment"</span><span class="p">:</span><span class="s2">"Historical Sim"</span><span class="p">,</span><span class="nt">"connected"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="s2">"0.10.1"</span><span class="p">,</span><span class="nt">"live_feeds"</span><span class="p">:[],</span><span class="nt">"pcap"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"can_start"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"start_blocked"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w"> </span><span class="nt">"starting"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">"error"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w"> </span><span class="nt">"starting"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">"backtest"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">"backtest_note"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span><span class="nt">"error"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w"> </span><span class="nt">"feeds"</span><span class="p">:[{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"cme/310"</span><span class="p">,</span><span class="nt">"state"</span><span class="p">:</span><span class="s2">"READY"</span><span class="p">,</span><span class="nt">"progress"</span><span class="p">:</span><span class="mf">100.0</span><span class="p">,</span><span class="nt">"capture"</span><span class="p">:</span><span class="s2">"2026-11-06T00:30:00.000Z"</span><span class="p">,</span>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">           </span><span class="nt">"begin"</span><span class="p">:</span><span class="s2">"2026-11-06T00:30:00.000Z"</span><span class="p">,</span><span class="nt">"end"</span><span class="p">:</span><span class="s2">"2026-11-06T01:30:00.000Z"</span><span class="p">,</span><span class="nt">"speed"</span><span class="p">:</span><span class="s2">"1"</span><span class="p">,</span><span class="nt">"message"</span><span class="p">:</span><span class="s2">""</span><span class="p">}]}</span>
 </code></pre></div>
@@ -1869,6 +1891,14 @@ follow it. When it changes, the engine logs <code>Environment: &lt;name&gt; (not
 <td>A start was sent and has not shown in a status yet</td>
 </tr>
 <tr>
+<td><code>backtest</code></td>
+<td>Backtest mode is on and acts here: <code>sim_backtest</code> is true and the environment is Historical Sim</td>
+</tr>
+<tr>
+<td><code>backtest_note</code></td>
+<td>Why an active backtest can't start: slick-sim older than 0.10.3, or it did not answer its version. Empty otherwise, and while the version is still on its way</td>
+</tr>
+<tr>
 <td><code>error</code></td>
 <td>The last problem, such as <code>too old to list its feeds, update it</code></td>
 </tr>
@@ -1888,10 +1918,26 @@ follow it. When it changes, the engine logs <code>Environment: &lt;name&gt; (not
 </ol>
 <p>A start therefore needs every feed loaded (<code>READY</code>, <code>REPLAYING</code> or <code>FINISHED</code>) and at least one still
 <code>READY</code>. A feed that gave no state counts as not loaded.</p>
+<h3 id="backtest-mode">Backtest mode<a class="headerlink" href="#backtest-mode" title="Permanent link">&para;</a></h3>
+<p>With <code>"sim_backtest": true</code> in the config (see <a href="../configuration/">Configuration</a>) and slick-sim running
+only pcap feeds (Historical Sim), the engine sends <code>replay 0</code> itself once every feed is <code>READY</code> on a fresh
+status. The speed goes in the request's <code>arg</code>, and <code>0</code> replays unpaced. In Live Sim it does nothing, and
+the manual button works as before.</p>
+<p>This is stricter than <code>can_start</code>, which also lets a manual start through while some feeds are
+<code>REPLAYING</code> or <code>FINISHED</code>. A feed that is already replaying holds the backtest off.</p>
+<p>A start that is refused, or never shows within 5 s, is sent again by a check once a second. The check
+first asks for a status newer than the failed start, and retries only if every feed is still <code>READY</code>. A
+status reply that failed is not started on either, so the check asks again.</p>
+<p>The backtest needs slick-sim 0.10.3 or later, the first to take a speed. An older one would ignore it and
+replay at the configured pace, so no start is sent, and the log and the panel say why. The version must
+come from the current connection, not from one a held link kept.</p>
+<p>Playback is one-shot, so another run needs a fresh slick-sim session. Its link drops and returns with the
+feeds <code>READY</code>, and the engine starts that run too.</p>
 <h3 id="post-apisimreplay">POST /api/sim/replay<a class="headerlink" href="#post-apisimreplay" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:3000/api/sim/replay
 </code></pre></div>
-<p>The body is ignored. It sends slick-sim's <code>replay</code> to <code>pcap</code>, which starts every loaded pcap feed.</p>
+<p>The body is ignored. It sends slick-sim's <code>replay</code> to <code>pcap</code>, which starts every loaded pcap feed.
+It carries no speed, so each feed uses its configured one.</p>
 <table>
 <thead>
 <tr>
@@ -1970,13 +2016,17 @@ Off <code>Sim</code> it is not there.</p>
 <td>Lists feeds and replays. No <code>version</code> command, so <code>version</code> stays empty</td>
 </tr>
 <tr>
-<td>Later</td>
-<td>Also reports its version, shown in the panel and <code>/api/sim</code></td>
+<td>0.10.1 and 0.10.2</td>
+<td>Also reports its version, shown in the panel and <code>/api/sim</code>. <code>replay</code> ignores a speed, so backtest mode starts nothing and <code>backtest_note</code> says why</td>
+</tr>
+<tr>
+<td>0.10.3 and later</td>
+<td><code>replay</code> takes a speed, the request's <code>arg</code>, so backtest mode works. A prerelease such as <code>0.10.3-rc1</code> counts as older than its release</td>
 </tr>
 </tbody>
 </table>
-<p>The engine asks <code>version</code> before anything else. An unknown command only leaves <code>version</code> empty and
-changes nothing else. slick-sim's own pages cover the rest: <a href="https://slickquant.github.io/slick-sim/cli/">CLI</a>,
+<p>The engine asks <code>version</code> before anything else. If slick-sim never answers, the link stays up and a late
+answer still counts. An unknown command only leaves <code>version</code> empty and changes nothing else. slick-sim's own pages cover the rest: <a href="https://slickquant.github.io/slick-sim/cli/">CLI</a>,
 <a href="https://slickquant.github.io/slick-sim/pcap-replay/">PCAP replay</a> and
 <a href="https://slickquant.github.io/slick-sim/architecture/#operating-modes">Architecture</a>.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.11.0</span>
+   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.12.0</span>
    </div>
    <div id="projectbrief">Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard</div>
   </td>
@@ -120,7 +120,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a7e6a71afe71b82a88eee3a02f8fc6ba3" id="r_a7e6a71afe71b82a88eee3a02f8fc6ba3"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structslick_1_1trader_1_1SimFeedList.html">SimFeedList</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e6a71afe71b82a88eee3a02f8fc6ba3">list</a> () const noexcept</td></tr>
 <tr class="memitem:ad5eac4c7a2aa958806c9d9bd22ed414c" id="r_ad5eac4c7a2aa958806c9d9bd22ed414c"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structslick_1_1trader_1_1SimFeed.html">SimFeed</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5eac4c7a2aa958806c9d9bd22ed414c">feeds</a> () const noexcept</td></tr>
 <tr class="memitem:aad5cd3eccbea884b962a003e1ccffd73" id="r_aad5cd3eccbea884b962a003e1ccffd73"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad5cd3eccbea884b962a003e1ccffd73">start_blocked</a> () const</td></tr>
-<tr class="memitem:a3ae3a2e4b78c5adb020b9a1f884a942f" id="r_a3ae3a2e4b78c5adb020b9a1f884a942f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ae3a2e4b78c5adb020b9a1f884a942f">start_replay</a> (uint64_t now_ns)</td></tr>
+<tr class="memitem:af0334622c4fd238a744792bbb2963dba" id="r_af0334622c4fd238a744792bbb2963dba"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0334622c4fd238a744792bbb2963dba">start_replay</a> (uint64_t now_ns, std::string_view speed={})</td></tr>
+<tr class="memitem:a79ad22d60cbcd86215c2340cf8480b39" id="r_a79ad22d60cbcd86215c2340cf8480b39"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79ad22d60cbcd86215c2340cf8480b39">set_backtest</a> (bool on) noexcept</td></tr>
+<tr class="memitem:a3cf5b5144503aa316b8a591ab69c1cc5" id="r_a3cf5b5144503aa316b8a591ab69c1cc5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3cf5b5144503aa316b8a591ab69c1cc5">backtest</a> () const noexcept</td></tr>
+<tr class="memitem:a0830fdfdcbfbb054fb4ff0de1fdcf92b" id="r_a0830fdfdcbfbb054fb4ff0de1fdcf92b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0830fdfdcbfbb054fb4ff0de1fdcf92b">backtest_active</a> () const noexcept</td></tr>
+<tr class="memitem:aaa0d1cc0456ba754ddb7cd3555f6cbcd" id="r_aaa0d1cc0456ba754ddb7cd3555f6cbcd"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa0d1cc0456ba754ddb7cd3555f6cbcd">backtest_note</a> () const</td></tr>
 <tr class="memitem:a72e567899a03ad6fc94763db0bd00e3d" id="r_a72e567899a03ad6fc94763db0bd00e3d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72e567899a03ad6fc94763db0bd00e3d">take_changed</a> () noexcept</td></tr>
 <tr class="memitem:a5739e804d2626157e588d50008f5c2b8" id="r_a5739e804d2626157e588d50008f5c2b8"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structslick_1_1trader_1_1SimControl_1_1ReplayAnswer.html">ReplayAnswer</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5739e804d2626157e588d50008f5c2b8">take_replay_answer</a> ()</td></tr>
 <tr class="memitem:a1841a494e003ee330b1b9252164fdf94" id="r_a1841a494e003ee330b1b9252164fdf94"><td class="memItemLeft" align="right" valign="top">nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1841a494e003ee330b1b9252164fdf94">to_json</a> () const</td></tr>
@@ -163,6 +167,87 @@ Static Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a3cf5b5144503aa316b8a591ab69c1cc5" name="a3cf5b5144503aa316b8a591ab69c1cc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cf5b5144503aa316b8a591ab69c1cc5">&#9670;&#160;</a></span>backtest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool slick::trader::SimControl::backtest </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00151">151</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0830fdfdcbfbb054fb4ff0de1fdcf92b" name="a0830fdfdcbfbb054fb4ff0de1fdcf92b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0830fdfdcbfbb054fb4ff0de1fdcf92b">&#9670;&#160;</a></span>backtest_active()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool slick::trader::SimControl::backtest_active </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00153">153</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="sim__control_8hpp_source.html#l00130">environment()</a>, and <a class="el" href="environment_8hpp_source.html#l00019">slick::trader::HISTORICAL_SIM_ENVIRONMENT</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00387">backtest_note()</a>, and <a class="el" href="sim__control_8cpp_source.html#l00481">to_json()</a>.</p>
+
+</div>
+</div>
+<a id="aaa0d1cc0456ba754ddb7cd3555f6cbcd" name="aaa0d1cc0456ba754ddb7cd3555f6cbcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa0d1cc0456ba754ddb7cd3555f6cbcd">&#9670;&#160;</a></span>backtest_note()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string slick::trader::SimControl::backtest_note </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00387">387</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="sim__control_8hpp_source.html#l00153">backtest_active()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00481">to_json()</a>.</p>
+
+</div>
+</div>
 <a id="a6aa1bebe5d5915e3cf22873b57016dcd" name="a6aa1bebe5d5915e3cf22873b57016dcd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6aa1bebe5d5915e3cf22873b57016dcd">&#9670;&#160;</a></span>connected()</h2>
 
@@ -217,6 +302,8 @@ Static Public Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="environment_8hpp_source.html#l00019">slick::trader::HISTORICAL_SIM_ENVIRONMENT</a>, and <a class="el" href="environment_8hpp_source.html#l00018">slick::trader::LIVE_SIM_ENVIRONMENT</a>.</p>
 
+<p class="reference">Referenced by <a class="el" href="sim__control_8hpp_source.html#l00153">backtest_active()</a>.</p>
+
 </div>
 </div>
 <a id="ad5eac4c7a2aa958806c9d9bd22ed414c" name="ad5eac4c7a2aa958806c9d9bd22ed414c"></a>
@@ -244,7 +331,7 @@ Static Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00135">135</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00371">to_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00481">to_json()</a>.</p>
 
 </div>
 </div>
@@ -317,7 +404,7 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00172">172</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00201">201</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="sim__control_8hpp_source.html#l00028">slick::trader::sim_cli::GET_VERSION</a>.</p>
 
@@ -347,9 +434,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00178">178</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00209">209</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sim__control_8hpp_source.html#l00046">slick::trader::sim_cli::Reply::header</a>, <a class="el" href="sim__control_8hpp_source.html#l00034">slick::trader::sim_cli::Header::length</a>, <a class="el" href="sim__control_8hpp_source.html#l00024">slick::trader::sim_cli::REPLY</a>, <a class="el" href="sim__control_8hpp_source.html#l00047">slick::trader::sim_cli::Reply::request_id</a>, <a class="el" href="sim__control_8hpp_source.html#l00048">slick::trader::sim_cli::Reply::status</a>, <a class="el" href="sim__control_8hpp_source.html#l00030">slick::trader::sim_cli::STATUS_OK</a>, <a class="el" href="sim__control_8hpp_source.html#l00035">slick::trader::sim_cli::Header::type</a>, <a class="el" href="sim__control_8hpp_source.html#l00127">version()</a>, and <a class="el" href="sim__control_8hpp_source.html#l00029">slick::trader::sim_cli::WATCH_STATUS</a>.</p>
+<p class="reference">References <a class="el" href="sim__control_8hpp_source.html#l00046">slick::trader::sim_cli::Reply::header</a>, <a class="el" href="sim__control_8hpp_source.html#l00034">slick::trader::sim_cli::Header::length</a>, <a class="el" href="sim__control_8hpp_source.html#l00024">slick::trader::sim_cli::REPLY</a>, <a class="el" href="sim__control_8hpp_source.html#l00047">slick::trader::sim_cli::Reply::request_id</a>, <a class="el" href="sim__control_8hpp_source.html#l00048">slick::trader::sim_cli::Reply::status</a>, <a class="el" href="sim__control_8hpp_source.html#l00030">slick::trader::sim_cli::STATUS_OK</a>, <a class="el" href="sim__control_8hpp_source.html#l00035">slick::trader::sim_cli::Header::type</a>, and <a class="el" href="sim__control_8hpp_source.html#l00029">slick::trader::sim_cli::WATCH_STATUS</a>.</p>
 
 </div>
 </div>
@@ -368,9 +455,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00233">233</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00285">285</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sim__control_8cpp_source.html#l00252">on_lost()</a>.</p>
+<p class="reference">References <a class="el" href="sim__control_8cpp_source.html#l00305">on_lost()</a>.</p>
 
 </div>
 </div>
@@ -389,9 +476,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00252">252</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00305">305</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00233">on_disconnected()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00285">on_disconnected()</a>.</p>
 
 </div>
 </div>
@@ -410,9 +497,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00218">218</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00250">250</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sim__control_8hpp_source.html#l00100">STARTING_NS</a>.</p>
+<p class="reference">References <a class="el" href="sim__control_8hpp_source.html#l00026">slick::trader::sim_cli::PCAP_STATUS</a>, <a class="el" href="sim__control_8hpp_source.html#l00096">POLL_NS</a>, and <a class="el" href="sim__control_8hpp_source.html#l00100">STARTING_NS</a>.</p>
 
 </div>
 </div>
@@ -443,6 +530,33 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a79ad22d60cbcd86215c2340cf8480b39" name="a79ad22d60cbcd86215c2340cf8480b39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79ad22d60cbcd86215c2340cf8480b39">&#9670;&#160;</a></span>set_backtest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void slick::trader::SimControl::set_backtest </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>on</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00150">150</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
+
+</div>
+</div>
 <a id="aad5cd3eccbea884b962a003e1ccffd73" name="aad5cd3eccbea884b962a003e1ccffd73"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aad5cd3eccbea884b962a003e1ccffd73">&#9670;&#160;</a></span>start_blocked()</h2>
 
@@ -458,16 +572,16 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00332">332</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00442">442</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="sim__control_8hpp_source.html#l00060">slick::trader::FAILED</a>, <a class="el" href="sim__control_8hpp_source.html#l00060">slick::trader::READY</a>, <a class="el" href="sim__control_8hpp_source.html#l00060">slick::trader::REPLAYING</a>, and <a class="el" href="sim__control_8hpp_source.html#l00067">slick::trader::SimFeed::state</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00361">start_replay()</a>, and <a class="el" href="sim__control_8cpp_source.html#l00371">to_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00471">start_replay()</a>, and <a class="el" href="sim__control_8cpp_source.html#l00481">to_json()</a>.</p>
 
 </div>
 </div>
-<a id="a3ae3a2e4b78c5adb020b9a1f884a942f" name="a3ae3a2e4b78c5adb020b9a1f884a942f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3ae3a2e4b78c5adb020b9a1f884a942f">&#9670;&#160;</a></span>start_replay()</h2>
+<a id="af0334622c4fd238a744792bbb2963dba" name="af0334622c4fd238a744792bbb2963dba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0334622c4fd238a744792bbb2963dba">&#9670;&#160;</a></span>start_replay()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -475,15 +589,19 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">bool slick::trader::SimControl::start_replay </td>
           <td>(</td>
-          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>now_ns</em></span></td><td>)</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>now_ns</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>speed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00361">361</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00471">471</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sim__control_8cpp_source.html#l00332">start_blocked()</a>, and <a class="el" href="sim__control_8hpp_source.html#l00025">slick::trader::sim_cli::START_REPLAY</a>.</p>
+<p class="reference">References <a class="el" href="sim__control_8cpp_source.html#l00442">start_blocked()</a>, and <a class="el" href="sim__control_8hpp_source.html#l00025">slick::trader::sim_cli::START_REPLAY</a>.</p>
 
 </div>
 </div>
@@ -510,7 +628,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00144">144</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00158">158</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
 
 </div>
 </div>
@@ -537,7 +655,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00146">146</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00160">160</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
 
 </div>
 </div>
@@ -556,9 +674,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00371">371</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sim__control_8cpp_source.html#l00481">481</a> of file <a class="el" href="sim__control_8cpp_source.html">sim_control.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sim__control_8hpp_source.html#l00135">feeds()</a>, <a class="el" href="sim__control_8cpp_source.html#l00332">start_blocked()</a>, and <a class="el" href="event_8hpp_source.html#l00078">slick::trader::to_string()</a>.</p>
+<p class="reference">References <a class="el" href="sim__control_8hpp_source.html#l00153">backtest_active()</a>, <a class="el" href="sim__control_8cpp_source.html#l00387">backtest_note()</a>, <a class="el" href="sim__control_8hpp_source.html#l00135">feeds()</a>, <a class="el" href="sim__control_8cpp_source.html#l00442">start_blocked()</a>, and <a class="el" href="event_8hpp_source.html#l00078">slick::trader::to_string()</a>.</p>
 
 </div>
 </div>
@@ -587,8 +705,6 @@ Static Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00127">127</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00178">on_data()</a>.</p>
-
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -613,6 +729,8 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00096">96</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00250">on_timer()</a>.</p>
 
 </div>
 </div>
@@ -662,7 +780,7 @@ Static Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="sim__control_8hpp_source.html#l00100">100</a> of file <a class="el" href="sim__control_8hpp_source.html">sim_control.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00218">on_timer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sim__control_8cpp_source.html#l00250">on_timer()</a>.</p>
 
 </div>
 </div>

@@ -67,13 +67,13 @@ var NAVTREEINDEX =
 "classslick_1_1trader_1_1FeeTable.html#a39ddec0e1021f25445f5b9c275401510",
 "classslick_1_1trader_1_1Level2Streams.html#a1f11f19131c9e49c601642acc8fb76cf",
 "classslick_1_1trader_1_1PositionStore.html#a3429f277b21a869ae81dab7b8365ce2a",
-"classslick_1_1trader_1_1StrategyBase.html#a4e42889a911efbe8748ac7f5acc02270",
-"fee__structure_8hpp_source.html",
-"namespaceslick_1_1trader.html#a5570176bc7a78cea89a86d5c01b0a93daa38bd5138bf35514df41a1795ebbf5c3",
-"structslick_1_1trader_1_1BrokerStatus.html#a011a656af46481a2777baccb55e5d18f",
-"structslick_1_1trader_1_1NewOrderEvent.html#ad9eea5895507a6b2967d06d7c2f48fca",
-"structslick_1_1trader_1_1Position.html#a77aa18b9225ca552ff8a4b8ed9b0382d",
-"structslick_1_1trader_1_1StrategyConfigEvent.html#afb3d02c5c68253fdaa3aab53aaa48436"
+"classslick_1_1trader_1_1StrategyBase.html#a399d91633a7556a01824b2e3c5a0524a",
+"dir_ee204b0db6f776db505ab739d9f97715.html",
+"namespaceslick_1_1trader.html#a52e0593737e3f46c9b87ea1ef59a60bf",
+"structslick_1_1trader_1_1BrokerRegisterEndEvent.html",
+"structslick_1_1trader_1_1NewOrderEvent.html#a38b610d7faba2a6ccab4f61b3a0ac918",
+"structslick_1_1trader_1_1Position.html#a0a16ce7f9fb9dc7c5e016f01b80daf42",
+"structslick_1_1trader_1_1StrategyConfigEvent.html#aa6d633b9160f1b33093e72276a40cc0a"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

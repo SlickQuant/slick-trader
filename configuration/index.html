@@ -1633,6 +1633,12 @@ empty, so those builds never print to the console. See <a href="../building/">Bu
 <td>Required when <code>environment</code> is <code>Sim</code>, 1 to 65535</td>
 </tr>
 <tr>
+<td><code>sim_backtest</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>Historical Sim only: start slick-sim's replay unpaced (speed 0) once every pcap feed is ready. Ignored (with a warning) outside <code>Sim</code></td>
+</tr>
+<tr>
 <td><code>log_file_path</code></td>
 <td>string</td>
 <td><code>"logs/slick_trader.log"</code></td>
@@ -2308,6 +2314,10 @@ wrong. With <code>environment</code> not <code>Sim</code>, both keys are ignored
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">"sim_control_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"127.0.0.1"</span><span class="p">,</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">"sim_control_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">17400</span>
 </code></pre></div>
+<p>Add <code>"sim_backtest": true</code> and, in Historical Sim, the engine starts the replay itself at speed 0 as
+soon as every pcap feed is ready, with no click on the Simulator panel. It does nothing in Live Sim.
+The control link lives in the web server, so <code>web_service</code> must be present and not disabled: startup
+stops with an error otherwise. It also needs slick-sim 0.10.3 or later.</p>
 <p><code>Live Sim</code> and <code>Historical Sim</code> are what the dashboard shows after asking slick-sim which feeds it
 runs. They are never configured. See <a href="../simulator/">Simulator</a>.</p>
 <h2 id="credentials">Credentials<a class="headerlink" href="#credentials" title="Permanent link">&para;</a></h2>
