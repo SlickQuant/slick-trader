@@ -137,8 +137,22 @@ public:
     // Why the replay can't be started now, empty when it can: every feed READY, or past it when one
     // was started on its own.
     std::string start_blocked() const;
-    // Sends the start. False, sending nothing, while start_blocked().
-    bool start_replay(uint64_t now_ns);
+    // Sends the start, at `speed` ("0" is unpaced) in place of the feeds' configured one when given.
+    // False, sending nothing, while start_blocked().
+    bool start_replay(uint64_t now_ns, std::string_view speed = {});
+
+    // Backtest mode: in Historical Sim, starts the replay at speed 0 once every feed is READY (stricter
+    // than start_blocked(), which also lets a manual start through while some feed replays), on a status
+    // that came after any refused start, and when a start that never showed times out. Playback is one-shot, so a
+    // new run is a fresh slick-sim session: its link drops and returns with the feeds at READY.
+    // Needs slick-sim 0.10.3 or later, the first to take the speed: an older one would replay at the
+    // configured speed, so none is started and backtest_note() says why.
+    void set_backtest(bool on) noexcept { backtest_ = on; }
+    bool backtest() const noexcept { return backtest_; }
+    // Backtest mode is on and acts on this slick-sim: Historical Sim, whatever its version.
+    bool backtest_active() const noexcept { return backtest_ && environment() == HISTORICAL_SIM_ENVIRONMENT; }
+    // Why an active backtest can't start, empty when it can.
+    std::string backtest_note() const;
 
     // Whether to_json() or environment() may have changed since the last call.
     bool take_changed() noexcept { return std::exchange(changed_, false); }
@@ -164,11 +178,13 @@ private:
     bool status_fresh() const noexcept {
         return last_command_ == sim_cli::WATCH_STATUS || last_command_ == sim_cli::PCAP_STATUS;
     }
-    Pending send(uint8_t command, uint64_t now_ns);
+    Pending send(uint8_t command, uint64_t now_ns, std::string_view arg = {});
+    void auto_start(uint64_t now_ns);
+    bool speed_supported() const noexcept;
     void send_poll(uint64_t now_ns);
     void on_poll(uint8_t command, bool ok, std::string_view text, uint64_t now_ns);
     void on_list(bool ok, std::string_view text, uint64_t now_ns);
-    void on_status(std::string_view text);
+    void on_status(bool ok, std::string_view text, uint64_t now_ns);
     void on_replay(bool ok, std::string_view text, uint64_t now_ns);
 
     ByteTransport& transport_;
@@ -182,7 +198,16 @@ private:
     Pending version_request_;
     uint64_t next_poll_ns_{0};
     uint64_t started_ns_{0};
+    uint64_t next_auto_ns_{0};   // the backtest's next look at whether a start is due, when no status comes
     bool starting_{false};
+    bool backtest_{false};
+    bool speed_warned_{false};
+    bool status_ok_{true};   // the feeds_ came from a status that succeeded
+    bool version_unanswered_{false};   // on this connection
+    bool version_confirmed_{false};    // version_ is this connection's, not a held one's
+    // A start was refused or never showed: the status on hand is what it was sent on, so another start
+    // waits for one that came after.
+    bool need_fresh_status_{false};
     bool connected_{false};
     bool listed_{false};   // the feeds, on this connection, or slick-sim can't
     bool held_{false};

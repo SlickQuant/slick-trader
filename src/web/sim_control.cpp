@@ -18,6 +18,32 @@ constexpr std::string_view LIVE_PREFIX = "live ";
 constexpr std::string_view PCAP_PREFIX = "pcap ";
 // How slick-sim refuses a command it doesn't have.
 constexpr std::string_view NO_COMMAND = "unknown command";
+// A backtest replays unpaced.
+constexpr std::string_view BACKTEST_SPEED = "0";
+// The first slick-sim whose `replay` takes a speed.
+constexpr std::array<unsigned, 3> SPEED_VERSION{0, 10, 3};
+
+// "major.minor.patch[-prerelease][+build]" as numbers. False when it isn't that. A prerelease is
+// older than its release, and may not have what the release has.
+bool parse_version(std::string_view text, std::array<unsigned, 3>& out, bool& prerelease) {
+    prerelease = false;
+    for (size_t i = 0; i < out.size(); ++i) {
+        const char* const end = text.data() + text.size();
+        const auto [next, error] = std::from_chars(text.data(), end, out[i]);
+        if (error != std::errc()) {
+            return false;
+        }
+        text.remove_prefix(static_cast<size_t>(next - text.data()));
+        if (i + 1 < out.size()) {
+            if (text.empty() || text.front() != '.') {
+                return false;
+            }
+            text.remove_prefix(1);
+        }
+    }
+    prerelease = text.starts_with('-');
+    return text.empty() || prerelease || text.starts_with('+');
+}
 
 struct StateName {
     std::string_view name;
@@ -146,7 +172,7 @@ SimFeedList parse_sim_feed_list(std::string_view text) {
     return list;
 }
 
-SimControl::Pending SimControl::send(uint8_t command, uint64_t now_ns) {
+SimControl::Pending SimControl::send(uint8_t command, uint64_t now_ns, std::string_view arg) {
     if (++last_request_id_ == 0) {
         ++last_request_id_;   // 0 says none is pending
     }
@@ -156,6 +182,9 @@ SimControl::Pending SimControl::send(uint8_t command, uint64_t now_ns) {
     request.command = command;
     if (command != sim_cli::LIST_FEEDS && command != sim_cli::GET_VERSION) {   // these have no target
         std::memcpy(request.target, TARGET.data(), TARGET.size());
+    }
+    if (!arg.empty()) {   // a default string_view has no data to copy
+        std::memcpy(request.arg, arg.data(), std::min(arg.size(), sizeof(request.arg) - 1));   // NUL-terminated
     }
     transport_.send(reinterpret_cast<const uint8_t*>(&request), sizeof(request));
     return {last_request_id_, now_ns};
@@ -171,6 +200,8 @@ void SimControl::send_poll(uint64_t now_ns) {
 
 void SimControl::on_connected(uint64_t now_ns) {
     held_ = false;
+    version_unanswered_ = false;
+    version_confirmed_ = false;
     version_request_ = send(sim_cli::GET_VERSION, now_ns);   // first, to be known once connected
     send_poll(now_ns);
 }
@@ -205,10 +236,11 @@ size_t SimControl::on_data(const uint8_t* data, size_t size, uint64_t now_ns) {
             on_replay(ok, text, now_ns);
         } else if (version_request_.is(reply.request_id)) {
             version_request_ = {};
-            if (const auto version = ok ? text : std::string_view(); version != version_) {
-                version_ = version;
-                changed_ = true;
-            }
+            version_confirmed_ = true;
+            version_unanswered_ = false;   // a late one still counts
+            version_ = ok ? text : std::string_view();
+            changed_ = true;   // the backtest note turns on it, though the version may read the same
+            auto_start(now_ns);
         }
         used += length;
     }
@@ -224,9 +256,29 @@ void SimControl::on_timer(uint64_t now_ns) {
     if (poll_.request_id == 0 && now_ns >= next_poll_ns_ && !settled()) {
         send_poll(now_ns);
     }
+    if (!version_unanswered_ && version_request_.expired(now_ns)) {
+        // The rest works without it, but a backtest can't know the speed would be taken: say so, once.
+        // The request stays, so a late answer still confirms the version.
+        LOG_WARN("SimControl: slick-sim did not answer its version");
+        version_unanswered_ = true;
+        changed_ = true;
+        auto_start(now_ns);
+    }
     if (starting_ && replay_.request_id == 0 && now_ns - started_ns_ >= STARTING_NS) {
         starting_ = false;
         changed_ = true;
+        need_fresh_status_ = true;
+    }
+    // A refused start, say, and a watch that sends nothing while the feeds stay READY: look again, on
+    // a status that came after the start, which may have left them.
+    if (backtest_ && now_ns >= next_auto_ns_) {
+        next_auto_ns_ = now_ns + POLL_NS;
+        if (!need_fresh_status_) {
+            auto_start(now_ns);
+        } else if (poll_.request_id == 0 && connected_) {
+            poll_command_ = sim_cli::PCAP_STATUS;
+            poll_ = send(poll_command_, now_ns);
+        }
     }
 }
 
@@ -241,6 +293,7 @@ void SimControl::on_disconnected() {
     watch_id_ = 0;
     can_watch_ = true;
     starting_ = false;
+    need_fresh_status_ = false;   // the new connection's status is fresh
     listed_ = false;
     last_command_ = 0;
     last_text_.clear();
@@ -257,6 +310,7 @@ void SimControl::on_lost() {
     connected_ = false;
     error_.clear();
     version_.clear();
+    speed_warned_ = false;
     feeds_.clear();
 }
 
@@ -266,7 +320,7 @@ void SimControl::on_poll(uint8_t command, bool ok, std::string_view text, uint64
         send_poll(now_ns);
         return;
     }
-    if (connected_ && command == last_command_ && ok == last_ok_ && text == last_text_) {
+    if (connected_ && command == last_command_ && ok == last_ok_ && text == last_text_ && !need_fresh_status_) {
         return;
     }
     changed_ = true;
@@ -277,7 +331,7 @@ void SimControl::on_poll(uint8_t command, bool ok, std::string_view text, uint64
     if (command == sim_cli::LIST_FEEDS) {
         on_list(ok, text, now_ns);
     } else {
-        on_status(text);
+        on_status(ok, text, now_ns);
     }
 }
 
@@ -301,21 +355,77 @@ void SimControl::on_list(bool ok, std::string_view text, uint64_t now_ns) {
     }
 }
 
-void SimControl::on_status(std::string_view text) {
+void SimControl::on_status(bool ok, std::string_view text, uint64_t now_ns) {
     connected_ = true;
     if (auto feeds = parse_sim_feeds(text); !feeds.empty()) {
+        // Only a status that succeeded is current. A failed one lists feeds too, as UNKNOWN, one that
+        // didn't answer in time, say: asked again.
+        need_fresh_status_ = !ok;   // a failed one is no reason to start, and a quiet watch never replaces it
+        status_ok_ = ok;
         feeds_ = std::move(feeds);
-        if (!has_state(feeds_, SimFeedState::READY)) {
+        // Only one that succeeded shows what the feeds did with the start.
+        if (ok && !has_state(feeds_, SimFeedState::READY)) {
             starting_ = false;   // every feed took the start
         }
     } else {
         // Busy, say, which tells nothing of the feeds.
+        status_ok_ = false;
+        need_fresh_status_ = true;
         error_ = text.empty() ? std::string_view("slick-sim gave no status") : text;
+    }
+    auto_start(now_ns);
+}
+
+bool SimControl::speed_supported() const noexcept {
+    std::array<unsigned, 3> version{};
+    bool prerelease = false;
+    // The version this connection gave: a held link keeps the last one, of a slick-sim that may be gone.
+    return version_confirmed_ && parse_version(version_, version, prerelease) &&
+           (version > SPEED_VERSION || (version == SPEED_VERSION && !prerelease));
+}
+
+std::string SimControl::backtest_note() const {
+    if (!backtest_active() || !connected_) {
+        return {};
+    }
+    if (version_unanswered_) {
+        return "slick-sim did not answer its version, so a backtest can't tell it takes a speed";
+    }
+    if (version_request_.request_id != 0) {
+        return {};   // still on its way
+    }
+    if (speed_supported()) {
+        return {};
+    }
+    return version_.empty() ? "Backtest needs slick-sim 0.10.3 or later, update it"
+                            : std::format("Backtest needs slick-sim 0.10.3 or later, it is {}", version_);
+}
+
+void SimControl::auto_start(uint64_t now_ns) {
+    // An unpaced start only when every feed waits at READY: one already replaying is another run's.
+    // Not on a status the retry doesn't trust: one from before a refused start, or a failed one.
+    if (!backtest_active() || need_fresh_status_ || (version_request_.request_id != 0 && !version_unanswered_) ||
+        feeds_.empty() ||
+        !std::ranges::all_of(feeds_, [](const SimFeed& f) { return f.state == SimFeedState::READY; })) {
+        return;
+    }
+    if (!speed_supported()) {
+        if (!speed_warned_) {   // slick-sim would take the start and ignore the speed
+            speed_warned_ = true;
+            LOG_ERROR("SimControl: {}, no backtest started", backtest_note());
+        }
+        return;
+    }
+    if (start_replay(now_ns, BACKTEST_SPEED)) {
+        LOG_INFO("SimControl: backtest, every feed is ready: starting the replay at speed {}", BACKTEST_SPEED);
     }
 }
 
 void SimControl::on_replay(bool ok, std::string_view text, uint64_t now_ns) {
-    starting_ = ok && has_state(feeds_, SimFeedState::READY);   // none: a status has shown it already
+    // None READY: a status has shown it already. Feeds from a failed status show nothing: starting
+    // until one that succeeded says, or STARTING_NS.
+    starting_ = ok && (!status_ok_ || has_state(feeds_, SimFeedState::READY));
+    need_fresh_status_ = !ok;
     started_ns_ = now_ns;
     changed_ = true;
     next_poll_ns_ = now_ns;   // what it did shows at once
@@ -343,7 +453,7 @@ std::string SimControl::start_blocked() const {
         // Held, or made again and not yet given the feeds' status, which may have changed meanwhile.
         return "Reconnecting to slick-sim";
     }
-    if (starting_) {
+    if (starting_ || replay_.request_id != 0) {   // not again while the first one's answer is out
         return "Starting";
     }
     if (const auto failed = std::ranges::find(feeds_, SimFeedState::FAILED, &SimFeed::state); failed != feeds_.end()) {
@@ -358,11 +468,11 @@ std::string SimControl::start_blocked() const {
     return {};
 }
 
-bool SimControl::start_replay(uint64_t now_ns) {
+bool SimControl::start_replay(uint64_t now_ns, std::string_view speed) {
     if (!start_blocked().empty()) {
         return false;
     }
-    replay_ = send(sim_cli::START_REPLAY, now_ns);
+    replay_ = send(sim_cli::START_REPLAY, now_ns, speed);
     starting_ = true;
     changed_ = true;
     return true;
@@ -391,6 +501,8 @@ nlohmann::json SimControl::to_json() const {
         {"can_start", blocked.empty()},
         {"start_blocked", blocked},
         {"starting", starting_},
+        {"backtest", backtest_active()},
+        {"backtest_note", backtest_note()},
         {"error", error_},
         {"feeds", std::move(feeds)}
     };
@@ -420,7 +532,9 @@ struct SimControlLink::Impl {
 SimControlLink::SimControlLink(const SimControlConfig& config)
     : impl_(std::make_unique<Impl>(config))
     , address_(std::format("{}:{}", config.addr, config.port))
-{}
+{
+    impl_->control.set_backtest(config.backtest);
+}
 
 SimControlLink::~SimControlLink() = default;
 

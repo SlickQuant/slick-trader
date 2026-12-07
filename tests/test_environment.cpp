@@ -60,6 +60,25 @@ TEST(EnvironmentTest, SimTakesBothControlKeys) {
     EXPECT_TRUE(read_sim_control(json{{"sim_control_addr", "a"}, {"sim_control_port", 65535}}, sim, error));
 }
 
+TEST(EnvironmentTest, BacktestIsAnOptionalBoolOffByDefault) {
+    SimControlConfig sim;
+    std::string error;
+    json config{{"sim_control_addr", "10.0.0.5"}, {"sim_control_port", 17400}};
+    ASSERT_TRUE(read_sim_control(config, sim, error));
+    EXPECT_FALSE(sim.backtest);
+    config["sim_backtest"] = true;
+    ASSERT_TRUE(read_sim_control(config, sim, error));
+    EXPECT_TRUE(sim.backtest);
+    config["sim_backtest"] = false;
+    ASSERT_TRUE(read_sim_control(config, sim, error));
+    EXPECT_FALSE(sim.backtest);
+    for (const auto& bad : {json("true"), json(1), json(nullptr)}) {
+        config["sim_backtest"] = bad;
+        EXPECT_FALSE(read_sim_control(config, sim, error)) << bad;
+        EXPECT_NE(error.find("sim_backtest"), std::string::npos);
+    }
+}
+
 // No defaults: a Sim engine that guessed wrong would miss the pcap feeds and never say so.
 TEST(EnvironmentTest, AControlKeyMissingOrWrongIsRefusedByName) {
     SimControlConfig sim;

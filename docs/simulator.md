@@ -113,7 +113,7 @@ Replies are matched by request id, and id 0 means none is pending.
 | `version` | 10 | none | First on every connection | The version text, such as `0.10.1` |
 | `feeds` | 9 | none | After `version`, and again each second until a list parses | One `live <name>` or `pcap <name>` per line |
 | `watch` | 11 | `pcap` | Once the list has a pcap feed, and again each second until slick-sim keeps it | As `status`, then again under the same request id each time it changes |
-| `status` | 8 | `pcap` | Each second instead, when slick-sim is too old to watch (0.10.1 and before) | One `pcap/<feed>: <STATE> <pct>%, capture <t>, window <t>..<t>, speed <n>[ - <message>]` per feed |
+| `status` | 8 | `pcap` | Each second instead, when slick-sim is too old to watch (0.10.1 and before). On a watched link, once a second while a backtest waits for a status after a refused or lost start | One `pcap/<feed>: <STATE> <pct>%, capture <t>, window <t>..<t>, speed <n>[ - <message>]` per feed |
 | `replay` | 7 | `pcap` | When a client asks, see below | One `<endpoint>: <what it said>` per feed |
 
 ```mermaid
@@ -204,7 +204,7 @@ curl http://localhost:3000/api/sim
 ```json
 {"enabled":true,"address":"127.0.0.1:17400","environment":"Historical Sim","connected":true,
  "version":"0.10.1","live_feeds":[],"pcap":true,"can_start":true,"start_blocked":"",
- "starting":false,"error":"",
+ "starting":false,"backtest":false,"backtest_note":"","error":"",
  "feeds":[{"name":"cme/310","state":"READY","progress":100.0,"capture":"2026-11-06T00:30:00.000Z",
            "begin":"2026-11-06T00:30:00.000Z","end":"2026-11-06T01:30:00.000Z","speed":"1","message":""}]}
 ```
@@ -222,6 +222,8 @@ curl http://localhost:3000/api/sim
 | `can_start` | The replay can be started now |
 | `start_blocked` | Why not, empty when `can_start` |
 | `starting` | A start was sent and has not shown in a status yet |
+| `backtest` | Backtest mode is on and acts here: `sim_backtest` is true and the environment is Historical Sim |
+| `backtest_note` | Why an active backtest can't start: slick-sim older than 0.10.3, or it did not answer its version. Empty otherwise, and while the version is still on its way |
 | `error` | The last problem, such as `too old to list its feeds, update it` |
 
 `start_blocked` is the first of these that applies:
@@ -239,6 +241,27 @@ curl http://localhost:3000/api/sim
 A start therefore needs every feed loaded (`READY`, `REPLAYING` or `FINISHED`) and at least one still
 `READY`. A feed that gave no state counts as not loaded.
 
+### Backtest mode
+
+With `"sim_backtest": true` in the config (see [Configuration](configuration.md)) and slick-sim running
+only pcap feeds (Historical Sim), the engine sends `replay 0` itself once every feed is `READY` on a fresh
+status. The speed goes in the request's `arg`, and `0` replays unpaced. In Live Sim it does nothing, and
+the manual button works as before.
+
+This is stricter than `can_start`, which also lets a manual start through while some feeds are
+`REPLAYING` or `FINISHED`. A feed that is already replaying holds the backtest off.
+
+A start that is refused, or never shows within 5 s, is sent again by a check once a second. The check
+first asks for a status newer than the failed start, and retries only if every feed is still `READY`. A
+status reply that failed is not started on either, so the check asks again.
+
+The backtest needs slick-sim 0.10.3 or later, the first to take a speed. An older one would ignore it and
+replay at the configured pace, so no start is sent, and the log and the panel say why. The version must
+come from the current connection, not from one a held link kept.
+
+Playback is one-shot, so another run needs a fresh slick-sim session. Its link drops and returns with the
+feeds `READY`, and the engine starts that run too.
+
 ### POST /api/sim/replay
 
 ```bash
@@ -246,6 +269,7 @@ curl -X POST http://localhost:3000/api/sim/replay
 ```
 
 The body is ignored. It sends slick-sim's `replay` to `pcap`, which starts every loaded pcap feed.
+It carries no speed, so each feed uses its configured one.
 
 | Status | When |
 |---|---|
@@ -299,10 +323,11 @@ Every window, tool windows included, also shows the environment bar and a `[Live
 |---|---|
 | 0.9.0 and earlier | No `feeds` command. The panel says `too old to list its feeds, update it`, the environment stays `Sim`, and the start is blocked |
 | 0.10.0 | Lists feeds and replays. No `version` command, so `version` stays empty |
-| Later | Also reports its version, shown in the panel and `/api/sim` |
+| 0.10.1 and 0.10.2 | Also reports its version, shown in the panel and `/api/sim`. `replay` ignores a speed, so backtest mode starts nothing and `backtest_note` says why |
+| 0.10.3 and later | `replay` takes a speed, the request's `arg`, so backtest mode works. A prerelease such as `0.10.3-rc1` counts as older than its release |
 
-The engine asks `version` before anything else. An unknown command only leaves `version` empty and
-changes nothing else. slick-sim's own pages cover the rest: [CLI](https://slickquant.github.io/slick-sim/cli/),
+The engine asks `version` before anything else. If slick-sim never answers, the link stays up and a late
+answer still counts. An unknown command only leaves `version` empty and changes nothing else. slick-sim's own pages cover the rest: [CLI](https://slickquant.github.io/slick-sim/cli/),
 [PCAP replay](https://slickquant.github.io/slick-sim/pcap-replay/) and
 [Architecture](https://slickquant.github.io/slick-sim/architecture/#operating-modes).
 

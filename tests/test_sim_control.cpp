@@ -153,6 +153,42 @@ protected:
     uint32_t watch_ = 0;
 };
 
+// Historical Sim with a pcap feed, too old to watch, in backtest mode: the status asked is not yet answered.
+class SimControlBacktestTest : public SimControlTest {
+protected:
+    void SetUp() override {
+        SimControlTest::SetUp();
+        version("0.11.0");
+        control_.set_backtest(true);
+    }
+    // Answers the version, the first request sent on this connection: its id is 1.
+    void version(const std::string& text) { receive(reply(1, true, text)); }
+    // The arg of the last replay request sent.
+    std::string replay_arg() const {
+        const auto it = std::ranges::find_if(transport_.sent.rbegin(), transport_.sent.rend(), [](const std::string& r) {
+            return static_cast<uint8_t>(r[7]) == REPLAY;
+        });
+        return it == transport_.sent.rend() ? "<none>" : std::string(it->c_str() + 41);
+    }
+};
+
+// Backtest on a slick-sim that watches: no periodic poll runs, so a status is asked only when the retry
+// logic needs one. The version is answered.
+class SimControlWatchBacktestTest : public SimControlWatchTest {
+protected:
+    void SetUp() override {
+        SimControlWatchTest::SetUp();
+        receive(reply(1, true, "0.11.0"));   // the first request sent on this connection
+        control_.set_backtest(true);
+    }
+    // The last request of `command` sent.
+    const std::string& last(uint8_t command) const {
+        return *std::ranges::find_if(transport_.sent.rbegin(), transport_.sent.rend(), [&](const std::string& r) {
+            return static_cast<uint8_t>(r[7]) == command;
+        });
+    }
+};
+
 } // namespace
 
 TEST_F(SimControlListTest, AsksItsVersionAndFeedsAsSoonAsItConnectsThenWatchesThePcapOnes) {
@@ -701,4 +737,346 @@ TEST_F(SimControlWatchTest, ASlickSimTooOldToWatchIsAskedEachSecond) {
     control_.on_connected(now_);
     answer(true, "pcap cme/310");
     EXPECT_EQ(transport_.sent.back()[7], WATCH);
+}
+
+TEST_F(SimControlTest, AManualStartCarriesNoSpeed) {
+    answer(true, feed("cme/310", "READY"));
+    ASSERT_TRUE(control_.start_replay(now_));
+    EXPECT_EQ(std::string(transport_.sent.back().c_str() + 41), "");
+}
+
+TEST_F(SimControlTest, ASpeedGoesInTheRequestsArg) {
+    answer(true, feed("cme/310", "READY"));
+    ASSERT_TRUE(control_.start_replay(now_, "10"));
+    EXPECT_EQ(transport_.sent.back().size(), 105u);
+    EXPECT_EQ(std::string(transport_.sent.back().c_str() + 41), "10");
+}
+
+TEST_F(SimControlTest, BacktestIsOffByDefault) {
+    EXPECT_FALSE(control_.backtest());
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_EQ(sent(REPLAY), 0);
+}
+
+TEST_F(SimControlBacktestTest, StartsUnpacedOnceEveryFeedIsReady) {
+    status(true, feed("cme/0", "LOADING") + "\n" + feed("cme/1", "READY"));
+    EXPECT_EQ(sent(REPLAY), 0);
+    status(true, feed("cme/0", "SYNCING") + "\n" + feed("cme/1", "READY"));
+    EXPECT_EQ(sent(REPLAY), 0);
+    status(true, feed("cme/0", "READY") + "\n" + feed("cme/1", "READY"));
+    ASSERT_EQ(sent(REPLAY), 1);
+    EXPECT_EQ(replay_arg(), "0");
+    EXPECT_EQ(transport_.sent.back().substr(9, 4), "pcap");
+    EXPECT_EQ(control_.start_blocked(), "Starting");
+    EXPECT_TRUE(control_.to_json()["backtest"]);
+}
+
+TEST_F(SimControlBacktestTest, GoesOutOnceWhileTheStartIsInFlight) {
+    answer(true, feed("cme/310", "READY"));
+    ASSERT_EQ(sent(REPLAY), 1);
+    status(true, feed("cme/310", "READY 13%"));   // a change that still shows READY
+    EXPECT_EQ(sent(REPLAY), 1);
+    receive(reply(request_id(*std::ranges::find_if(transport_.sent.rbegin(), transport_.sent.rend(),
+        [](const std::string& r) { return static_cast<uint8_t>(r[7]) == REPLAY; })), true, "pcap/cme/310: starting"));
+    status(true, feed("cme/310", "REPLAYING"));
+    EXPECT_EQ(sent(REPLAY), 1);
+    status(true, feed("cme/310", "FINISHED"));
+    EXPECT_EQ(sent(REPLAY), 1);
+}
+
+TEST_F(SimControlBacktestTest, DoesNotStartWithAFeedInError) {
+    answer(true, feed("cme/0", "READY") + "\n" + feed("cme/1", "ERROR", "bad file"));
+    EXPECT_EQ(sent(REPLAY), 0);
+}
+
+TEST_F(SimControlBacktestTest, AStartThatNeverShowsIsSentAgainAfterItsTimeout) {
+    answer(true, feed("cme/310", "READY"));
+    ASSERT_EQ(sent(REPLAY), 1);
+    receive(reply(request_id(transport_.sent.back()), true, "ok"));
+    now_ += SimControl::STARTING_NS;
+    control_.on_timer(now_);
+    EXPECT_EQ(sent(REPLAY), 1);   // asks the status again first
+    ASSERT_EQ(transport_.sent.back()[7], STATUS);
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_EQ(sent(REPLAY), 2);
+}
+
+// Playback is one-shot: another run is a fresh slick-sim, which the link finds by dropping and coming back.
+TEST_F(SimControlBacktestTest, AFreshSlickSimSessionIsStartedAgain) {
+    answer(true, feed("cme/310", "READY"));
+    receive(reply(request_id(transport_.sent.back()), true, "ok"));
+    status(true, feed("cme/310", "FINISHED"));
+    EXPECT_EQ(sent(REPLAY), 1);
+    control_.on_disconnected();
+    control_.on_lost();
+    control_.on_connected(now_);
+    receive(reply(request_id(*(transport_.sent.end() - 2)), true, "0.11.0"));
+    answer(true, "pcap cme/310");
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_EQ(sent(REPLAY), 2);
+}
+
+// The refresh asked after a refusal may itself be refused: only a status with feeds counts.
+TEST_F(SimControlBacktestTest, ABusyStatusRefreshIsAskedAgain) {
+    answer(true, feed("cme/310", "READY"));
+    receive(reply(request_id(transport_.sent.back()), false, "busy"));
+    now_ += SECOND;
+    control_.on_timer(now_);
+    ASSERT_EQ(transport_.sent.back()[7], STATUS);
+    answer(false, "'pcap' is busy");
+    EXPECT_EQ(sent(REPLAY), 1);
+    now_ += SECOND;
+    control_.on_timer(now_);
+    ASSERT_EQ(transport_.sent.back()[7], STATUS);   // asked again
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_EQ(sent(REPLAY), 2);
+}
+
+// A failed status reply, even one naming a feed (one that didn't answer in time), is not a current
+// status. With a watch nothing else asks, so the retry has to keep asking until a good one comes.
+TEST_F(SimControlWatchBacktestTest, FailedStatusRepliesDoNotEndTheWaitForAFreshOne) {
+    push(true, feed("cme/310", "READY"));
+    ASSERT_EQ(sent(REPLAY), 1);
+    receive(reply(request_id(last(REPLAY)), false, "busy"));
+    for (const char* failure : {"'pcap' is busy", "pcap/cme/310: no answer within 2000 ms"}) {
+        const int asked = sent(STATUS);
+        now_ += SECOND;
+        control_.on_timer(now_);
+        ASSERT_EQ(sent(STATUS), asked + 1) << failure;
+        answer(false, failure);
+        EXPECT_EQ(sent(REPLAY), 1) << failure;
+    }
+    now_ += SECOND;
+    control_.on_timer(now_);
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_EQ(sent(REPLAY), 2);
+}
+
+// The note turns on the version reply, so one that reads the same as the held version still publishes.
+TEST_F(SimControlWatchBacktestTest, EveryVersionReplyMarksTheLinkChanged) {
+    push(true, feed("cme/310", "LOADING"));   // watched: settled, so the drop is held
+    control_.on_disconnected();
+    ASSERT_TRUE(control_.held());
+    control_.on_connected(now_);
+    ASSERT_EQ(control_.version(), "0.11.0");   // kept
+    (void)control_.take_changed();
+    receive(reply(request_id(*(transport_.sent.end() - 2)), true, "0.11.0"));   // the same again
+    EXPECT_TRUE(control_.take_changed());
+    EXPECT_EQ(control_.version(), "0.11.0");
+}
+
+// Before any start, a failed status is no reason to start either, even if its body reads all READY. A watch
+// that stays quiet after it never replaces it, so a status is asked.
+TEST_F(SimControlWatchBacktestTest, AFailedStatusIsNotStartedOnAndIsReplacedByAskingForOne) {
+    push(true, feed("cme/310", "LOADING"));   // the watch is taken
+    // A body that reads all READY, and one that names no feed.
+    for (const std::string& failure : {feed("cme/310", "READY"), std::string("'pcap' is busy")}) {
+        push(false, failure);
+        EXPECT_EQ(sent(REPLAY), 0) << failure;
+        const int asked = sent(STATUS);
+        now_ += SECOND;
+        control_.on_timer(now_);
+        ASSERT_EQ(sent(STATUS), asked + 1) << failure;
+        answer(false, failure);   // failing still: nothing starts, and it is asked again
+        EXPECT_EQ(sent(REPLAY), 0) << failure;
+        now_ += SECOND;
+        control_.on_timer(now_);
+        ASSERT_EQ(sent(STATUS), asked + 2) << failure;
+        answer(true, "");   // not a status either
+        EXPECT_EQ(sent(REPLAY), 0) << failure;
+        now_ += SECOND;
+        control_.on_timer(now_);
+        ASSERT_EQ(sent(STATUS), asked + 3) << failure;
+        answer(true, feed("cme/310", "LOADING"));
+        EXPECT_EQ(sent(REPLAY), 0) << failure;
+        push(true, feed("cme/310", "IDLE"));
+    }
+    push(true, feed("cme/310", "READY"));
+    EXPECT_EQ(sent(REPLAY), 1);
+}
+
+// A failed status names a feed that didn't answer in time. It shows nothing of what the feeds did with the
+// start, so it neither ends "starting" nor lets a second start go while the first one's answer is out.
+TEST_F(SimControlWatchBacktestTest, AFailedStatusDoesNotLetASecondStartGoOut) {
+    push(true, feed("cme/310", "READY"));
+    ASSERT_EQ(sent(REPLAY), 1);
+    push(false, "pcap/cme/310: no answer within 2000 ms");
+    EXPECT_EQ(control_.start_blocked(), "Starting");
+    push(true, feed("cme/310", "READY"));   // the status behind it may not show the start yet
+    EXPECT_EQ(sent(REPLAY), 1);
+    receive(reply(request_id(last(REPLAY)), true, "pcap/cme/310: starting"));
+    EXPECT_EQ(sent(REPLAY), 1);
+}
+
+TEST_F(SimControlWatchBacktestTest, AFailedStatusThatLandsBeforeTheStartsAnswerKeepsItStarting) {
+    push(true, feed("cme/310", "READY"));
+    ASSERT_EQ(sent(REPLAY), 1);
+    push(false, "pcap/cme/310: no answer within 2000 ms");
+    receive(reply(request_id(last(REPLAY)), true, "pcap/cme/310: starting"));
+    EXPECT_EQ(control_.start_blocked(), "Starting");
+    push(true, feed("cme/310", "READY"));
+    EXPECT_EQ(sent(REPLAY), 1);
+}
+
+TEST_F(SimControlBacktestTest, ALateVersionStillConfirmsItAfterTheTimeout) {
+    control_.on_disconnected();
+    control_.on_lost();
+    control_.on_connected(now_);
+    const uint32_t version_id = request_id(*(transport_.sent.end() - 2));
+    answer(true, "pcap cme/310");
+    answer(true, feed("cme/310", "READY"));
+    now_ += SimControl::REPLY_TIMEOUT_NS;
+    control_.on_timer(now_);
+    EXPECT_NE(control_.backtest_note(), "");
+    (void)control_.take_changed();
+    now_ += 10 * SECOND;
+    control_.on_timer(now_);
+    EXPECT_FALSE(control_.take_changed());   // the timeout goes once
+    EXPECT_EQ(transport_.closes, 0);
+    receive(reply(version_id, true, "0.11.0"));
+    EXPECT_EQ(control_.backtest_note(), "");
+    EXPECT_EQ(sent(REPLAY), 1);
+}
+
+// Nothing starts on a status the retry doesn't trust, whatever else lands meanwhile.
+TEST_F(SimControlWatchBacktestTest, NothingStartsOnAStatusBeforeTheFreshOne) {
+    push(true, feed("cme/310", "READY"));
+    receive(reply(request_id(last(REPLAY)), false, "busy"));
+    ASSERT_EQ(sent(REPLAY), 1);
+    push(false, feed("cme/310", "READY"));   // failed, though its body reads all READY
+    EXPECT_EQ(sent(REPLAY), 1);
+    now_ += SECOND;
+    control_.on_timer(now_);
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_EQ(sent(REPLAY), 2);
+}
+
+// A held link keeps the version of the slick-sim before it. That is not this connection's.
+TEST_F(SimControlBacktestTest, AHeldVersionDoesNotAuthorizeAStartOnANewConnection) {
+    control_.on_disconnected();
+    control_.on_lost();
+    control_.on_connected(now_);
+    receive(reply(request_id(*(transport_.sent.end() - 2)), true, "0.11.0"));
+    answer(true, "pcap cme/310");
+    ASSERT_EQ(transport_.sent.back()[7], WATCH);
+    answer(true, feed("cme/310", "LOADING"));   // watched: the link can be held
+    control_.on_disconnected();
+    ASSERT_TRUE(control_.held());
+    control_.on_connected(now_);
+    EXPECT_EQ(control_.version(), "0.11.0");   // kept, though it is not this connection's
+    answer(true, "pcap cme/310");
+    ASSERT_EQ(transport_.sent.back()[7], WATCH);
+    answer(true, feed("cme/310", "READY"));
+    now_ += SimControl::REPLY_TIMEOUT_NS;
+    control_.on_timer(now_);   // the version never comes
+    EXPECT_EQ(sent(REPLAY), 0);
+    EXPECT_NE(control_.backtest_note().find("did not answer its version"), std::string::npos);
+}
+
+TEST_F(SimControlBacktestTest, ALiveSimIsNotBacktested) {
+    control_.on_disconnected();
+    control_.on_lost();
+    control_.on_connected(now_);
+    answer(true, "live coinbase\npcap cme/310");
+    ASSERT_EQ(transport_.sent.back()[7], WATCH);
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_EQ(control_.environment(), "Live Sim");
+    EXPECT_EQ(sent(REPLAY), 0);
+}
+
+TEST_F(SimControlBacktestTest, AnOldSlickSimIsNotStartedAndSaysWhy) {
+    for (const char* old : {"", "0.10.2", "0.9.9", "garbage", "0.10", "0.10.3-rc1", "0.10.3-beta.2", "0.10.3x"}) {
+        control_.on_disconnected();
+        control_.on_lost();
+        control_.on_connected(now_);
+        receive(reply(request_id(*(transport_.sent.end() - 2)), true, old));
+        answer(true, "pcap cme/310");
+        answer(true, feed("cme/310", "READY"));
+        EXPECT_EQ(sent(REPLAY), 0) << old;
+        EXPECT_NE(control_.backtest_note().find("0.10.3"), std::string::npos) << old;
+        EXPECT_EQ(control_.start_blocked(), "") << old;   // the manual start is still there
+        EXPECT_TRUE(control_.to_json()["backtest"]);
+    }
+    for (const char* good : {"0.10.3", "0.11.0", "1.0.0", "0.10.3+build5", "0.11.0-rc1"}) {
+        control_.on_disconnected();
+        control_.on_lost();
+        control_.on_connected(now_);
+        receive(reply(request_id(*(transport_.sent.end() - 2)), true, good));
+        answer(true, "pcap cme/310");
+        const int before = sent(REPLAY);
+        answer(true, feed("cme/310", "READY"));
+        EXPECT_EQ(sent(REPLAY), before + 1) << good;
+        EXPECT_EQ(control_.backtest_note(), "") << good;
+    }
+}
+
+TEST_F(SimControlBacktestTest, AVersionThatComesAfterTheFeedsStillStartsIt) {
+    control_.on_disconnected();
+    control_.on_lost();
+    control_.on_connected(now_);
+    const uint32_t version_id = request_id(*(transport_.sent.end() - 2));
+    answer(true, "pcap cme/310");
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_EQ(sent(REPLAY), 0);   // its version is not known yet
+    receive(reply(version_id, true, "0.11.0"));
+    EXPECT_EQ(sent(REPLAY), 1);
+}
+
+TEST_F(SimControlBacktestTest, DoesNotStartWhileAnotherFeedIsAlreadyReplaying) {
+    answer(true, feed("cme/0", "READY") + "\n" + feed("cme/1", "REPLAYING"));
+    EXPECT_EQ(sent(REPLAY), 0);
+    EXPECT_EQ(control_.start_blocked(), "");   // a manual start of the rest is still allowed
+    status(true, feed("cme/0", "READY") + "\n" + feed("cme/1", "FINISHED"));
+    EXPECT_EQ(sent(REPLAY), 0);
+}
+
+// slick-sim's watch sends nothing while the feeds stay READY, so a refusal must not wait for a change.
+// It isn't retried on the status that triggered it either, which may be out of date: a new one is asked.
+TEST_F(SimControlBacktestTest, ARefusedStartIsRetriedOnAFreshStatus) {
+    answer(true, feed("cme/310", "READY"));
+    receive(reply(request_id(transport_.sent.back()), false, "busy"));
+    ASSERT_EQ(sent(REPLAY), 1);
+    EXPECT_FALSE(control_.take_replay_answer()->ok);
+    for (int i = 0; i < 100; ++i) {   // ticks inside one second ask nothing
+        now_ += SECOND / 100;
+        control_.on_timer(now_);
+    }
+    EXPECT_EQ(sent(REPLAY), 1);   // not on the status it already had
+    ASSERT_EQ(transport_.sent.back()[7], STATUS);
+    answer(true, feed("cme/310", "READY"));   // the same, and now known to be current
+    EXPECT_EQ(sent(REPLAY), 2);
+}
+
+TEST_F(SimControlBacktestTest, AStartIsNotRetriedOnceTheFreshStatusShowsTheFeedsLeftReady) {
+    answer(true, feed("cme/310", "READY"));
+    receive(reply(request_id(transport_.sent.back()), false, "busy"));
+    now_ += SECOND;
+    control_.on_timer(now_);
+    ASSERT_EQ(transport_.sent.back()[7], STATUS);
+    answer(true, feed("cme/310", "REPLAYING"));
+    EXPECT_EQ(sent(REPLAY), 1);
+}
+
+TEST_F(SimControlBacktestTest, AnUnansweredVersionIsGivenUpOnAndSaidSo) {
+    control_.on_disconnected();
+    control_.on_lost();
+    control_.on_connected(now_);
+    answer(true, "pcap cme/310");
+    answer(true, feed("cme/310", "READY"));
+    EXPECT_EQ(control_.backtest_note(), "");   // still waiting for it
+    now_ += SimControl::REPLY_TIMEOUT_NS;
+    control_.on_timer(now_);
+    EXPECT_NE(control_.backtest_note().find("did not answer its version"), std::string::npos);
+    EXPECT_EQ(sent(REPLAY), 0);
+    EXPECT_EQ(control_.start_blocked(), "");   // the manual start is still there
+}
+
+TEST_F(SimControlBacktestTest, TheBadgeShowsOnlyWhereItActs) {
+    EXPECT_TRUE(control_.to_json()["backtest"]);
+    control_.on_disconnected();
+    control_.on_lost();
+    control_.on_connected(now_);
+    answer(true, "live coinbase\npcap cme/310");
+    EXPECT_EQ(control_.environment(), "Live Sim");
+    EXPECT_FALSE(control_.to_json()["backtest"]);
 }

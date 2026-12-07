@@ -91,9 +91,16 @@ bool TradingEngine::initialize(const std::string& config_path) {
             LOG_ERROR("Environment Sim: config {}", error);
             return false;
         }
-    } else if (config.contains(SimControlConfig::ADDR_KEY) || config.contains(SimControlConfig::PORT_KEY)) {
-        LOG_WARN("Config '{}' and '{}' are for environment Sim alone: ignored", SimControlConfig::ADDR_KEY,
-                 SimControlConfig::PORT_KEY);
+        // The control link lives in the web server, so a backtest has nowhere to run without it.
+        if (sim_control.backtest && !(config.contains("web_service") && config["web_service"].value("enabled", true))) {
+            LOG_ERROR("Environment Sim: config '{}' needs the web service, which is missing or disabled",
+                      SimControlConfig::BACKTEST_KEY);
+            return false;
+        }
+    } else if (config.contains(SimControlConfig::ADDR_KEY) || config.contains(SimControlConfig::PORT_KEY) ||
+               config.contains(SimControlConfig::BACKTEST_KEY)) {
+        LOG_WARN("Config '{}', '{}' and '{}' are for environment Sim alone: ignored", SimControlConfig::ADDR_KEY,
+                 SimControlConfig::PORT_KEY, SimControlConfig::BACKTEST_KEY);
     }
 
 #ifdef SLICK_TRADER_HAS_SLICK_NET

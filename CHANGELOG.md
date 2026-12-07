@@ -1,3 +1,11 @@
+# v0.12.0 - 12-07-2026
+
+## Added
+
+- Backtest mode. With `"sim_backtest": true` in a Sim config, the engine sends slick-sim's `replay 0`
+  by itself once every pcap feed is ready in Historical Sim, so the replay runs unpaced with no click.
+  It does nothing in Live Sim. A replay start can now carry a speed, in the request's `arg`.
+
 # v0.11.0 - 12-02-2026
 
 ## Added

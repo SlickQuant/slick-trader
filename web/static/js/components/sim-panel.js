@@ -82,12 +82,15 @@ export function SimPanel({ log }) {
                     ${sim.address}
                 </span>
                 <span class="spacer"></span>
+                ${pcap && sim.backtest && html`
+                    <span class="muted" title="Starts the replay unpaced once every feed is ready">Backtest</span>`}
                 ${pcap && html`
                     <span class="muted">${!problem && sim.start_blocked}</span>
                     <button class="btn btn-primary" disabled=${!sim.can_start || sending} onClick=${start}
                             title=${sim.start_blocked || 'Start the replay of every pcap feed'}>▶ Start replay</button>`}
             </div>
             ${note && html`<div class="panel-body muted">${note}</div>`}
+            ${sim.backtest_note && html`<div class="panel-body muted">${sim.backtest_note}</div>`}
             ${feeds.length > 0 && html`
                 <div class="table-wrap">
                     <table class="data-table">

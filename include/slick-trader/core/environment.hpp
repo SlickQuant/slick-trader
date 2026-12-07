@@ -56,15 +56,19 @@ inline bool read_environment(const nlohmann::json& config, std::string& env) {
 struct SimControlConfig {
     static constexpr const char* ADDR_KEY = "sim_control_addr";
     static constexpr const char* PORT_KEY = "sim_control_port";
+    static constexpr const char* BACKTEST_KEY = "sim_backtest";
 
     std::string addr;
     uint16_t port{0};
+    // Historical Sim only: start the replay unpaced (speed 0) once every pcap feed is ready.
+    bool backtest{false};
 
     bool enabled() const noexcept { return port != 0; }
 };
 
-// The config's "sim_control_addr" and "sim_control_port", both required in Sim, into `sim`. False,
-// with `error` naming the key, when one is missing or wrong.
+// The config's "sim_control_addr" and "sim_control_port", both required in Sim, and the optional
+// "sim_backtest" (a bool, false when absent), into `sim`. False, with `error` naming the key, when one
+// is missing or wrong.
 inline bool read_sim_control(const nlohmann::json& config, SimControlConfig& sim, std::string& error) {
     const auto addr = config.find(SimControlConfig::ADDR_KEY);
     if (addr == config.end() || !addr->is_string() || addr->get_ref<const std::string&>().empty()) {
@@ -77,8 +81,14 @@ inline bool read_sim_control(const nlohmann::json& config, SimControlConfig& sim
         error = std::string("'") + SimControlConfig::PORT_KEY + "' must be slick-sim's cli.port, 1 to 65535";
         return false;
     }
+    const auto backtest = config.find(SimControlConfig::BACKTEST_KEY);
+    if (backtest != config.end() && !backtest->is_boolean()) {
+        error = std::string("'") + SimControlConfig::BACKTEST_KEY + "' must be true or false";
+        return false;
+    }
     sim.addr = addr->get<std::string>();
     sim.port = static_cast<uint16_t>(number);
+    sim.backtest = backtest != config.end() && backtest->get<bool>();
     return true;
 }
 

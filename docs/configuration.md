@@ -41,6 +41,7 @@ Read in `TradingEngine::initialize`.
 | `environment` | string | `"Production"` | Names the venue environment. `""`, `Production` and `Prod` (any case) count as production. Anything else puts a warning bar on every dashboard window. A non-string value stops startup. See [Environment and sim keys](#environment-and-sim-keys) |
 | `sim_control_addr` | string | none | Required when `environment` is `Sim`, ignored (with a warning) otherwise |
 | `sim_control_port` | int | none | Required when `environment` is `Sim`, 1 to 65535 |
+| `sim_backtest` | bool | `false` | Historical Sim only: start slick-sim's replay unpaced (speed 0) once every pcap feed is ready. Ignored (with a warning) outside `Sim` |
 | `log_file_path` | string | `"logs/slick_trader.log"` | The logger creates the folder if it is missing |
 | `log_level` | string | `"info"` | `trace`, `debug`, `info`, `warn`, `error` or `fatal`, parsed by `slick::logger::to_log_level`. It must be a string: a number throws at startup |
 | `waiting_time_out` | int (s) | `30` | How long the engine waits for broker registration. See the warning in [Queues](#queues) |
@@ -297,6 +298,11 @@ wrong. With `environment` not `Sim`, both keys are ignored and the log says so.
 "sim_control_addr": "127.0.0.1",
 "sim_control_port": 17400
 ```
+
+Add `"sim_backtest": true` and, in Historical Sim, the engine starts the replay itself at speed 0 as
+soon as every pcap feed is ready, with no click on the Simulator panel. It does nothing in Live Sim.
+The control link lives in the web server, so `web_service` must be present and not disabled: startup
+stops with an error otherwise. It also needs slick-sim 0.10.3 or later.
 
 `Live Sim` and `Historical Sim` are what the dashboard shows after asking slick-sim which feeds it
 runs. They are never configured. See [Simulator](simulator.md).
