@@ -592,10 +592,19 @@ TEST_F(WebServerSimVersionTest, WithNoPcapFeedItIsAskedOnce) {
     }
     EXPECT_EQ(sim_->lists(), lists + 1);
     EXPECT_EQ(sim_->connections(), connections + 1);
-    EXPECT_EQ(next_of(browser, "sim_status")["connected"], true);   // the list's, with no drop before it
+    // The version's and the list's, with no drop before them: one sim_status when both replies come in
+    // one read, two when they don't, as on Windows.
+    const auto back = next_of(browser, "sim_status");
+    ASSERT_TRUE(back.is_object());
+    EXPECT_EQ(back["connected"], true);
+    EXPECT_EQ(back["version"], "0.11.0");
 
     sim_.reset();
-    const auto gone = next_of(browser, "sim_status");
+    auto gone = next_of(browser, "sim_status");
+    if (gone.is_object() && gone["connected"] == true) {   // the list's, after the version's
+        EXPECT_EQ(gone["version"], "0.11.0");
+        gone = next_of(browser, "sim_status");
+    }
     ASSERT_TRUE(gone.is_object());
     EXPECT_EQ(gone["connected"], false);
     EXPECT_EQ(gone["version"], "");
