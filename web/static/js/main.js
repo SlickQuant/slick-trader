@@ -11,6 +11,7 @@ import { TOOLS, openTool, registerMainWindow } from './core/windows.js';
 import { EnvBar } from './components/env-bar.js';
 import { Icon } from './components/icons.js';
 import { SimPanel } from './components/sim-panel.js';
+import { useSim } from './core/sim.js';
 import { Strategies } from './components/strategies.js';
 import { Workspaces } from './components/workspaces.js';
 
@@ -105,6 +106,18 @@ function BrokerStatus() {
         </section>`;
 }
 
+// A Historical Sim's panel lists its pcap feeds, so it takes a row of its own. Otherwise both
+// panels are a line or two, so they share a row, and wrap when the window is narrow. Only the class
+// changes, so neither panel remounts and reloads as the sim's state comes and goes.
+function VenuesAndSim() {
+    const sim = useSim();
+    return html`
+        <div class=${sim && !sim.pcap ? 'summary-row' : 'summary-stack'}>
+            <${BrokerStatus} />
+            <${SimPanel} log=${log} />
+        </div>`;
+}
+
 function PnlTotals({ pnl }) {
     const totals = Object.values(pnl).reduce((t, p) => ({
         total: t.total + (p.total_pnl || 0),
@@ -152,8 +165,7 @@ function Main() {
                 <${Toolbar} />
             </div>
             <main class="summary">
-                <${BrokerStatus} />
-                <${SimPanel} log=${log} />
+                <${VenuesAndSim} />
                 <${PnlTotals} pnl=${pnl} />
                 <${Strategies} pnl=${pnl} log=${log} />
             </main>

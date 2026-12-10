@@ -184,6 +184,12 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 
 .summary { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
 
+/* Venues and a Live Sim's Simulator panel, side by side until the window is too narrow. */
+.summary-stack { display: flex; flex-direction: column; gap: 12px; }
+.summary-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.summary-row > .panel { flex: 1 1 260px; min-width: 0; }
+.summary-row > .panel + .panel { flex: 2 1 400px; }
+
 .panel { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; }
 .panel-header {
     display: flex;
