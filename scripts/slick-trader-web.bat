@@ -15,6 +15,7 @@ exit /b %ST_EXIT%
 #    workspace opens all its windows at once, and OverrideSecurityRestrictionsOnInsecureOrigin
 #    (the flag "Insecure origins treated as secure"), so it may place them on other screens;
 #  - adds Desktop and Start menu shortcuts that open the dashboard as an app: no tabs or address bar.
+#    Their icon is the engine's, downloaded from its root, or the browser's if it can't be reached.
 #    The Desktop is wherever Windows keeps this user's, OneDrive included. They open it through
 #    slick-trader-app.exe, built here into %LOCALAPPDATA%\SlickTrader, which keeps the dashboard's
 #    windows together: one brought to the front, by its title bar or the taskbar too, brings the rest.
@@ -350,6 +351,20 @@ function Save-App {
     Move-Item -LiteralPath $built $appExe
 }
 
+# The app's icon, as the engine serves it at its root. A shortcut takes an .ico file, and the
+# browser's own icon stays when the engine can't give one. Named like the helper, so it goes with it.
+function Save-Icon([string]$origin) {
+    New-Item -ItemType Directory -Force -Path $appDir | Out-Null
+    $iconFile = Join-Path $appDir 'slick-trader-app.ico'
+    try {
+        Invoke-WebRequest -Uri "$origin/img/slick-trader.ico" -OutFile $iconFile -UseBasicParsing -TimeoutSec 5
+    } catch {
+        Remove-Item -LiteralPath $iconFile -ErrorAction SilentlyContinue
+        throw
+    }
+    return $iconFile
+}
+
 function Find-Browser([string]$name) {
     $exe = @{ edge = 'msedge.exe'; chrome = 'chrome.exe' }[$name]
     foreach ($root in 'HKCU:', 'HKLM:') {
@@ -427,6 +442,7 @@ try {
         # Without the helper the app still opens, its windows just come to the front one by one.
         $target = $appExe
         $arguments = "`"$browser`" $origin"
+        $icon = $browser
         try {
             Save-App
             Write-Host "helper   $appExe"
@@ -436,10 +452,16 @@ try {
             $arguments = "--app=$origin/"
             $failed = $true
         }
+        try {
+            $icon = Save-Icon $origin
+            Write-Host "icon     $icon"
+        } catch {
+            Write-Host "no icon, the browser's: $($_.Exception.Message)"
+        }
         foreach ($folder in $folders) {
             $lnk = Join-Path $folder "$name.lnk"
             try {
-                Save-Shortcut $lnk $target $arguments "SlickTrader dashboard at $origin" $browser
+                Save-Shortcut $lnk $target $arguments "SlickTrader dashboard at $origin" $icon
                 Write-Host "app      $lnk"
             } catch {
                 Write-Host "no app   $lnk : $($_.Exception.Message)"

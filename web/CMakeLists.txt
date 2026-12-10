@@ -11,4 +11,5 @@ install(DIRECTORY static/
     PATTERN "*.png"
     PATTERN "*.jpg"
     PATTERN "*.svg"
+    PATTERN "*.ico"
 )
