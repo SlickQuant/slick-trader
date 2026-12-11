@@ -48,6 +48,7 @@ nav:
       - Positions, PnL and risk: positions-pnl-risk.md
   - Strategies:
       - Writing a strategy: strategy-guide.md
+      - Python strategies: python-strategy-guide.md
       - Strategy reference: strategies-reference.md
   - Brokers:
       - Brokers: brokers.md

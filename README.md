@@ -28,6 +28,8 @@ monitoring and manual trading.
 - Strategy plugins: strategies are shared libraries (`.dll`, `.so`, `.dylib`) loaded when
   the engine starts, so no engine rebuild is needed to change strategy logic. Parameters can be
   changed live from the dashboard. Replacing a plugin binary needs a restart.
+- Python strategies: a `.py` file runs on its own thread when a strategy config names it, under the
+  same risk limits and halts. See [Python strategies](https://slickquant.github.io/slick-trader/python-strategy-guide/).
 - Positions, PnL and risk: FIFO lots, realized and unrealized PnL, futures multipliers and
   pre-trade limits (position, order value, order rate, max loss). Positions can survive a restart.
 - **Market-by-order books and queue position** for brokers whose feed carries every order.
@@ -70,7 +72,7 @@ The example trades on real Coinbase. To try it against a simulator first, see
 Full documentation is published at **<https://slickquant.github.io/slick-trader/>**:
 
 - Internals: [architecture and threading](https://slickquant.github.io/slick-trader/architecture/), [order lifecycle](https://slickquant.github.io/slick-trader/order-lifecycle/), [market data](https://slickquant.github.io/slick-trader/market-data/), [positions, PnL and risk](https://slickquant.github.io/slick-trader/positions-pnl-risk/)
-- Strategies: [writing a strategy](https://slickquant.github.io/slick-trader/strategy-guide/), [strategy reference](https://slickquant.github.io/slick-trader/strategies-reference/)
+- Strategies: [writing a strategy](https://slickquant.github.io/slick-trader/strategy-guide/), [Python strategies](https://slickquant.github.io/slick-trader/python-strategy-guide/), [strategy reference](https://slickquant.github.io/slick-trader/strategies-reference/)
 - Brokers: [brokers](https://slickquant.github.io/slick-trader/brokers/), [adding a broker](https://slickquant.github.io/slick-trader/extending/)
 - Integration: [configuration reference](https://slickquant.github.io/slick-trader/configuration/), [REST API](https://slickquant.github.io/slick-trader/web-api/), [WebSocket](https://slickquant.github.io/slick-trader/web-websocket/), [web dashboard](https://slickquant.github.io/slick-trader/web-dashboard/), [simulator](https://slickquant.github.io/slick-trader/simulator/)
 - Build and test: [building](https://slickquant.github.io/slick-trader/building/), [testing](https://slickquant.github.io/slick-trader/testing/)

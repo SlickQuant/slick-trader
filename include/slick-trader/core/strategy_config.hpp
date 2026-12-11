@@ -13,6 +13,8 @@ namespace slick::trader {
 struct StrategyConfig {
     std::string name;                    // Strategy identifier (matches plugin name)
     bool enabled{true};                  // Whether to load and run this strategy
+    std::string script;                  // Python script file name; empty for a C++ plugin
+    std::string sha256;                  // Optional: the script's SHA-256 (hex), checked before import
 
     // Risk limits
     RiskLimits risk_limits;
@@ -44,6 +46,8 @@ inline StrategyConfig StrategyConfig::from_json(const nlohmann::json& j) {
 
     config.name = j.value("name", "");
     config.enabled = j.value("enabled", true);
+    config.script = j.value("script", "");
+    config.sha256 = j.value("sha256", "");
 
     // Parse risk limits if present
     if (j.contains("risk_limits")) {

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.28)
 
 project(SlickTrader 
-    VERSION 0.12.0
+    VERSION 0.13.0
     LANGUAGES CXX
 )
 
@@ -35,7 +35,7 @@ option(SLICK_TRADER_FAST_FETCHCONTENT "Avoid FetchContent update checks on every
 option(SLICK_TRADER_BUILD_STRATEGIES "Build the example strategy plugins" ${PROJECT_IS_TOP_LEVEL})
 option(SLICK_TRADER_SUPPRESS_VS_REGEN "Disable ZERO_CHECK auto-regeneration for Visual Studio generators" ON)
 option(SLICK_TRADER_ENABLE_LUA_STRATEGY "Enable Lua strategy support auto-detection" OFF)
-option(SLICK_TRADER_ENABLE_PYTHON_STRATEGY "Enable Python strategy support auto-detection" ON)
+option(SLICK_TRADER_ENABLE_PYTHON_STRATEGY "Build the Python strategy module when Python 3.10+ is found" ON)
 option(SLICK_TRADER_BUILD_TESTS "Build the unit/regression tests" ${PROJECT_IS_TOP_LEVEL})
 # Disable an in-tree broker to skip building it and looking up or fetching its SDK.
 option(SLICK_TRADER_ENABLE_COINBASE "Build the Coinbase broker" ON)
@@ -73,6 +73,7 @@ if(SLICK_TRADER_FAST_FETCHCONTENT)
     set(FETCHCONTENT_UPDATES_DISCONNECTED_SLICK-ORDERBOOK ON CACHE BOOL "" FORCE)
     set(FETCHCONTENT_UPDATES_DISCONNECTED_SLICK-STACKER ON CACHE BOOL "" FORCE)
     set(FETCHCONTENT_UPDATES_DISCONNECTED_COINBASE-ADVANCED-CPP ON CACHE BOOL "" FORCE)
+    set(FETCHCONTENT_UPDATES_DISCONNECTED_PYBIND11 ON CACHE BOOL "" FORCE)
 endif()
 
 set(SLICK_LOGGER_MIN_VERSION 2.4.0)
@@ -180,17 +181,34 @@ else()
     message(STATUS "Lua strategy detection disabled")
 endif()
 
-# Optional Python support for script-based strategies
+# Python strategies: slick_trader_python (src/python), the module that embeds the interpreter. The
+# engine and core never link Python. A release binary needs the Python minor version it was built with.
+set(SLICK_TRADER_PYTHON_AVAILABLE OFF)
 if(SLICK_TRADER_ENABLE_PYTHON_STRATEGY)
-    find_package(Python3 COMPONENTS Development QUIET)
-    if(Python3_FOUND)
-        message(STATUS "Python3 found - enabling Python strategy support")
-        add_definitions(-DSLICK_TRADER_PYTHON_SUPPORT)
+    find_package(Python 3.10 COMPONENTS Interpreter Development.Embed QUIET)
+    if(Python_FOUND)
+        find_package(pybind11 3.0 CONFIG QUIET)
+        if(NOT pybind11_FOUND)
+            message(STATUS "Fetching pybind11...")
+            set(PYBIND11_FINDPYTHON ON)
+            set(PYBIND11_TEST OFF CACHE BOOL "" FORCE)
+            FetchContent_Declare(
+                pybind11
+                SYSTEM
+                GIT_REPOSITORY https://github.com/pybind/pybind11.git
+                GIT_TAG v3.0.1
+            )
+            FetchContent_MakeAvailable(pybind11)
+        else()
+            message(STATUS "Found pybind11 ${pybind11_VERSION}: ${pybind11_DIR}")
+        endif()
+        message(STATUS "Python ${Python_VERSION} found - building the Python strategy module")
+        set(SLICK_TRADER_PYTHON_AVAILABLE ON)
     else()
-        message(STATUS "Python3 strategy detection enabled, but Python3 not found - Python strategy support disabled")
+        message(STATUS "Python 3.10+ with development files not found - Python strategy support disabled")
     endif()
 else()
-    message(STATUS "Python strategy detection disabled")
+    message(STATUS "Python strategy support disabled")
 endif()
 
 # Dynamic loading support

@@ -93,6 +93,9 @@ script test.
 | --- | --- |
 | `test_broker_status_injection.cpp` | A loaded plugin sees the host's `BrokerStatusRegistry`, not its private copy. Plugin extension per platform. A plugin of another API version is refused. A config with no `parameters` still initializes the strategy |
 | `test_strategy_ownership.cpp` | A strategy adopts and books only orders carrying its own `client_order_id` prefix. Foreign fills, rejects and cancels never reach its hooks |
+| `test_script_strategy.cpp` | The Python-free half of script strategies: what crosses the bridge and how (quotes conflate, trades drop and count), orders stay on the worker, risk refusals come back as rejects, stale-epoch submits, gated close all, a script that stalls or ignores a stop, and the triple buffer across two threads |
+| `test_python_strategy.cpp` | Scripts through the real module (built with Python): only a script an enabled config names is imported, `sha256` and name checks, quote to order and events back, a raising or over-budget callback halts its strategy, NaN is refused, config updates, gated close all, `on_stop` cancels |
+| `test_sha256.cpp` | `Sha256` against the standard vectors |
 | `test_order_request_routing.cpp` | A connector acts only on its own broker's requests. An order learned from an ack keeps its broker. Cancel-all behaviour with a modify in flight |
 | `test_md_subscription.cpp` | What `StrategyManager` asks brokers to subscribe: each kind of data per instrument and per broker, one slot per instrument, shared subscriptions sent once and dropped once, ladder holds for `MANUAL`, slow or stalled connectors, request queue sizing |
 | `test_strategy_config_event.cpp` | `StrategyConfigEvent` wire format: names and payloads survive intact, long names are truncated and not overrun, updates arrive in order |

@@ -32,6 +32,8 @@ add_executable(slick-trader-tests
     test_main.cpp
     test_broker_status_injection.cpp
     test_strategy_ownership.cpp
+    test_script_strategy.cpp
+    test_sha256.cpp
     # Includes strategies/market_maker.cpp directly — the plugin has no header, and its quote-slot
     # state machine is what the test drives.
     test_market_maker_quote_slots.cpp
@@ -96,6 +98,23 @@ if(TARGET slick::stacker)
     target_link_libraries(slick-trader-tests PRIVATE slick::stacker)
 endif()
 add_dependencies(slick-trader-tests probe_plugin stale_plugin)
+
+# The Python strategy module, loaded as the engine does. Windows finds python3xx.dll in the folder
+# the config names, as a deployed engine without Python on PATH would.
+if(SLICK_TRADER_PYTHON_AVAILABLE)
+    target_sources(slick-trader-tests PRIVATE test_python_strategy.cpp)
+    target_compile_definitions(slick-trader-tests PRIVATE
+        SLICK_TRADER_TEST_PYTHON_HOST="$<TARGET_FILE:slick_trader_python>"
+        SLICK_TRADER_PYTHON_EXAMPLES="${CMAKE_SOURCE_DIR}/strategies/python"
+    )
+    if(WIN32 AND Python_RUNTIME_LIBRARY_DIRS)
+        list(GET Python_RUNTIME_LIBRARY_DIRS 0 _slick_trader_python_dir)
+        target_compile_definitions(slick-trader-tests PRIVATE
+            SLICK_TRADER_TEST_PYTHON_DIR="${_slick_trader_python_dir}"
+        )
+    endif()
+    add_dependencies(slick-trader-tests slick_trader_python)
+endif()
 
 if(MSVC)
     target_compile_options(slick-trader-tests PRIVATE /FS)

@@ -375,8 +375,8 @@ plugins therefore have nothing to `find_package`. Add the plugin to `strategies/
 `add_subdirectory` it from the engine's build. A dependency only the plugin needs belongs in that file, not
 the root `CMakeLists.txt`, so it stays out of `-DSLICK_TRADER_BUILD_STRATEGIES=OFF` builds.
 
-The CMake options `SLICK_TRADER_ENABLE_LUA_STRATEGY` and `SLICK_TRADER_ENABLE_PYTHON_STRATEGY` define macros
-that no source file reads. Script strategies do not exist.
+`SLICK_TRADER_ENABLE_LUA_STRATEGY` defines a macro that no source file reads, so there are no Lua strategies.
+Strategies in Python are described in [Python strategies](python-strategy-guide.md).
 
 ## Loading and what hot-loadable means
 

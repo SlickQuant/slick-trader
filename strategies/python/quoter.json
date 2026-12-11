@@ -1,0 +1,16 @@
+{
+    "name": "PyQuoter",
+    "script": "quoter.py",
+    "enabled": true,
+    "parameters": {
+        "broker": "COINBASE",
+        "instrument": "BTC-USD",
+        "order_size": 0.001
+    },
+    "risk_limits": {
+        "max_loss_per_strategy": -100.0,
+        "max_order_value": 500.0,
+        "max_orders_per_second": 5,
+        "max_position_size": 0.01
+    }
+}

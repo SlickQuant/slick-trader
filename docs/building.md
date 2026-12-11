@@ -37,7 +37,9 @@ CMake fetches that version with `FetchContent`.
 | `hyperliquid` (hyperliquid-cpp) | 0.4.2 | Looked up only when `SLICK_TRADER_ENABLE_HYPERLIQUID` is ON. Package, else fetched at `v0.4.2` |
 | `slick-stacker` | 0.2.0 | Only for the `order_stacker` plugin, so only when `SLICK_TRADER_BUILD_STRATEGIES` is ON. Package, else fetched at `v0.2.0`. No vcpkg port |
 | GTest | none | `find_package(GTest CONFIG REQUIRED)` in `tests/`, only when `SLICK_TRADER_BUILD_TESTS` is ON |
-| Python3, Lua 5.4 | none | Optional. See the options table |
+| Python 3.10+ (`Interpreter`, `Development.Embed`) | none | Optional, for the Python strategy module. Needs a `libpython`, not just the interpreter |
+| `pybind11` | 3.0 | Only with Python. Package, else fetched at `v3.0.1` |
+| Lua 5.4 | none | Optional. See the options table |
 | Doxygen, Graphviz | none | Optional, for the `docs` target |
 
 The vcpkg packages CI installs are the working list:
@@ -92,7 +94,7 @@ dashboard to `share/slick-trader/web`.
 | `SLICK_TRADER_DISABLE_CXX_MODULE_SCAN` | ON | Skip C++ module dependency scanning, which speeds up MSVC builds |
 | `SLICK_TRADER_FAST_FETCHCONTENT` | ON | Set `FETCHCONTENT_UPDATES_DISCONNECTED` for the fetched dependencies, so a configure does not contact the remote |
 | `SLICK_TRADER_SUPPRESS_VS_REGEN` | ON | With a Visual Studio generator, set `CMAKE_SUPPRESS_REGENERATION` to avoid the `ZERO_CHECK` re-check on each build |
-| `SLICK_TRADER_ENABLE_PYTHON_STRATEGY` | ON | Look for Python3 development files and define `SLICK_TRADER_PYTHON_SUPPORT`. Nothing in the code reads that define yet |
+| `SLICK_TRADER_ENABLE_PYTHON_STRATEGY` | ON | Build `slick_trader_python`, the module that runs `.py` strategies, when Python 3.10+ is found. It lands next to the executable. OFF, or no Python, builds nothing of it. See [Python strategies](python-strategy-guide.md) |
 | `SLICK_TRADER_ENABLE_LUA_STRATEGY` | OFF | The same for Lua 5.4 and `SLICK_TRADER_LUA_SUPPORT` |
 | `SLICK_TRADER_SLICK_SOCKET_DIR` | `../slick-socket` | Source tree used when no installed `slick-socket` 1.4.0 is found |
 | `SLICK_TRADER_SLICK_SOCKET_GIT_REPOSITORY` | the SlickQuant repository | Where to fetch `slick-socket` from when neither a package nor a tree is found |
