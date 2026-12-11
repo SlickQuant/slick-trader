@@ -1,0 +1,9 @@
+<map id="slick::trader::ScriptStrategy" name="slick::trader::ScriptStrategy">
+<area shape="rect" id="Node000001" title=" " alt="" coords="107,938,299,1457"/>
+<area shape="rect" id="Node000002" href="$classslick_1_1trader_1_1StrategyBase.html" title=" " alt="" coords="5,349,188,890"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,902,158,939,153,938,149,908"/>
+<area shape="rect" id="Node000003" href="$classslick_1_1trader_1_1IStrategy.html" title=" " alt="" coords="19,5,174,301"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="97,313,99,349,94,349,97,319"/>
+<area shape="rect" id="Node000004" href="$classslick_1_1trader_1_1IPolledStrategy.html" title=" " alt="" coords="213,561,407,678"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="298,690,254,939,249,938,296,695"/>
+</map>

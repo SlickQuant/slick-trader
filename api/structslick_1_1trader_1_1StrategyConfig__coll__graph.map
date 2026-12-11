@@ -1,14 +1,14 @@
 <map id="slick::trader::StrategyConfig" name="slick::trader::StrategyConfig">
-<area shape="rect" id="Node000001" title=" " alt="" coords="398,766,590,883"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="398,811,590,928"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="486,187,561,260"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="533,257,542,303,557,427,568,525,569,572,565,622,557,678,542,743,539,753,535,749,537,742,552,677,560,621,563,572,562,525,552,428,537,304,531,262"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="533,257,542,303,559,440,570,547,571,599,568,654,558,716,542,788,539,797,535,793,537,786,553,715,563,653,566,599,565,548,553,440,537,304,531,262"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="163,375,382,481"/>
 <area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="510,257,487,314,461,352,432,375,400,392,396,388,429,370,457,349,482,311,507,262"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="460,5,587,95"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="524,107,526,188,521,187,522,112"/>
-<area shape="rect" id="Node000004" href="$structslick_1_1trader_1_1RiskLimits.html" title=" " alt="" coords="319,554,504,693"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="435,691,455,741,459,752,454,750,450,743,432,696"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="310,478,355,540,350,540,309,484"/>
+<area shape="rect" id="Node000004" href="$structslick_1_1trader_1_1RiskLimits.html" title=" " alt="" coords="319,599,504,738"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="435,736,455,786,459,797,454,795,450,788,432,740"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="303,478,366,584,360,584,302,483"/>
 <area shape="rect" id="Node000006" href="$structslick_1_1trader_1_1InstrumentRiskLimits.html" title=" " alt="" coords="5,168,172,279"/>
 <area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="105,277,125,315,148,349,162,363,157,365,144,352,120,318,105,282"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="196,179,336,268"/>

@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 1208;
+var viewWidth = 1520;
 var viewHeight = 585;
 var sectionId = 'dynsection-1';
 </script>
@@ -122,19 +122,19 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node24 -->
-<g id="Node000024" class="node">
-<title>Node24</title>
-<g id="a_Node000024"><a xlink:href="mapped__file_8cpp.html" target="_top" xlink:title=" ">
+<!-- Node27 -->
+<g id="Node000027" class="node">
+<title>Node27</title>
+<g id="a_Node000027"><a xlink:href="mapped__file_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="755.75,-500.88 635.5,-500.88 635.5,-480.12 755.75,-480.12 755.75,-500.88"/>
 <text xml:space="preserve" text-anchor="middle" x="695.62" y="-487.38" font-family="Helvetica,sans-Serif" font-size="10.00">utils/mapped_file.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node24 -->
-<g id="edge37_Node000001_Node000024" class="edge">
-<title>Node1&#45;&gt;Node24</title>
-<g id="a_edge37_Node000001_Node000024"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node27 -->
+<g id="edge40_Node000001_Node000027" class="edge">
+<title>Node1&#45;&gt;Node27</title>
+<g id="a_edge40_Node000001_Node000027"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M532.87,-540.55C574.96,-527.86 629.18,-511.52 663.19,-501.28"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="531.91,-537.18 523.34,-543.41 533.93,-543.88 531.91,-537.18"/>
 </a>
@@ -275,17 +275,17 @@ var sectionId = 'dynsection-1';
 <g id="Node000013" class="node">
 <title>Node13</title>
 <g id="a_Node000013"><a xlink:href="trading__engine_8hpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="740.12,-90.25 607.12,-90.25 607.12,-56.75 740.12,-56.75 740.12,-90.25"/>
-<text xml:space="preserve" text-anchor="start" x="615.12" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/core/trading</text>
-<text xml:space="preserve" text-anchor="middle" x="673.62" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">_engine.hpp</text>
+<polygon fill="white" stroke="#666666" points="730.12,-90.25 597.12,-90.25 597.12,-56.75 730.12,-56.75 730.12,-90.25"/>
+<text xml:space="preserve" text-anchor="start" x="605.12" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/core/trading</text>
+<text xml:space="preserve" text-anchor="middle" x="663.62" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">_engine.hpp</text>
 </a>
 </g>
 </g>
 <!-- Node9&#45;&gt;Node13 -->
-<g id="edge34_Node000009_Node000013" class="edge">
+<g id="edge37_Node000009_Node000013" class="edge">
 <title>Node9&#45;&gt;Node13</title>
-<g id="a_edge34_Node000009_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M499.04,-397.94C486.69,-390.07 474.35,-380.14 465.62,-368.25 442.35,-336.51 441.62,-322.36 441.62,-283 441.62,-283 441.62,-283 441.62,-211.5 441.62,-172.14 437.37,-153.65 465.62,-126.25 485.69,-106.79 553.85,-92.34 606.74,-83.73"/>
+<g id="a_edge37_Node000009_Node000013"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M499.04,-397.94C486.69,-390.07 474.35,-380.14 465.62,-368.25 442.35,-336.51 441.62,-322.36 441.62,-283 441.62,-283 441.62,-283 441.62,-211.5 441.62,-172.14 437.53,-153.82 465.62,-126.25 500.11,-92.4 553.84,-79.91 596.63,-75.64"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="497.19,-400.91 507.57,-403.03 500.78,-394.9 497.19,-400.91"/>
 </a>
 </g>
@@ -294,18 +294,18 @@ var sectionId = 'dynsection-1';
 <g id="Node000016" class="node">
 <title>Node16</title>
 <g id="a_Node000016"><a xlink:href="strategy__base_8hpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="921.12,-298.75 806.12,-298.75 806.12,-265.25 921.12,-265.25 921.12,-298.75"/>
-<text xml:space="preserve" text-anchor="start" x="814.12" y="-285.25" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/strategy</text>
-<text xml:space="preserve" text-anchor="middle" x="863.62" y="-272.5" font-family="Helvetica,sans-Serif" font-size="10.00">/strategy_base.hpp</text>
+<polygon fill="white" stroke="#666666" points="1131.12,-298.75 1016.12,-298.75 1016.12,-265.25 1131.12,-265.25 1131.12,-298.75"/>
+<text xml:space="preserve" text-anchor="start" x="1024.12" y="-285.25" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/strategy</text>
+<text xml:space="preserve" text-anchor="middle" x="1073.62" y="-272.5" font-family="Helvetica,sans-Serif" font-size="10.00">/strategy_base.hpp</text>
 </a>
 </g>
 </g>
 <!-- Node9&#45;&gt;Node16 -->
-<g id="edge35_Node000009_Node000016" class="edge">
+<g id="edge38_Node000009_Node000016" class="edge">
 <title>Node9&#45;&gt;Node16</title>
-<g id="a_edge35_Node000009_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M625.08,-403.98C687.24,-395.97 810.31,-400.59 844.62,-368.25 863.49,-350.47 865.63,-318.4 864.97,-299.07"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="624.71,-400.49 615.35,-405.47 625.77,-407.41 624.71,-400.49"/>
+<g id="a_edge38_Node000009_Node000016"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M618.07,-400.98C724.36,-373.45 918.92,-323.07 1015.73,-297.99"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="617.39,-397.54 608.59,-403.43 619.15,-404.32 617.39,-397.54"/>
 </a>
 </g>
 </g>
@@ -313,36 +313,36 @@ var sectionId = 'dynsection-1';
 <g id="Node000019" class="node">
 <title>Node19</title>
 <g id="a_Node000019"><a xlink:href="web__server_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="873.12,-83.88 758.12,-83.88 758.12,-63.12 873.12,-63.12 873.12,-83.88"/>
-<text xml:space="preserve" text-anchor="middle" x="815.62" y="-70.38" font-family="Helvetica,sans-Serif" font-size="10.00">web/web_server.cpp</text>
+<polygon fill="white" stroke="#666666" points="1175.12,-83.88 1060.12,-83.88 1060.12,-63.12 1175.12,-63.12 1175.12,-83.88"/>
+<text xml:space="preserve" text-anchor="middle" x="1117.62" y="-70.38" font-family="Helvetica,sans-Serif" font-size="10.00">web/web_server.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node9&#45;&gt;Node19 -->
-<g id="edge36_Node000009_Node000019" class="edge">
+<g id="edge39_Node000009_Node000019" class="edge">
 <title>Node9&#45;&gt;Node19</title>
-<g id="a_edge36_Node000009_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M524.49,-395.01C505.4,-368.75 479.62,-325.44 479.62,-283 479.62,-283 479.62,-283 479.62,-211.5 479.62,-179.02 697.72,-109.95 782.49,-84.33"/>
+<g id="a_edge39_Node000009_Node000019"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M524.49,-395.01C505.4,-368.75 479.62,-325.44 479.62,-283 479.62,-283 479.62,-283 479.62,-211.5 479.62,-93.4 902.83,-76.8 1059.88,-74.7"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="521.44,-396.78 530.25,-402.67 527.03,-392.58 521.44,-396.78"/>
 </a>
 </g>
 </g>
-<!-- Node21 -->
-<g id="Node000021" class="node">
-<title>Node21</title>
-<g id="a_Node000021"><a xlink:href="risk__manager_8hpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="835.88,-368.25 719.38,-368.25 719.38,-334.75 835.88,-334.75 835.88,-368.25"/>
-<text xml:space="preserve" text-anchor="start" x="727.38" y="-354.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/core/risk</text>
-<text xml:space="preserve" text-anchor="middle" x="777.62" y="-342" font-family="Helvetica,sans-Serif" font-size="10.00">_manager.hpp</text>
+<!-- Node24 -->
+<g id="Node000024" class="node">
+<title>Node24</title>
+<g id="a_Node000024"><a xlink:href="risk__manager_8hpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1200.88,-368.25 1084.38,-368.25 1084.38,-334.75 1200.88,-334.75 1200.88,-368.25"/>
+<text xml:space="preserve" text-anchor="start" x="1092.38" y="-354.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/core/risk</text>
+<text xml:space="preserve" text-anchor="middle" x="1142.62" y="-342" font-family="Helvetica,sans-Serif" font-size="10.00">_manager.hpp</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node21 -->
-<g id="edge27_Node000009_Node000021" class="edge">
-<title>Node9&#45;&gt;Node21</title>
-<g id="a_edge27_Node000009_Node000021"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M611.05,-400.76C646.08,-390.61 688.57,-378.3 721.87,-368.65"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="610.52,-397.27 601.89,-403.41 612.47,-403.99 610.52,-397.27"/>
+<!-- Node9&#45;&gt;Node24 -->
+<g id="edge30_Node000009_Node000024" class="edge">
+<title>Node9&#45;&gt;Node24</title>
+<g id="a_edge30_Node000009_Node000024"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M625.12,-403.8C797.06,-378.28 989.61,-362.98 1084.17,-356.34"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="624.69,-400.33 615.32,-405.27 625.73,-407.25 624.69,-400.33"/>
 </a>
 </g>
 </g>
@@ -368,7 +368,7 @@ var sectionId = 'dynsection-1';
 <g id="edge12_Node000011_Node000013" class="edge">
 <title>Node11&#45;&gt;Node13</title>
 <g id="a_edge12_Node000011_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M564.49,-328.45C553.37,-320.69 542.87,-310.83 536.62,-298.75 529.79,-285.52 532.06,-279.42 536.62,-265.25 560.61,-190.73 625.68,-120.69 656.72,-90.33"/>
+<path fill="none" stroke="#63b8ff" d="M564.49,-328.45C553.37,-320.69 542.87,-310.83 536.62,-298.75 529.79,-285.52 532.31,-279.5 536.62,-265.25 558.74,-192.13 619.12,-121.4 647.93,-90.6"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="562.32,-331.21 572.63,-333.65 566.09,-325.32 562.32,-331.21"/>
 </a>
 </g>
@@ -377,17 +377,17 @@ var sectionId = 'dynsection-1';
 <g id="edge15_Node000011_Node000016" class="edge">
 <title>Node11&#45;&gt;Node16</title>
 <g id="a_edge15_Node000011_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M677.64,-332.43C717.7,-321.78 767.82,-308.46 805.93,-298.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="676.86,-329.01 668.09,-334.96 678.65,-335.78 676.86,-329.01"/>
+<path fill="none" stroke="#63b8ff" d="M677.87,-340.57C769.34,-327.26 930.13,-303.88 1015.9,-291.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="677.41,-337.1 668.02,-342.01 678.42,-344.03 677.41,-337.1"/>
 </a>
 </g>
 </g>
 <!-- Node11&#45;&gt;Node19 -->
-<g id="edge26_Node000011_Node000019" class="edge">
+<g id="edge29_Node000011_Node000019" class="edge">
 <title>Node11&#45;&gt;Node19</title>
-<g id="a_edge26_Node000011_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M647.58,-328.04C659.65,-319.79 672.49,-309.75 682.62,-298.75 748.89,-226.86 798.02,-116.64 811.75,-83.95"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="645.83,-325.01 639.4,-333.43 649.67,-330.86 645.83,-325.01"/>
+<g id="a_edge29_Node000011_Node000019"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M651.88,-328.28C663.38,-320.37 674.81,-310.46 682.62,-298.75 726.24,-233.36 663.54,-179.2 721.62,-126.25 769.98,-82.17 962.3,-74.96 1060.01,-74.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="650.07,-325.28 643.54,-333.63 653.85,-331.17 650.07,-325.28"/>
 </a>
 </g>
 </g>
@@ -395,8 +395,8 @@ var sectionId = 'dynsection-1';
 <g id="Node000014" class="node">
 <title>Node14</title>
 <g id="a_Node000014"><a xlink:href="trading__engine_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1055.12,-20.75 922.12,-20.75 922.12,0 1055.12,0 1055.12,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="988.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">core/trading_engine.cpp</text>
+<polygon fill="white" stroke="#666666" points="1199.12,-20.75 1066.12,-20.75 1066.12,0 1199.12,0 1199.12,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1132.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">core/trading_engine.cpp</text>
 </a>
 </g>
 </g>
@@ -404,8 +404,8 @@ var sectionId = 'dynsection-1';
 <g id="edge13_Node000013_Node000014" class="edge">
 <title>Node13&#45;&gt;Node14</title>
 <g id="a_edge13_Node000013_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M751.47,-56.4C820.82,-42.69 889.41,-29.78 935.42,-21.21"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="750.95,-52.94 741.82,-58.31 752.31,-59.8 750.95,-52.94"/>
+<path fill="none" stroke="#63b8ff" d="M741.63,-62.33C832.24,-50.52 980.22,-31.24 1065.78,-20.09"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="741.29,-58.85 731.82,-63.61 742.19,-65.79 741.29,-58.85"/>
 </a>
 </g>
 </g>
@@ -413,8 +413,8 @@ var sectionId = 'dynsection-1';
 <g id="Node000015" class="node">
 <title>Node15</title>
 <g id="a_Node000015"><a xlink:href="main_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="704.12,-20.75 643.12,-20.75 643.12,0 704.12,0 704.12,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="673.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">main.cpp</text>
+<polygon fill="white" stroke="#666666" points="694.12,-20.75 633.12,-20.75 633.12,0 694.12,0 694.12,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="663.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">main.cpp</text>
 </a>
 </g>
 </g>
@@ -422,8 +422,8 @@ var sectionId = 'dynsection-1';
 <g id="edge14_Node000013_Node000015" class="edge">
 <title>Node13&#45;&gt;Node15</title>
 <g id="a_edge14_Node000013_Node000015"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M673.62,-44.94C673.62,-36.46 673.62,-27.67 673.62,-21.22"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="670.13,-44.93 673.63,-54.93 677.13,-44.93 670.13,-44.93"/>
+<path fill="none" stroke="#63b8ff" d="M663.62,-44.94C663.62,-36.46 663.62,-27.67 663.62,-21.22"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="660.13,-44.93 663.63,-54.93 667.13,-44.93 660.13,-44.93"/>
 </a>
 </g>
 </g>
@@ -431,8 +431,8 @@ var sectionId = 'dynsection-1';
 <g id="edge16_Node000016_Node000014" class="edge">
 <title>Node16&#45;&gt;Node14</title>
 <g id="a_edge16_Node000016_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M932.29,-265.38C999.85,-256.55 1137.36,-267.88 1170.62,-229.25 1204.93,-189.42 1225.58,-153.35 1132.62,-56.75 1112.45,-35.79 1082.7,-24.47 1055.47,-18.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="932.12,-261.86 922.8,-266.89 933.22,-268.77 932.12,-261.86"/>
+<path fill="none" stroke="#63b8ff" d="M1142.56,-265.39C1233.24,-255.16 1431.94,-283.36 1480.62,-229.25 1533.73,-170.22 1528.12,-147.39 1392.62,-56.75 1361.78,-36.11 1265.85,-23.42 1199.57,-16.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1142.19,-261.9 1132.77,-266.75 1143.16,-268.84 1142.19,-261.9"/>
 </a>
 </g>
 </g>
@@ -440,9 +440,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000017" class="node">
 <title>Node17</title>
 <g id="a_Node000017"><a xlink:href="strategy__manager_8hpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="983.12,-159.75 844.12,-159.75 844.12,-126.25 983.12,-126.25 983.12,-159.75"/>
-<text xml:space="preserve" text-anchor="start" x="852.12" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/core/strategy</text>
-<text xml:space="preserve" text-anchor="middle" x="913.62" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">_manager.hpp</text>
+<polygon fill="white" stroke="#666666" points="1243.12,-159.75 1104.12,-159.75 1104.12,-126.25 1243.12,-126.25 1243.12,-159.75"/>
+<text xml:space="preserve" text-anchor="start" x="1112.12" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/core/strategy</text>
+<text xml:space="preserve" text-anchor="middle" x="1173.62" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">_manager.hpp</text>
 </a>
 </g>
 </g>
@@ -450,17 +450,17 @@ var sectionId = 'dynsection-1';
 <g id="edge17_Node000016_Node000017" class="edge">
 <title>Node16&#45;&gt;Node17</title>
 <g id="a_edge17_Node000016_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M863.62,-253.51C864.47,-236.35 867.15,-214.1 874.62,-195.75 880.06,-182.42 889.81,-169.48 898.2,-159.87"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="860.12,-253.37 863.33,-263.47 867.12,-253.58 860.12,-253.37"/>
+<path fill="none" stroke="#63b8ff" d="M1091.98,-255.86C1112.42,-227.85 1144.84,-183.44 1162.03,-159.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1089.25,-253.65 1086.18,-263.79 1094.91,-257.78 1089.25,-253.65"/>
 </a>
 </g>
 </g>
 <!-- Node16&#45;&gt;Node19 -->
-<g id="edge25_Node000016_Node000019" class="edge">
+<g id="edge28_Node000016_Node000019" class="edge">
 <title>Node16&#45;&gt;Node19</title>
-<g id="a_edge25_Node000016_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M857.29,-253.73C846.43,-207.03 824.78,-113.88 817.83,-83.98"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="853.84,-254.37 859.52,-263.32 860.66,-252.79 853.84,-254.37"/>
+<g id="a_edge28_Node000016_Node000019"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1075.35,-253.64C1077.82,-222.37 1083.48,-169.87 1095.62,-126.25 1099.87,-111.01 1107.55,-94.34 1112.62,-84.15"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1071.88,-253.16 1074.64,-263.39 1078.86,-253.67 1071.88,-253.16"/>
 </a>
 </g>
 </g>
@@ -468,9 +468,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000020" class="node">
 <title>Node20</title>
 <g id="a_Node000020"><a xlink:href="manual__strategy_8hpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1004.12,-229.25 883.12,-229.25 883.12,-195.75 1004.12,-195.75 1004.12,-229.25"/>
-<text xml:space="preserve" text-anchor="start" x="891.12" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/strategy</text>
-<text xml:space="preserve" text-anchor="middle" x="943.62" y="-203" font-family="Helvetica,sans-Serif" font-size="10.00">/manual_strategy.hpp</text>
+<polygon fill="white" stroke="#666666" points="1273.12,-229.25 1152.12,-229.25 1152.12,-195.75 1273.12,-195.75 1273.12,-229.25"/>
+<text xml:space="preserve" text-anchor="start" x="1160.12" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/strategy</text>
+<text xml:space="preserve" text-anchor="middle" x="1212.62" y="-203" font-family="Helvetica,sans-Serif" font-size="10.00">/manual_strategy.hpp</text>
 </a>
 </g>
 </g>
@@ -478,8 +478,27 @@ var sectionId = 'dynsection-1';
 <g id="edge21_Node000016_Node000020" class="edge">
 <title>Node16&#45;&gt;Node20</title>
 <g id="a_edge21_Node000016_Node000020"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M891.37,-257.59C902.32,-248.35 914.61,-237.98 924.52,-229.62"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="889.13,-254.9 883.74,-264.03 893.64,-260.25 889.13,-254.9"/>
+<path fill="none" stroke="#63b8ff" d="M1117.12,-259.88C1137.3,-250.08 1160.91,-238.61 1179.6,-229.54"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1115.75,-256.65 1108.28,-264.17 1118.8,-262.95 1115.75,-256.65"/>
+</a>
+</g>
+</g>
+<!-- Node21 -->
+<g id="Node000021" class="node">
+<title>Node21</title>
+<g id="a_Node000021"><a xlink:href="script__strategy_8hpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1044.25,-229.25 903,-229.25 903,-195.75 1044.25,-195.75 1044.25,-229.25"/>
+<text xml:space="preserve" text-anchor="start" x="911" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/strategy</text>
+<text xml:space="preserve" text-anchor="middle" x="973.62" y="-203" font-family="Helvetica,sans-Serif" font-size="10.00">/script/script_strategy.hpp</text>
+</a>
+</g>
+</g>
+<!-- Node16&#45;&gt;Node21 -->
+<g id="edge25_Node000016_Node000021" class="edge">
+<title>Node16&#45;&gt;Node21</title>
+<g id="a_edge25_Node000016_Node000021"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1040.32,-258.52C1026.26,-249.03 1010.21,-238.2 997.38,-229.54"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1038.17,-261.29 1048.42,-263.99 1042.09,-255.49 1038.17,-261.29"/>
 </a>
 </g>
 </g>
@@ -487,8 +506,8 @@ var sectionId = 'dynsection-1';
 <g id="edge19_Node000017_Node000013" class="edge">
 <title>Node17&#45;&gt;Node13</title>
 <g id="a_edge19_Node000017_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M845.21,-122.76C809.12,-112.61 765.36,-100.3 731.06,-90.65"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="844.11,-126.08 854.68,-125.42 846,-119.35 844.11,-126.08"/>
+<path fill="none" stroke="#63b8ff" d="M1092.33,-131.03C1080.36,-129.42 1068.17,-127.79 1056.62,-126.25 942.02,-110.99 808.58,-93.47 730.39,-83.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1091.84,-134.49 1102.22,-132.35 1092.77,-127.55 1091.84,-134.49"/>
 </a>
 </g>
 </g>
@@ -496,8 +515,8 @@ var sectionId = 'dynsection-1';
 <g id="Node000018" class="node">
 <title>Node18</title>
 <g id="a_Node000018"><a xlink:href="strategy__manager_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1124,-83.88 975.25,-83.88 975.25,-63.12 1124,-63.12 1124,-83.88"/>
-<text xml:space="preserve" text-anchor="middle" x="1049.62" y="-70.38" font-family="Helvetica,sans-Serif" font-size="10.00">core/strategy_manager.cpp</text>
+<polygon fill="white" stroke="#666666" points="1384,-83.88 1235.25,-83.88 1235.25,-63.12 1384,-63.12 1384,-83.88"/>
+<text xml:space="preserve" text-anchor="middle" x="1309.62" y="-70.38" font-family="Helvetica,sans-Serif" font-size="10.00">core/strategy_manager.cpp</text>
 </a>
 </g>
 </g>
@@ -505,8 +524,8 @@ var sectionId = 'dynsection-1';
 <g id="edge18_Node000017_Node000018" class="edge">
 <title>Node17&#45;&gt;Node18</title>
 <g id="a_edge18_Node000017_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M956.39,-120.77C981.01,-108.56 1010.77,-93.78 1029.94,-84.27"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="954.96,-117.58 947.56,-125.16 958.07,-123.85 954.96,-117.58"/>
+<path fill="none" stroke="#63b8ff" d="M1216.39,-120.77C1241.01,-108.56 1270.77,-93.78 1289.94,-84.27"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1214.96,-117.58 1207.56,-125.16 1218.07,-123.85 1214.96,-117.58"/>
 </a>
 </g>
 </g>
@@ -514,8 +533,8 @@ var sectionId = 'dynsection-1';
 <g id="edge20_Node000017_Node000019" class="edge">
 <title>Node17&#45;&gt;Node19</title>
 <g id="a_edge20_Node000017_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M881.14,-119.62C863.77,-107.66 843.27,-93.54 829.88,-84.32"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="878.93,-122.35 889.15,-125.14 882.9,-116.59 878.93,-122.35"/>
+<path fill="none" stroke="#63b8ff" d="M1153.11,-117.27C1143.64,-105.85 1132.93,-92.94 1125.77,-84.32"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1150.31,-119.38 1159.39,-124.84 1155.7,-114.91 1150.31,-119.38"/>
 </a>
 </g>
 </g>
@@ -523,8 +542,8 @@ var sectionId = 'dynsection-1';
 <g id="edge23_Node000020_Node000017" class="edge">
 <title>Node20&#45;&gt;Node17</title>
 <g id="a_edge23_Node000020_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M931.94,-185.21C928.14,-176.66 924.04,-167.43 920.68,-159.88"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="928.64,-186.4 935.9,-194.12 935.04,-183.56 928.64,-186.4"/>
+<path fill="none" stroke="#63b8ff" d="M1197.76,-185.78C1192.73,-177.07 1187.26,-167.6 1182.8,-159.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1194.59,-187.29 1202.63,-194.19 1200.65,-183.78 1194.59,-187.29"/>
 </a>
 </g>
 </g>
@@ -532,8 +551,8 @@ var sectionId = 'dynsection-1';
 <g id="edge22_Node000020_Node000018" class="edge">
 <title>Node20&#45;&gt;Node18</title>
 <g id="a_edge22_Node000020_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M990.9,-189.77C1003.73,-181.9 1016.56,-171.9 1025.62,-159.75 1043.01,-136.46 1047.8,-101.09 1049.13,-84.18"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="989.39,-186.6 982.46,-194.61 992.88,-192.67 989.39,-186.6"/>
+<path fill="none" stroke="#63b8ff" d="M1243.03,-187.89C1252.34,-179.67 1262.1,-169.93 1269.62,-159.75 1287.89,-135.03 1300.9,-100.64 1306.52,-84.12"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1240.84,-185.15 1235.48,-194.29 1245.37,-190.49 1240.84,-185.15"/>
 </a>
 </g>
 </g>
@@ -541,81 +560,117 @@ var sectionId = 'dynsection-1';
 <g id="edge24_Node000020_Node000019" class="edge">
 <title>Node20&#45;&gt;Node19</title>
 <g id="a_edge24_Node000020_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M972.36,-187.78C990.24,-170.12 1007.27,-145.8 992.62,-126.25 978.13,-106.91 919.15,-92.38 873.21,-83.71"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="970.24,-184.98 965.31,-194.35 975.01,-190.1 970.24,-184.98"/>
-</a>
-</g>
-</g>
-<!-- Node21&#45;&gt;Node13 -->
-<g id="edge31_Node000021_Node000013" class="edge">
-<title>Node21&#45;&gt;Node13</title>
-<g id="a_edge31_Node000021_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M767.59,-323.87C746.25,-267.24 696.9,-136.27 679.68,-90.58"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="764.25,-324.93 771.05,-333.05 770.8,-322.46 764.25,-324.93"/>
-</a>
-</g>
-</g>
-<!-- Node21&#45;&gt;Node16 -->
-<g id="edge32_Node000021_Node000016" class="edge">
-<title>Node21&#45;&gt;Node16</title>
-<g id="a_edge32_Node000021_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M806.75,-327.64C818.69,-318.27 832.22,-307.65 843.09,-299.12"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="804.9,-324.64 799.2,-333.57 809.22,-330.15 804.9,-324.64"/>
-</a>
-</g>
-</g>
-<!-- Node21&#45;&gt;Node19 -->
-<g id="edge33_Node000021_Node000019" class="edge">
-<title>Node21&#45;&gt;Node19</title>
-<g id="a_edge33_Node000021_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M781.37,-323.32C789.6,-263.51 808.98,-122.75 814.27,-84.34"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="777.94,-322.58 780.04,-332.97 784.87,-323.54 777.94,-322.58"/>
+<path fill="none" stroke="#63b8ff" d="M1237.25,-187.14C1252.07,-169.45 1265.76,-145.35 1252.62,-126.25 1235.27,-101.02 1203.8,-88.08 1175.61,-81.45"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1235.05,-184.35 1231,-194.14 1240.27,-189.01 1235.05,-184.35"/>
 </a>
 </g>
 </g>
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="risk__manager_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1065.75,-292.38 939.5,-292.38 939.5,-271.62 1065.75,-271.62 1065.75,-292.38"/>
-<text xml:space="preserve" text-anchor="middle" x="1002.62" y="-278.88" font-family="Helvetica,sans-Serif" font-size="10.00">core/risk_manager.cpp</text>
+<g id="a_Node000022"><a xlink:href="python__exports_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1048,-153.38 899.25,-153.38 899.25,-132.62 1048,-132.62 1048,-153.38"/>
+<text xml:space="preserve" text-anchor="middle" x="973.62" y="-139.88" font-family="Helvetica,sans-Serif" font-size="10.00">python/python_exports.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node21&#45;&gt;Node22 -->
-<g id="edge28_Node000021_Node000022" class="edge">
+<g id="edge26_Node000021_Node000022" class="edge">
 <title>Node21&#45;&gt;Node22</title>
-<g id="a_edge28_Node000021_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M842.41,-331.07C884.06,-318.57 936.43,-302.86 969.73,-292.87"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="841.54,-327.67 832.97,-333.9 843.55,-334.38 841.54,-327.67"/>
+<g id="a_edge26_Node000021_Node000022"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M973.62,-184.03C973.62,-173.33 973.62,-161.76 973.62,-153.82"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="970.13,-183.99 973.63,-193.99 977.13,-183.99 970.13,-183.99"/>
 </a>
 </g>
 </g>
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="strategy__config_8hpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1161.12,-229.25 1022.12,-229.25 1022.12,-195.75 1161.12,-195.75 1161.12,-229.25"/>
-<text xml:space="preserve" text-anchor="start" x="1030.12" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/core/strategy</text>
-<text xml:space="preserve" text-anchor="middle" x="1091.62" y="-203" font-family="Helvetica,sans-Serif" font-size="10.00">_config.hpp</text>
+<g id="a_Node000023"><a xlink:href="script__strategy_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="881.12,-153.38 730.12,-153.38 730.12,-132.62 881.12,-132.62 881.12,-153.38"/>
+<text xml:space="preserve" text-anchor="middle" x="805.62" y="-139.88" font-family="Helvetica,sans-Serif" font-size="10.00">strategy/script_strategy.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node21&#45;&gt;Node23 -->
-<g id="edge29_Node000021_Node000023" class="edge">
+<g id="edge27_Node000021_Node000023" class="edge">
 <title>Node21&#45;&gt;Node23</title>
-<g id="a_edge29_Node000021_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M847.31,-347.27C924.77,-342.18 1043.12,-329.5 1074.62,-298.75 1093.09,-280.73 1094.47,-248.74 1093.36,-229.49"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="847.47,-343.75 837.71,-347.87 847.91,-350.73 847.47,-343.75"/>
+<g id="a_edge27_Node000021_Node000023"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M922.82,-191.09C892.03,-178.72 854.15,-163.5 829.94,-153.77"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="921.4,-194.29 931.98,-194.77 924.01,-187.79 921.4,-194.29"/>
 </a>
 </g>
 </g>
-<!-- Node23&#45;&gt;Node18 -->
-<g id="edge30_Node000023_Node000018" class="edge">
-<title>Node23&#45;&gt;Node18</title>
-<g id="a_edge30_Node000023_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1083.41,-184.69C1073.96,-153.88 1058.95,-104.91 1052.61,-84.23"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1080,-185.53 1086.28,-194.07 1086.7,-183.48 1080,-185.53"/>
+<!-- Node24&#45;&gt;Node13 -->
+<g id="edge34_Node000024_Node000013" class="edge">
+<title>Node24&#45;&gt;Node13</title>
+<g id="a_edge34_Node000024_Node000013"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1073.21,-332.43C983.77,-306.37 827.24,-251.06 721.62,-159.75 698.74,-139.96 680.79,-109.15 671.24,-90.49"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1072.01,-335.73 1082.59,-335.12 1073.94,-329 1072.01,-335.73"/>
+</a>
+</g>
+</g>
+<!-- Node24&#45;&gt;Node16 -->
+<g id="edge35_Node000024_Node000016" class="edge">
+<title>Node24&#45;&gt;Node16</title>
+<g id="a_edge35_Node000024_Node000016"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1118.06,-326.47C1108.7,-317.31 1098.26,-307.1 1089.86,-298.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1115.6,-328.95 1125.19,-333.45 1120.49,-323.95 1115.6,-328.95"/>
+</a>
+</g>
+</g>
+<!-- Node24&#45;&gt;Node19 -->
+<g id="edge36_Node000024_Node000019" class="edge">
+<title>Node24&#45;&gt;Node19</title>
+<g id="a_edge36_Node000024_Node000019"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1212.46,-342.25C1239.6,-335.24 1268.1,-322.37 1284.62,-298.75 1288.13,-293.75 1286.8,-234.66 1282.62,-195.75 1279.27,-164.5 1290.2,-150 1269.62,-126.25 1246.08,-99.07 1207.67,-86.14 1175.35,-80"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1211.77,-338.82 1202.82,-344.48 1213.35,-345.63 1211.77,-338.82"/>
+</a>
+</g>
+</g>
+<!-- Node25 -->
+<g id="Node000025" class="node">
+<title>Node25</title>
+<g id="a_Node000025"><a xlink:href="risk__manager_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1275.75,-292.38 1149.5,-292.38 1149.5,-271.62 1275.75,-271.62 1275.75,-292.38"/>
+<text xml:space="preserve" text-anchor="middle" x="1212.62" y="-278.88" font-family="Helvetica,sans-Serif" font-size="10.00">core/risk_manager.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node24&#45;&gt;Node25 -->
+<g id="edge31_Node000024_Node000025" class="edge">
+<title>Node24&#45;&gt;Node25</title>
+<g id="a_edge31_Node000024_Node000025"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1167.22,-326.79C1179.31,-315.12 1193.23,-301.7 1202.44,-292.82"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1165.07,-323.99 1160.3,-333.45 1169.93,-329.03 1165.07,-323.99"/>
+</a>
+</g>
+</g>
+<!-- Node26 -->
+<g id="Node000026" class="node">
+<title>Node26</title>
+<g id="a_Node000026"><a xlink:href="strategy__config_8hpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1471.12,-229.25 1332.12,-229.25 1332.12,-195.75 1471.12,-195.75 1471.12,-229.25"/>
+<text xml:space="preserve" text-anchor="start" x="1340.12" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick&#45;trader/core/strategy</text>
+<text xml:space="preserve" text-anchor="middle" x="1401.62" y="-203" font-family="Helvetica,sans-Serif" font-size="10.00">_config.hpp</text>
+</a>
+</g>
+</g>
+<!-- Node24&#45;&gt;Node26 -->
+<g id="edge32_Node000024_Node000026" class="edge">
+<title>Node24&#45;&gt;Node26</title>
+<g id="a_edge32_Node000024_Node000026"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1212.28,-338.39C1245.78,-330.5 1285.52,-318 1317.62,-298.75 1347.92,-280.58 1375.02,-248.95 1389.81,-229.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1211.65,-334.94 1202.66,-340.56 1213.19,-341.77 1211.65,-334.94"/>
+</a>
+</g>
+</g>
+<!-- Node26&#45;&gt;Node18 -->
+<g id="edge33_Node000026_Node000018" class="edge">
+<title>Node26&#45;&gt;Node18</title>
+<g id="a_edge33_Node000026_Node000018"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1391.96,-184.92C1384.94,-167.41 1374.44,-144.46 1361.62,-126.25 1350.04,-109.79 1332.95,-93.94 1321.56,-84.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1388.64,-186.05 1395.52,-194.12 1395.17,-183.53 1388.64,-186.05"/>
 </a>
 </g>
 </g>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.12.0</span>
+   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.13.0</span>
    </div>
    <div id="projectbrief">Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard</div>
   </td>
@@ -123,8 +123,8 @@ $(function(){initNavTree('sim__control_8cpp_source.html','',''); });
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    prerelease = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; out.size(); ++i) {</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keyword">const</span> <span class="keywordtype">char</span>* <span class="keyword">const</span> end = text.data() + text.size();</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keyword">const</span> <span class="keyword">auto</span> [next, error] = std::from_chars(text.data(), end, out[i]);</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">if</span> (error != std::errc()) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keyword">const</span> <span class="keyword">auto</span> [next, <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>] = std::from_chars(text.data(), end, out[i]);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> != std::errc()) {</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        }</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        text.remove_prefix(<span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(next - text.data()));</div>
@@ -172,8 +172,8 @@ $(function(){initNavTree('sim__control_8cpp_source.html','',''); });
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    uint32_t whole = 0;</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    uint32_t tenth = 0;</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keyword">const</span> <span class="keywordtype">char</span>* <span class="keyword">const</span> end = percent.data() + percent.size();</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [next, error] = std::from_chars(percent.data(), end, whole);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">if</span> (error == std::errc() &amp;&amp; next != end &amp;&amp; *next == <span class="charliteral">&#39;.&#39;</span>) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [next, <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>] = std::from_chars(percent.data(), end, whole);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> == std::errc() &amp;&amp; next != end &amp;&amp; *next == <span class="charliteral">&#39;.&#39;</span>) {</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        std::from_chars(next + 1, end, tenth);</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">return</span> std::min(whole, 100u) * 10 + std::min(tenth, 9u);</div>
@@ -732,6 +732,7 @@ $(function(){initNavTree('sim__control_8cpp_source.html','',''); });
 <div class="ttc" id="anamespaceslick_1_1trader_html_abfd6b2657063e3724089810843567506ab9e14d9b2886bcff408b85aefa780419"><div class="ttname"><a href="namespaceslick_1_1trader.html#abfd6b2657063e3724089810843567506ab9e14d9b2886bcff408b85aefa780419">slick::trader::SimFeedState::FAILED</a></div><div class="ttdeci">@ FAILED</div><div class="ttdef"><b>Definition</b> <a href="sim__control_8hpp_source.html#l00060">sim_control.hpp:60</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1trader_html_abfd6b2657063e3724089810843567506af0be1f77b2d12fe3d6424fbf9eecc109"><div class="ttname"><a href="namespaceslick_1_1trader.html#abfd6b2657063e3724089810843567506af0be1f77b2d12fe3d6424fbf9eecc109">slick::trader::SimFeedState::SYNCING</a></div><div class="ttdeci">@ SYNCING</div><div class="ttdef"><b>Definition</b> <a href="sim__control_8hpp_source.html#l00060">sim_control.hpp:60</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1trader_html_abfd6b2657063e3724089810843567506af9f6955ebca09a484157c05f80acd65e"><div class="ttname"><a href="namespaceslick_1_1trader.html#abfd6b2657063e3724089810843567506af9f6955ebca09a484157c05f80acd65e">slick::trader::SimFeedState::LOADING</a></div><div class="ttdeci">@ LOADING</div><div class="ttdef"><b>Definition</b> <a href="sim__control_8hpp_source.html#l00060">sim_control.hpp:60</a></div></div>
+<div class="ttc" id="apython__exports_8cpp_html_a55f6cd4796f0b986a8af2cd6debb9809"><div class="ttname"><a href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a></div><div class="ttdeci">const char char * error</div><div class="ttdef"><b>Definition</b> <a href="python__exports_8cpp_source.html#l00027">python_exports.cpp:27</a></div></div>
 <div class="ttc" id="asim__control_8hpp_html"><div class="ttname"><a href="sim__control_8hpp.html">sim_control.hpp</a></div></div>
 <div class="ttc" id="astructslick_1_1trader_1_1SimControlConfig_html"><div class="ttname"><a href="structslick_1_1trader_1_1SimControlConfig.html">slick::trader::SimControlConfig</a></div><div class="ttdef"><b>Definition</b> <a href="environment_8hpp_source.html#l00056">environment.hpp:56</a></div></div>
 <div class="ttc" id="astructslick_1_1trader_1_1SimControlConfig_html_a642ee5e3d1dddaed3567953b479c4dfa"><div class="ttname"><a href="structslick_1_1trader_1_1SimControlConfig.html#a642ee5e3d1dddaed3567953b479c4dfa">slick::trader::SimControlConfig::addr</a></div><div class="ttdeci">std::string addr</div><div class="ttdef"><b>Definition</b> <a href="environment_8hpp_source.html#l00061">environment.hpp:61</a></div></div>

@@ -66,9 +66,16 @@ var hierarchy =
       [ "slick::trader::CoinbaseOrderConnector", "classslick_1_1trader_1_1CoinbaseOrderConnector.html", null ],
       [ "slick::trader::HyperliquidOrderConnector", "classslick_1_1trader_1_1HyperliquidOrderConnector.html", null ]
     ] ],
+    [ "slick::trader::IPolledStrategy", "classslick_1_1trader_1_1IPolledStrategy.html", [
+      [ "slick::trader::ScriptStrategy", "classslick_1_1trader_1_1ScriptStrategy.html", null ]
+    ] ],
+    [ "slick::trader::IScriptHost", "classslick_1_1trader_1_1IScriptHost.html", [
+      [ "slick::trader::python::ScriptHandle", "classslick_1_1trader_1_1python_1_1ScriptHandle.html", null ]
+    ] ],
     [ "slick::trader::IStrategy", "classslick_1_1trader_1_1IStrategy.html", [
       [ "slick::trader::StrategyBase", "classslick_1_1trader_1_1StrategyBase.html", [
-        [ "slick::trader::ManualStrategy", "classslick_1_1trader_1_1ManualStrategy.html", null ]
+        [ "slick::trader::ManualStrategy", "classslick_1_1trader_1_1ManualStrategy.html", null ],
+        [ "slick::trader::ScriptStrategy", "classslick_1_1trader_1_1ScriptStrategy.html", null ]
       ] ]
     ] ],
     [ "slick::trader::KillSwitchCount", "structslick_1_1trader_1_1KillSwitchCount.html", null ],
@@ -98,6 +105,15 @@ var hierarchy =
     [ "slick::trader::PositionTracker", "classslick_1_1trader_1_1PositionTracker.html", null ],
     [ "slick::trader::PriceLevel", "structslick_1_1trader_1_1PriceLevel.html", null ],
     [ "slick::trader::PriceScale", "classslick_1_1trader_1_1PriceScale.html", null ],
+    [ "slick::trader::python::PyBook", "structslick_1_1trader_1_1python_1_1PyBook.html", null ],
+    [ "slick::trader::python::PyInstrumentDefinition", "structslick_1_1trader_1_1python_1_1PyInstrumentDefinition.html", null ],
+    [ "slick::trader::python::PyInstrumentStatus", "structslick_1_1trader_1_1python_1_1PyInstrumentStatus.html", null ],
+    [ "slick::trader::python::PyOrder", "structslick_1_1trader_1_1python_1_1PyOrder.html", null ],
+    [ "slick::trader::python::PyOrderEvent", "structslick_1_1trader_1_1python_1_1PyOrderEvent.html", null ],
+    [ "slick::trader::python::PyPosition", "structslick_1_1trader_1_1python_1_1PyPosition.html", null ],
+    [ "slick::trader::python::PyQuote", "structslick_1_1trader_1_1python_1_1PyQuote.html", null ],
+    [ "slick::trader::python::PySubscription", "structslick_1_1trader_1_1python_1_1PySubscription.html", null ],
+    [ "slick::trader::python::PyTrade", "structslick_1_1trader_1_1python_1_1PyTrade.html", null ],
     [ "slick::trader::QueuePosition", "structslick_1_1trader_1_1QueuePosition.html", null ],
     [ "slick::trader::RateLimiter", "classslick_1_1trader_1_1RateLimiter.html", null ],
     [ "slick::trader::SimControl::ReplayAnswer", "structslick_1_1trader_1_1SimControl_1_1ReplayAnswer.html", null ],
@@ -106,6 +122,19 @@ var hierarchy =
     [ "slick::trader::WorkspaceStore::Result", "structslick_1_1trader_1_1WorkspaceStore_1_1Result.html", null ],
     [ "slick::trader::RiskLimits", "structslick_1_1trader_1_1RiskLimits.html", null ],
     [ "slick::trader::RiskManager", "classslick_1_1trader_1_1RiskManager.html", null ],
+    [ "slick::trader::python::ScriptApi", "classslick_1_1trader_1_1python_1_1ScriptApi.html", null ],
+    [ "slick::trader::ScriptBook", "structslick_1_1trader_1_1ScriptBook.html", null ],
+    [ "slick::trader::ScriptBridge", "classslick_1_1trader_1_1ScriptBridge.html", null ],
+    [ "slick::trader::ScriptCommand", "structslick_1_1trader_1_1ScriptCommand.html", null ],
+    [ "slick::trader::ScriptContext", "classslick_1_1trader_1_1ScriptContext.html", null ],
+    [ "slick::trader::ScriptFeed", "structslick_1_1trader_1_1ScriptFeed.html", null ],
+    [ "slick::trader::ScriptHandler", "classslick_1_1trader_1_1ScriptHandler.html", null ],
+    [ "slick::trader::ScriptLevel", "structslick_1_1trader_1_1ScriptLevel.html", null ],
+    [ "slick::trader::ScriptMsg", "structslick_1_1trader_1_1ScriptMsg.html", null ],
+    [ "slick::trader::ScriptOrder", "structslick_1_1trader_1_1ScriptOrder.html", null ],
+    [ "slick::trader::ScriptPosition", "structslick_1_1trader_1_1ScriptPosition.html", null ],
+    [ "slick::trader::ScriptQuote", "structslick_1_1trader_1_1ScriptQuote.html", null ],
+    [ "slick::trader::Sha256", "classslick_1_1trader_1_1Sha256.html", null ],
     [ "slick::trader::SharedTopOfBook", "structslick_1_1trader_1_1SharedTopOfBook.html", null ],
     [ "slick::trader::SharedTopOfBookStore", "classslick_1_1trader_1_1SharedTopOfBookStore.html", null ],
     [ "slick::trader::SimControl", "classslick_1_1trader_1_1SimControl.html", null ],
@@ -126,6 +155,7 @@ var hierarchy =
     [ "slick::trader::StringHash", "structslick_1_1trader_1_1StringHash.html", null ],
     [ "slick::trader::SubscriptionRequest", "structslick_1_1trader_1_1SubscriptionRequest.html", null ],
     [ "slick::trader::TradingEngine", "classslick_1_1trader_1_1TradingEngine.html", null ],
+    [ "slick::trader::TripleBuffer&lt; T &gt;", "classslick_1_1trader_1_1TripleBuffer.html", null ],
     [ "coinbase::UserThreadWebsocketCallbacks", null, [
       [ "slick::trader::CoinbaseOrderConnector", "classslick_1_1trader_1_1CoinbaseOrderConnector.html", null ]
     ] ],

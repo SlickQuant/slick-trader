@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.12.0</span>
+   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.13.0</span>
    </div>
    <div id="projectbrief">Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard</div>
   </td>
@@ -114,7 +114,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a9e5f898ccb4eebec02c4fef0022bc2b6"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">key</span> is matched case-insensitively.  <br /></td></tr>
 <tr class="memitem:a63924af3d92a2e261996a0b868e767ca" id="r_a63924af3d92a2e261996a0b868e767ca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a281f1ee094c155a056d946502f7c3d63">Factory</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63924af3d92a2e261996a0b868e767ca">find</a> (std::string_view key) const noexcept</td></tr>
 <tr class="memdesc:a63924af3d92a2e261996a0b868e767ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">nullptr when no adapter for this key was built into the binary.  <br /></td></tr>
-<tr class="memitem:af46075720b41e9324a27523261d8453e" id="r_af46075720b41e9324a27523261d8453e"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classslick_1_1trader_1_1IBroker.html">IBroker</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af46075720b41e9324a27523261d8453e">create</a> (std::string_view key, const <a class="el" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> &amp;config, slick::stream_buffer_multiplexer &amp;event_mux, slick::queue&lt; uint8_t &gt; &amp;control_queue, slick::queue&lt; uint8_t &gt; &amp;md_request_queue, slick::queue&lt; uint8_t &gt; &amp;order_request_queue, std::string &amp;error) const</td></tr>
+<tr class="memitem:af46075720b41e9324a27523261d8453e" id="r_af46075720b41e9324a27523261d8453e"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classslick_1_1trader_1_1IBroker.html">IBroker</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af46075720b41e9324a27523261d8453e">create</a> (std::string_view key, const <a class="el" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> &amp;config, slick::stream_buffer_multiplexer &amp;event_mux, slick::queue&lt; uint8_t &gt; &amp;control_queue, slick::queue&lt; uint8_t &gt; &amp;md_request_queue, slick::queue&lt; uint8_t &gt; &amp;order_request_queue, std::string &amp;<a class="el" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>) const</td></tr>
 <tr class="memdesc:af46075720b41e9324a27523261d8453e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds the broker registered under <span class="tt">key</span>.  <br /></td></tr>
 <tr class="memitem:aec3cabebfb455db2c8351b90ebd1e5d0" id="r_aec3cabebfb455db2c8351b90ebd1e5d0"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec3cabebfb455db2c8351b90ebd1e5d0">keys</a> () const</td></tr>
 <tr class="memdesc:aec3cabebfb455db2c8351b90ebd1e5d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registered keys, lowercased, in registration order - for the startup log and for the error on an unknown key.  <br /></td></tr>
@@ -229,11 +229,11 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Builds the broker registered under <span class="tt">key</span>. </p>
-<p>nullptr, with the reason in <span class="tt">error</span>, when there is no such adapter or its constructor fails - a broker rejects a config it cannot run with by throwing, and that has to reach the log rather than end the process with nothing said. </p>
+<p>nullptr, with the reason in <span class="tt"><a class="el" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a></span>, when there is no such adapter or its constructor fails - a broker rejects a config it cannot run with by throwing, and that has to reach the log rather than end the process with nothing said. </p>
 
 <p class="definition">Definition at line <a class="el" href="broker__registry_8cpp_source.html#l00047">47</a> of file <a class="el" href="broker__registry_8cpp_source.html">broker_registry.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="broker__registry_8cpp_source.html#l00035">find()</a>.</p>
+<p class="reference">References <a class="el" href="python__exports_8cpp_source.html#l00027">error</a>, and <a class="el" href="broker__registry_8cpp_source.html#l00035">find()</a>.</p>
 
 </div>
 </div>

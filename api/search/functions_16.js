@@ -1,13 +1,5 @@
 var searchData=
 [
-  ['wall_5fclock_5fns_0',['wall_clock_ns',['../namespaceslick_1_1trader.html#ae3765f3d670060a2e7453492e6eec6d5',1,'slick::trader']]],
-  ['wall_5fclock_5foffset_5fns_1',['wall_clock_offset_ns',['../namespaceslick_1_1trader.html#afd2af76fc99198b6cc608599a0423988',1,'slick::trader']]],
-  ['watchers_2',['watchers',['../classslick_1_1trader_1_1Level2Streams.html#a77a0bd0fe94af8f3f7ac663e4e7acc78',1,'slick::trader::Level2Streams']]],
-  ['webserver_3',['WebServer',['../classslick_1_1trader_1_1WebServer.html#a8a174d899564b16f7a32c737f9c0cd58',1,'slick::trader::WebServer']]],
-  ['who_4',['who',['../classslick_1_1trader_1_1OrderBookPublisher.html#ad1d700469960769a70d7010c49eb4a84',1,'slick::trader::OrderBookPublisher']]],
-  ['whole_5flots_5',['whole_lots',['../namespaceslick_1_1trader.html#a19e4695a5da4b4dab4708f33c98654f6',1,'slick::trader']]],
-  ['write_5fjson_6',['write_json',['../classslick_1_1trader_1_1FillHistory.html#a852bad0a0a572b164c471e1a32fd8519',1,'slick::trader::FillHistory']]],
-  ['write_5flevel2_5fmessage_7',['write_level2_message',['../namespaceslick_1_1trader.html#a1abb9b90733b1558275cda8f2ddfff60',1,'slick::trader']]],
-  ['write_5ftrade_5fmessage_8',['write_trade_message',['../namespaceslick_1_1trader.html#a2e5505005b2c544067f1db7d5e638702',1,'slick::trader']]],
-  ['ws_5furl_9',['ws_url',['../classslick_1_1trader_1_1CoinbaseMDConnector.html#a4218e7ff934435b47617db0a2ed50810',1,'slick::trader::CoinbaseMDConnector']]]
+  ['validate_5forder_0',['validate_order',['../classslick_1_1trader_1_1RiskManager.html#a19857e366033c75704a12448f1ccf5e6',1,'slick::trader::RiskManager']]],
+  ['version_1',['version',['../classslick_1_1trader_1_1IStrategy.html#a3bb3df1ce6e330897fb733511e6a6873',1,'slick::trader::IStrategy::version()'],['../classslick_1_1trader_1_1StrategyBase.html#a1a4bb058869febbe484d4200e67e1111',1,'slick::trader::StrategyBase::version()'],['../classslick_1_1trader_1_1SimControl.html#adc5738856b959400d1aa52eac5bf48a5',1,'slick::trader::SimControl::version()'],['../classslick_1_1trader_1_1python_1_1ScriptHandle.html#aa2f3ccde34802237bdbed4f48c4924db',1,'slick::trader::python::ScriptHandle::version()']]]
 ];

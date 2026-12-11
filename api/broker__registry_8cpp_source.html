@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.12.0</span>
+   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.13.0</span>
    </div>
    <div id="projectbrief">Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard</div>
   </td>
@@ -150,22 +150,22 @@ $(function(){initNavTree('broker__registry_8cpp_source.html','',''); });
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                                                slick::queue&lt;uint8_t&gt;&amp; control_queue,</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                                                slick::queue&lt;uint8_t&gt;&amp; md_request_queue,</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                                                slick::queue&lt;uint8_t&gt;&amp; order_request_queue,</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                                                std::string&amp; error)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                                                std::string&amp; <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>)<span class="keyword"> const </span>{</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="classslick_1_1trader_1_1BrokerRegistry.html#a281f1ee094c155a056d946502f7c3d63">Factory</a> factory = <a class="code hl_function" href="classslick_1_1trader_1_1BrokerRegistry.html#a63924af3d92a2e261996a0b868e767ca">find</a>(key);</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">if</span> (factory == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        error = <span class="stringliteral">&quot;no adapter for &#39;&quot;</span> + std::string(key) + <span class="stringliteral">&quot;&#39; is built into this binary&quot;</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> = <span class="stringliteral">&quot;no adapter for &#39;&quot;</span> + std::string(key) + <span class="stringliteral">&quot;&#39; is built into this binary&quot;</span>;</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    }</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">try</span> {</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keyword">auto</span> broker = factory(config, event_mux, control_queue, md_request_queue, order_request_queue);</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">if</span> (!broker) {</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            error = <span class="stringliteral">&quot;its factory returned nothing&quot;</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> = <span class="stringliteral">&quot;its factory returned nothing&quot;</span>;</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        }</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">return</span> broker;</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; e) {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        error = e.what();</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> = e.what();</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        error = <span class="stringliteral">&quot;its constructor threw something that is not a std::exception&quot;</span>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> = <span class="stringliteral">&quot;its constructor threw something that is not a std::exception&quot;</span>;</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>}</div>
@@ -192,6 +192,7 @@ $(function(){initNavTree('broker__registry_8cpp_source.html','',''); });
 <div class="ttc" id="aclassslick_1_1trader_1_1BrokerRegistry_html_af46075720b41e9324a27523261d8453e"><div class="ttname"><a href="classslick_1_1trader_1_1BrokerRegistry.html#af46075720b41e9324a27523261d8453e">slick::trader::BrokerRegistry::create</a></div><div class="ttdeci">std::shared_ptr&lt; IBroker &gt; create(std::string_view key, const json &amp;config, slick::stream_buffer_multiplexer &amp;event_mux, slick::queue&lt; uint8_t &gt; &amp;control_queue, slick::queue&lt; uint8_t &gt; &amp;md_request_queue, slick::queue&lt; uint8_t &gt; &amp;order_request_queue, std::string &amp;error) const</div><div class="ttdoc">Builds the broker registered under key.</div><div class="ttdef"><b>Definition</b> <a href="#l00047">broker_registry.cpp:47</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1trader_html"><div class="ttname"><a href="namespaceslick_1_1trader.html">slick::trader</a></div><div class="ttdef"><b>Definition</b> <a href="coinbase__broker_8hpp_source.html#l00011">coinbase_broker.hpp:11</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1trader_html_ad1336ff9fb32d3dfcab57779b936b47f"><div class="ttname"><a href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">slick::trader::json</a></div><div class="ttdeci">nlohmann::json json</div><div class="ttdef"><b>Definition</b> <a href="coinbase__broker_8hpp_source.html#l00013">coinbase_broker.hpp:13</a></div></div>
+<div class="ttc" id="apython__exports_8cpp_html_a55f6cd4796f0b986a8af2cd6debb9809"><div class="ttname"><a href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a></div><div class="ttdeci">const char char * error</div><div class="ttdef"><b>Definition</b> <a href="python__exports_8cpp_source.html#l00027">python_exports.cpp:27</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

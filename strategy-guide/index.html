@@ -16,7 +16,7 @@
         <link rel="prev" href="../positions-pnl-risk/">
       
       
-        <link rel="next" href="../strategies-reference/">
+        <link rel="next" href="../python-strategy-guide/">
       
       
         
@@ -478,6 +478,8 @@
       
         
       
+        
+      
     
     
     
@@ -809,6 +811,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python strategies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2138,8 +2168,8 @@ the one you built. The sample config uses <code>build/strategies/Debug</code>.</
 plugins therefore have nothing to <code>find_package</code>. Add the plugin to <code>strategies/CMakeLists.txt</code> or
 <code>add_subdirectory</code> it from the engine's build. A dependency only the plugin needs belongs in that file, not
 the root <code>CMakeLists.txt</code>, so it stays out of <code>-DSLICK_TRADER_BUILD_STRATEGIES=OFF</code> builds.</p>
-<p>The CMake options <code>SLICK_TRADER_ENABLE_LUA_STRATEGY</code> and <code>SLICK_TRADER_ENABLE_PYTHON_STRATEGY</code> define macros
-that no source file reads. Script strategies do not exist.</p>
+<p><code>SLICK_TRADER_ENABLE_LUA_STRATEGY</code> defines a macro that no source file reads, so there are no Lua strategies.
+Strategies in Python are described in <a href="../python-strategy-guide/">Python strategies</a>.</p>
 <h2 id="loading-and-what-hot-loadable-means">Loading and what hot-loadable means<a class="headerlink" href="#loading-and-what-hot-loadable-means" title="Permanent link">&para;</a></h2>
 <p>Plugins load once, during <code>TradingEngine::initialize</code>. Nothing rescans the folder or swaps a rebuilt binary
 into a running engine. The library handle is never released: the loader's deleter destroys the object and

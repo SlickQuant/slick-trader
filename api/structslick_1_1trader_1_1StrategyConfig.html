@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.12.0</span>
+   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.13.0</span>
    </div>
    <div id="projectbrief">Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard</div>
   </td>
@@ -113,6 +113,8 @@ Static Public Member Functions</h2></td></tr>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a77947a830f2dbb256a76640fd4a3ca33" id="r_a77947a830f2dbb256a76640fd4a3ca33"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77947a830f2dbb256a76640fd4a3ca33">name</a></td></tr>
 <tr class="memitem:aef7b4a9813c7631359333e9178ee5d9f" id="r_aef7b4a9813c7631359333e9178ee5d9f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef7b4a9813c7631359333e9178ee5d9f">enabled</a> {true}</td></tr>
+<tr class="memitem:aca9da76c719d8131d923ae3ee8d1d1a6" id="r_aca9da76c719d8131d923ae3ee8d1d1a6"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca9da76c719d8131d923ae3ee8d1d1a6">script</a></td></tr>
+<tr class="memitem:ac4867b33d8045a0e735a5f5b63411f0e" id="r_ac4867b33d8045a0e735a5f5b63411f0e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4867b33d8045a0e735a5f5b63411f0e">sha256</a></td></tr>
 <tr class="memitem:a9db76988d974ebb22c16d1947271ea3d" id="r_a9db76988d974ebb22c16d1947271ea3d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structslick_1_1trader_1_1RiskLimits.html">RiskLimits</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9db76988d974ebb22c16d1947271ea3d">risk_limits</a></td></tr>
 <tr class="memitem:ab346b0681dddd5a4907a4536c81c7d91" id="r_ab346b0681dddd5a4907a4536c81c7d91"><td class="memItemLeft" align="right" valign="top">nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab346b0681dddd5a4907a4536c81c7d91">parameters</a> = nlohmann::json::object()</td></tr>
 </table>
@@ -143,11 +145,11 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00042">42</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00044">44</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="strategy__config_8hpp_source.html#l00015">enabled</a>, <a class="el" href="risk__manager_8hpp_source.html#l00026">slick::trader::RiskLimits::instrument_limits</a>, <a class="el" href="risk__manager_8hpp_source.html#l00032">slick::trader::RiskLimits::max_loss_per_strategy</a>, <a class="el" href="risk__manager_8hpp_source.html#l00016">slick::trader::InstrumentRiskLimits::max_order_value</a>, <a class="el" href="risk__manager_8hpp_source.html#l00023">slick::trader::RiskLimits::max_order_value</a>, <a class="el" href="risk__manager_8hpp_source.html#l00029">slick::trader::RiskLimits::max_orders_per_second</a>, <a class="el" href="risk__manager_8hpp_source.html#l00015">slick::trader::InstrumentRiskLimits::max_position_size</a>, <a class="el" href="risk__manager_8hpp_source.html#l00022">slick::trader::RiskLimits::max_position_size</a>, <a class="el" href="strategy__config_8hpp_source.html#l00014">name</a>, <a class="el" href="strategy__config_8hpp_source.html#l00022">parameters</a>, <a class="el" href="strategy__config_8hpp_source.html#l00018">risk_limits</a>, <a class="el" href="types_8hpp_source.html#l00024">slick::trader::to_price_t()</a>, and <a class="el" href="types_8hpp_source.html#l00032">slick::trader::to_qty_t()</a>.</p>
+<p class="reference">References <a class="el" href="strategy__config_8hpp_source.html#l00015">enabled</a>, <a class="el" href="risk__manager_8hpp_source.html#l00026">slick::trader::RiskLimits::instrument_limits</a>, <a class="el" href="risk__manager_8hpp_source.html#l00032">slick::trader::RiskLimits::max_loss_per_strategy</a>, <a class="el" href="risk__manager_8hpp_source.html#l00016">slick::trader::InstrumentRiskLimits::max_order_value</a>, <a class="el" href="risk__manager_8hpp_source.html#l00023">slick::trader::RiskLimits::max_order_value</a>, <a class="el" href="risk__manager_8hpp_source.html#l00029">slick::trader::RiskLimits::max_orders_per_second</a>, <a class="el" href="risk__manager_8hpp_source.html#l00015">slick::trader::InstrumentRiskLimits::max_position_size</a>, <a class="el" href="risk__manager_8hpp_source.html#l00022">slick::trader::RiskLimits::max_position_size</a>, <a class="el" href="strategy__config_8hpp_source.html#l00014">name</a>, <a class="el" href="strategy__config_8hpp_source.html#l00024">parameters</a>, <a class="el" href="strategy__config_8hpp_source.html#l00020">risk_limits</a>, <a class="el" href="strategy__config_8hpp_source.html#l00016">script</a>, <a class="el" href="strategy__config_8hpp_source.html#l00017">sha256</a>, <a class="el" href="types_8hpp_source.html#l00024">slick::trader::to_price_t()</a>, and <a class="el" href="types_8hpp_source.html#l00032">slick::trader::to_qty_t()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="strategy__manager_8cpp_source.html#l00054">slick::trader::StrategyManager::load_strategies()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="strategy__manager_8cpp_source.html#l00055">slick::trader::StrategyManager::load_strategies()</a>.</p>
 
 </div>
 </div>
@@ -180,9 +182,9 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00029">29</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00031">31</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="strategy__config_8hpp_source.html#l00022">parameters</a>.</p>
+<p class="reference">References <a class="el" href="strategy__config_8hpp_source.html#l00024">parameters</a>.</p>
 
 </div>
 </div>
@@ -201,7 +203,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00015">15</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="strategy__config_8hpp_source.html#l00042">from_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="strategy__config_8hpp_source.html#l00044">from_json()</a>.</p>
 
 </div>
 </div>
@@ -219,7 +221,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00014">14</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="strategy__config_8hpp_source.html#l00042">from_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="strategy__config_8hpp_source.html#l00044">from_json()</a>.</p>
 
 </div>
 </div>
@@ -235,9 +237,9 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00022">22</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00024">24</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="strategy__config_8hpp_source.html#l00042">from_json()</a>, and <a class="el" href="strategy__config_8hpp_source.html#l00029">get_parameter()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="strategy__config_8hpp_source.html#l00044">from_json()</a>, and <a class="el" href="strategy__config_8hpp_source.html#l00031">get_parameter()</a>.</p>
 
 </div>
 </div>
@@ -253,9 +255,45 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00018">18</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00020">20</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="strategy__config_8hpp_source.html#l00042">from_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="strategy__config_8hpp_source.html#l00044">from_json()</a>.</p>
+
+</div>
+</div>
+<a id="aca9da76c719d8131d923ae3ee8d1d1a6" name="aca9da76c719d8131d923ae3ee8d1d1a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca9da76c719d8131d923ae3ee8d1d1a6">&#9670;&#160;</a></span>script</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string slick::trader::StrategyConfig::script</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00016">16</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="strategy__config_8hpp_source.html#l00044">from_json()</a>.</p>
+
+</div>
+</div>
+<a id="ac4867b33d8045a0e735a5f5b63411f0e" name="ac4867b33d8045a0e735a5f5b63411f0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4867b33d8045a0e735a5f5b63411f0e">&#9670;&#160;</a></span>sha256</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string slick::trader::StrategyConfig::sha256</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="strategy__config_8hpp_source.html#l00017">17</a> of file <a class="el" href="strategy__config_8hpp_source.html">strategy_config.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="strategy__config_8hpp_source.html#l00044">from_json()</a>.</p>
 
 </div>
 </div>

@@ -476,6 +476,8 @@
       
         
       
+        
+      
     
     
     
@@ -536,6 +538,34 @@
     
   
     Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python strategies
   
 
     
@@ -2076,7 +2106,13 @@ The block must be an object. An array (the old inline layout) makes <code>config
 <td><code>strategy_plugins_folder</code></td>
 <td>string</td>
 <td><code>"strategies"</code></td>
-<td>Created if it is missing. Every file with the platform's plugin extension (<code>.dll</code>, <code>.so</code>, <code>.dylib</code>) in it is tried as a plugin, in sorted order</td>
+<td>Created if it is missing. Every file with the platform's plugin extension (<code>.dll</code>, <code>.so</code>, <code>.dylib</code>) in it is tried as a plugin, in sorted order. A <code>.py</code> file loads only when an enabled strategy config names it in <code>script</code></td>
+</tr>
+<tr>
+<td><code>python</code></td>
+<td>object</td>
+<td>none</td>
+<td>Settings of the Python strategy module: <code>host_library</code>, <code>executable</code>, <code>home</code>, <code>dll_directory</code>, <code>callback_budget_ms</code>, <code>stop_timeout_ms</code>, <code>init_timeout_ms</code>. See <a href="../python-strategy-guide/">Python strategies</a></td>
 </tr>
 <tr>
 <td><code>strategy_configs_folder</code></td>

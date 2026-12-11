@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structslick_1_1trader_1_1KillSwitchCount.html" title=" " alt="" coords="5,5,176,50"/>
+<area shape="rect" id="Node000000" href="$classslick_1_1trader_1_1IScriptHost.html" title=" " alt="" coords="5,14,183,42"/>
+<area shape="rect" id="Node000001" href="$classslick_1_1trader_1_1python_1_1ScriptHandle.html" title=" " alt="" coords="231,5,382,50"/>
+<area shape="poly" id="edge40_Node000000_Node000001" title=" " alt="" coords="198,25,233,27,228,28,198,30"/>
 </map>

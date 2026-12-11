@@ -1,16 +1,19 @@
 var searchData=
 [
-  ['main_0',['main',['../main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main.cpp']]],
-  ['make_5fclient_1',['make_client',['../structslick_1_1trader_1_1SimControlLink_1_1Impl.html#a5f9697ff1322baeb092b545ba71da107',1,'slick::trader::SimControlLink::Impl']]],
-  ['manual_2',['manual',['../classslick_1_1trader_1_1StrategyManager.html#a7ef0706cee14c57b5bc9cd6ff9fe4fcf',1,'slick::trader::StrategyManager']]],
-  ['manualstrategy_3',['ManualStrategy',['../classslick_1_1trader_1_1ManualStrategy.html#a7724fdee016bee050349bd98044b67c9',1,'slick::trader::ManualStrategy']]],
-  ['mappedfile_4',['MappedFile',['../classslick_1_1trader_1_1MappedFile.html#a8e93e6b8869fb81b8a9db57c8ae36e6c',1,'slick::trader::MappedFile::MappedFile()=default'],['../classslick_1_1trader_1_1MappedFile.html#a1248804698e10bc0835142047df8f1f2',1,'slick::trader::MappedFile::MappedFile(const std::string &amp;path, std::size_t size)'],['../classslick_1_1trader_1_1MappedFile.html#a28b2ba03ab39d921f8ddda355bc954b0',1,'slick::trader::MappedFile::MappedFile(MappedFile &amp;&amp;other) noexcept'],['../classslick_1_1trader_1_1MappedFile.html#a3ed3e3073c46c957e22ecf29358580d8',1,'slick::trader::MappedFile::MappedFile(const MappedFile &amp;)=delete']]],
-  ['mark_5fjournaled_5',['mark_journaled',['../classslick_1_1trader_1_1PositionStore.html#a48c0c261b54ef6dbbbffa433167a8cd9',1,'slick::trader::PositionStore']]],
-  ['mboupdateevent_6',['MboUpdateEvent',['../structslick_1_1trader_1_1MboUpdateEvent.html#aa0952b2d8aa2fa35a4a1a90490fc7577',1,'slick::trader::MboUpdateEvent']]],
-  ['md_5fproducer_5fid_7',['md_producer_id',['../namespaceslick_1_1trader.html#a54b3c421b78f0939f07c38281fb3f816',1,'slick::trader']]],
-  ['md_5frequest_5fcursor_8',['md_request_cursor',['../classslick_1_1trader_1_1BrokerStatusRegistry.html#ada5266fd0066fdd42b96ae860f38c45e',1,'slick::trader::BrokerStatusRegistry']]],
-  ['mdeventwriter_9',['MdEventWriter',['../classslick_1_1trader_1_1MdEventWriter.html#a5bea498a47c88591e43917428f934925',1,'slick::trader::MdEventWriter']]],
-  ['mdrequestqueues_10',['MdRequestQueues',['../classslick_1_1trader_1_1MdRequestQueues.html#ac128e9cc95f41911040a4691f729a8ed',1,'slick::trader::MdRequestQueues']]],
-  ['modify_5forder_11',['modify_order',['../classslick_1_1trader_1_1StrategyBase.html#a0187fd27e1433dcd9f90310f30813ece',1,'slick::trader::StrategyBase::modify_order(Order &amp;order, price_t new_price, qty_t new_quantity, price_t new_stop_price=NULL_PRICE)'],['../classslick_1_1trader_1_1StrategyBase.html#a947a4e428bb69ba5e9cf05603243d8c7',1,'slick::trader::StrategyBase::modify_order(const std::string &amp;client_order_id, price_t new_price, qty_t new_quantity, price_t new_stop_price=NULL_PRICE)']]],
-  ['modifyorderevent_12',['ModifyOrderEvent',['../structslick_1_1trader_1_1ModifyOrderEvent.html#a995eb597bedd0383d2784bc20a3ae0a9',1,'slick::trader::ModifyOrderEvent']]]
+  ['laddersubscriptionevent_0',['LadderSubscriptionEvent',['../structslick_1_1trader_1_1LadderSubscriptionEvent.html#adcd627210338eaefbb5d46080e4bb19c',1,'slick::trader::LadderSubscriptionEvent']]],
+  ['last_5fseq_1',['last_seq',['../classslick_1_1trader_1_1FillHistory.html#a0d123ac4b63e34b45fd68e2125aa2e6b',1,'slick::trader::FillHistory']]],
+  ['last_5ftrade_2',['last_trade',['../classslick_1_1trader_1_1Level2Streams.html#ac7ff87248e9a97a69c3a16fa51581a34',1,'slick::trader::Level2Streams']]],
+  ['level2updateevent_3',['Level2UpdateEvent',['../structslick_1_1trader_1_1Level2UpdateEvent.html#aee975476d9b97b31f08f59d4dd72034b',1,'slick::trader::Level2UpdateEvent']]],
+  ['level_5fcount_4',['level_count',['../classslick_1_1trader_1_1LevelBook.html#a2eb8e20735d276fa452c9acc185a2cd2',1,'slick::trader::LevelBook']]],
+  ['levels_5',['levels',['../classslick_1_1trader_1_1MdEventWriter.html#ac64f37890c1ca236ef7f45f1efd695d8',1,'slick::trader::MdEventWriter']]],
+  ['list_6',['list',['../classslick_1_1trader_1_1SimControl.html#a7e6a71afe71b82a88eee3a02f8fc6ba3',1,'slick::trader::SimControl']]],
+  ['list_5forigin_7',['list_origin',['../namespaceslick_1_1trader.html#a942c5552e06266b79603fd4ff66c8492',1,'slick::trader']]],
+  ['listed_5fcount_8',['listed_count',['../classslick_1_1trader_1_1ManualStrategy.html#a457df8b01966de92ac5a7d6469e6e84a',1,'slick::trader::ManualStrategy']]],
+  ['lists_9',['lists',['../classslick_1_1trader_1_1ManualStrategy.html#a94d76a0713bcdd4729231175fe18d04e',1,'slick::trader::ManualStrategy']]],
+  ['load_10',['load',['../classslick_1_1trader_1_1StrategyLoader.html#ab66dff471dff205d7a51ede589ba2e94',1,'slick::trader::StrategyLoader::load()'],['../classslick_1_1trader_1_1WorkspaceStore.html#aea7a1023006af812547d239680482112',1,'slick::trader::WorkspaceStore::load()']]],
+  ['load_5finitial_5fpositions_11',['load_initial_positions',['../classslick_1_1trader_1_1ScriptContext.html#a3fdc784386adbbaa43f843c3cfe08fb0',1,'slick::trader::ScriptContext']]],
+  ['load_5fscript_12',['load_script',['../classslick_1_1trader_1_1StrategyLoader.html#af537b8c9c6bf899b1bf689c8a665424f',1,'slick::trader::StrategyLoader::load_script()'],['../namespaceslick_1_1trader_1_1python.html#abfc084b44176809eae9efa6b6e7f806e',1,'slick::trader::python::load_script()']]],
+  ['load_5fstrategies_13',['load_strategies',['../classslick_1_1trader_1_1StrategyManager.html#adb261f3ed809c8455e67906e48c0fb2c',1,'slick::trader::StrategyManager']]],
+  ['log_14',['log',['../classslick_1_1trader_1_1python_1_1ScriptApi.html#ab06313cba20005350f7698b9d07d43dc',1,'slick::trader::python::ScriptApi']]],
+  ['lots_5fto_5fqty_15',['lots_to_qty',['../namespaceslick_1_1trader.html#a21f35b6c077aa61b6b57598b973fdd15',1,'slick::trader']]]
 ];

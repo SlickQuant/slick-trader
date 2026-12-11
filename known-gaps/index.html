@@ -474,6 +474,8 @@
       
         
       
+        
+      
     
     
     
@@ -534,6 +536,34 @@
     
   
     Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python strategies
   
 
     
@@ -1169,10 +1199,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#reserved-python-and-lua-options" class="md-nav__link">
+  <a href="#reserved-lua-option" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Reserved Python and Lua options
+        Reserved Lua option
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python strategies
       
     </span>
   </a>
@@ -1601,10 +1642,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#reserved-python-and-lua-options" class="md-nav__link">
+  <a href="#reserved-lua-option" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Reserved Python and Lua options
+        Reserved Lua option
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python strategies
       
     </span>
   </a>
@@ -1958,10 +2010,13 @@ default subscriptions still go out.</p>
 <h3 id="misleading-log-line">Misleading log line<a class="headerlink" href="#misleading-log-line" title="Permanent link">&para;</a></h3>
 <p>When the plugin folder has no plugins, the warning "No strategy plugins found in" prints the
 configs folder, not the plugins folder.</p>
-<h3 id="reserved-python-and-lua-options">Reserved Python and Lua options<a class="headerlink" href="#reserved-python-and-lua-options" title="Permanent link">&para;</a></h3>
-<p><code>SLICK_TRADER_ENABLE_PYTHON_STRATEGY</code> and <code>SLICK_TRADER_ENABLE_LUA_STRATEGY</code> only define
-<code>SLICK_TRADER_PYTHON_SUPPORT</code> and <code>SLICK_TRADER_LUA_SUPPORT</code>. Nothing reads either macro, so there
-is no script-based strategy support.</p>
+<h3 id="reserved-lua-option">Reserved Lua option<a class="headerlink" href="#reserved-lua-option" title="Permanent link">&para;</a></h3>
+<p><code>SLICK_TRADER_ENABLE_LUA_STRATEGY</code> only defines <code>SLICK_TRADER_LUA_SUPPORT</code>. Nothing reads the macro,
+so there are no Lua strategies. Python strategies exist: see <a href="../python-strategy-guide/">Python strategies</a>.</p>
+<h3 id="python-strategies">Python strategies<a class="headerlink" href="#python-strategies" title="Permanent link">&para;</a></h3>
+<p>A script that never returns from a callback stalls every script, and only a restart clears it. Close all
+from a script is gated by risk, while the engine's own auto-pause still uses the ungated C++ close.
+Scripts do not get market-by-order books, queue position or a PnL accessor yet.</p>
 <h3 id="debug-logging-needs-a-single-config-debug-build">Debug logging needs a single-config Debug build<a class="headerlink" href="#debug-logging-needs-a-single-config-debug-build" title="Permanent link">&para;</a></h3>
 <p>The <code>DEBUG</code> define, and with it the console log sink, is set only when <code>CMAKE_BUILD_TYPE</code> is
 <code>Debug</code>. A Visual Studio or other multi-config build does not set it.</p>

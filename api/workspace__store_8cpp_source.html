@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.12.0</span>
+   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.13.0</span>
    </div>
    <div id="projectbrief">Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard</div>
   </td>
@@ -146,9 +146,9 @@ $(function(){initNavTree('workspace__store_8cpp_source.html','',''); });
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">// `windows` as kept: the fields a window reopens with and no others. Empty `error` when it is fine.</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> clean_windows(<span class="keyword">const</span> <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a>&amp; windows, std::string&amp; error) {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> clean_windows(<span class="keyword">const</span> <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a>&amp; windows, std::string&amp; <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>) {</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">if</span> (!windows.is_array() || windows.size() &gt; MAX_WINDOWS) {</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        error = <span class="stringliteral">&quot;windows must be an array of at most &quot;</span> + std::to_string(MAX_WINDOWS);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> = <span class="stringliteral">&quot;windows must be an array of at most &quot;</span> + std::to_string(MAX_WINDOWS);</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keywordflow">return</span> {};</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    }</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> out = json::array();</div>
@@ -156,26 +156,26 @@ $(function(){initNavTree('workspace__store_8cpp_source.html','',''); });
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keyword">const</span> <span class="keyword">auto</span> tool = w.is_object() ? w.find(<span class="stringliteral">&quot;tool&quot;</span>) : w.end();</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">if</span> (!w.is_object() || tool == w.end() || !tool-&gt;is_string() || tool-&gt;get_ref&lt;<span class="keyword">const</span> std::string&amp;&gt;().empty() ||</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            tool-&gt;get_ref&lt;<span class="keyword">const</span> std::string&amp;&gt;().size() &gt; MAX_TOOL) {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            error = <span class="stringliteral">&quot;each window needs a tool name&quot;</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> = <span class="stringliteral">&quot;each window needs a tool name&quot;</span>;</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            <span class="keywordflow">return</span> {};</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        }</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> kept = {{<span class="stringliteral">&quot;tool&quot;</span>, *tool}};</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">char</span>* key : {<span class="stringliteral">&quot;left&quot;</span>, <span class="stringliteral">&quot;top&quot;</span>, <span class="stringliteral">&quot;width&quot;</span>, <span class="stringliteral">&quot;height&quot;</span>}) {</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="keyword">const</span> <span class="keyword">auto</span> value = w.find(key);</div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <span class="keywordflow">if</span> (value == w.end() || !value-&gt;is_number_integer()) {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                error = std::string(<span class="stringliteral">&quot;each window needs an integer &quot;</span>) + key;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> = std::string(<span class="stringliteral">&quot;each window needs an integer &quot;</span>) + key;</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                <span class="keywordflow">return</span> {};</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            }</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            kept[key] = *value;</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        }</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keyword">auto</span> params = w.find(<span class="stringliteral">&quot;params&quot;</span>); params != w.end()) {</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            <span class="keywordflow">if</span> (!params-&gt;is_object()) {</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                error = <span class="stringliteral">&quot;params must be an object&quot;</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> = <span class="stringliteral">&quot;params must be an object&quot;</span>;</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                <span class="keywordflow">return</span> {};</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            }</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [key, value] : params-&gt;items()) {</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                <span class="keywordflow">if</span> (!value.is_string() || key.size() &gt; MAX_PARAM || value.get_ref&lt;<span class="keyword">const</span> std::string&amp;&gt;().size() &gt; MAX_PARAM) {</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>                    error = <span class="stringliteral">&quot;params must be short strings&quot;</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>                    <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> = <span class="stringliteral">&quot;params must be short strings&quot;</span>;</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                    <span class="keywordflow">return</span> {};</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>                }</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            }</div>
@@ -217,12 +217,12 @@ $(function(){initNavTree('workspace__store_8cpp_source.html','',''); });
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    std::set&lt;std::string&gt; loaded;</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [raw, workspace] : file[<span class="stringliteral">&quot;workspaces&quot;</span>].items()) {</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="keyword">const</span> std::string name(trim(raw));</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        std::string error = loaded.contains(name) ? <span class="stringliteral">&quot;another workspace has that name&quot;</span> : <span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> windows = error.empty() &amp;&amp; valid_name(name) &amp;&amp; workspace.is_object() &amp;&amp; workspace.contains(<span class="stringliteral">&quot;windows&quot;</span>)</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>                     ? clean_windows(workspace[<span class="stringliteral">&quot;windows&quot;</span>], error) : <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a>();</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        std::string <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a> = loaded.contains(name) ? <span class="stringliteral">&quot;another workspace has that name&quot;</span> : <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> windows = <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>.empty() &amp;&amp; valid_name(name) &amp;&amp; workspace.is_object() &amp;&amp; workspace.contains(<span class="stringliteral">&quot;windows&quot;</span>)</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>                     ? clean_windows(workspace[<span class="stringliteral">&quot;windows&quot;</span>], <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>) : <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a>();</div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordflow">if</span> (windows.is_null()) {</div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            LOG_WARN(<span class="stringliteral">&quot;WebServer: dropping workspace &#39;{}&#39; from {}: {}&quot;</span>, raw, path_,</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>                     error.empty() ? <span class="stringliteral">&quot;not a workspace&quot;</span> : error);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>                     <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>.empty() ? <span class="stringliteral">&quot;not a workspace&quot;</span> : <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>);</div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        }</div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        loaded.insert(name);</div>
@@ -243,10 +243,10 @@ $(function(){initNavTree('workspace__store_8cpp_source.html','',''); });
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordflow">if</span> (!valid_name(name)) {</div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        <span class="keywordflow">return</span> {400, <span class="stringliteral">&quot;a workspace name is 1 to 64 characters, none of them control characters&quot;</span>};</div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    }</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    std::string error;</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> kept = clean_windows(windows, error);</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordflow">if</span> (!error.empty()) {</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="keywordflow">return</span> {400, std::move(error)};</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    std::string <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> kept = clean_windows(windows, <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>.empty()) {</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="keywordflow">return</span> {400, std::move(<a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>)};</div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    }</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> before = doc_;</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keyword">const</span> std::string key(name);</div>
@@ -329,6 +329,7 @@ $(function(){initNavTree('workspace__store_8cpp_source.html','',''); });
 <div class="ttc" id="aclassslick_1_1trader_1_1WorkspaceStore_html_aea7a1023006af812547d239680482112"><div class="ttname"><a href="classslick_1_1trader_1_1WorkspaceStore.html#aea7a1023006af812547d239680482112">slick::trader::WorkspaceStore::load</a></div><div class="ttdeci">void load(std::string path)</div><div class="ttdef"><b>Definition</b> <a href="#l00106">workspace_store.cpp:106</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1trader_html"><div class="ttname"><a href="namespaceslick_1_1trader.html">slick::trader</a></div><div class="ttdef"><b>Definition</b> <a href="coinbase__broker_8hpp_source.html#l00011">coinbase_broker.hpp:11</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1trader_html_ad1336ff9fb32d3dfcab57779b936b47f"><div class="ttname"><a href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">slick::trader::json</a></div><div class="ttdeci">nlohmann::json json</div><div class="ttdef"><b>Definition</b> <a href="coinbase__broker_8hpp_source.html#l00013">coinbase_broker.hpp:13</a></div></div>
+<div class="ttc" id="apython__exports_8cpp_html_a55f6cd4796f0b986a8af2cd6debb9809"><div class="ttname"><a href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a></div><div class="ttdeci">const char char * error</div><div class="ttdef"><b>Definition</b> <a href="python__exports_8cpp_source.html#l00027">python_exports.cpp:27</a></div></div>
 <div class="ttc" id="astructslick_1_1trader_1_1WorkspaceStore_1_1Result_html"><div class="ttname"><a href="structslick_1_1trader_1_1WorkspaceStore_1_1Result.html">slick::trader::WorkspaceStore::Result</a></div><div class="ttdef"><b>Definition</b> <a href="workspace__store_8hpp_source.html#l00018">workspace_store.hpp:18</a></div></div>
 <div class="ttc" id="aworkspace__store_8hpp_html"><div class="ttname"><a href="workspace__store_8hpp.html">workspace_store.hpp</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

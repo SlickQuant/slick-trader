@@ -10,5 +10,14 @@ var searchData=
   ['positiontracker_7',['PositionTracker',['../classslick_1_1trader_1_1PositionTracker.html',1,'slick::trader']]],
   ['positionupdateevent_8',['PositionUpdateEvent',['../structslick_1_1trader_1_1PositionUpdateEvent.html',1,'slick::trader']]],
   ['pricelevel_9',['PriceLevel',['../structslick_1_1trader_1_1PriceLevel.html',1,'slick::trader']]],
-  ['pricescale_10',['PriceScale',['../classslick_1_1trader_1_1PriceScale.html',1,'slick::trader']]]
+  ['pricescale_10',['PriceScale',['../classslick_1_1trader_1_1PriceScale.html',1,'slick::trader']]],
+  ['pybook_11',['PyBook',['../structslick_1_1trader_1_1python_1_1PyBook.html',1,'slick::trader::python']]],
+  ['pyinstrumentdefinition_12',['PyInstrumentDefinition',['../structslick_1_1trader_1_1python_1_1PyInstrumentDefinition.html',1,'slick::trader::python']]],
+  ['pyinstrumentstatus_13',['PyInstrumentStatus',['../structslick_1_1trader_1_1python_1_1PyInstrumentStatus.html',1,'slick::trader::python']]],
+  ['pyorder_14',['PyOrder',['../structslick_1_1trader_1_1python_1_1PyOrder.html',1,'slick::trader::python']]],
+  ['pyorderevent_15',['PyOrderEvent',['../structslick_1_1trader_1_1python_1_1PyOrderEvent.html',1,'slick::trader::python']]],
+  ['pyposition_16',['PyPosition',['../structslick_1_1trader_1_1python_1_1PyPosition.html',1,'slick::trader::python']]],
+  ['pyquote_17',['PyQuote',['../structslick_1_1trader_1_1python_1_1PyQuote.html',1,'slick::trader::python']]],
+  ['pysubscription_18',['PySubscription',['../structslick_1_1trader_1_1python_1_1PySubscription.html',1,'slick::trader::python']]],
+  ['pytrade_19',['PyTrade',['../structslick_1_1trader_1_1python_1_1PyTrade.html',1,'slick::trader::python']]]
 ];

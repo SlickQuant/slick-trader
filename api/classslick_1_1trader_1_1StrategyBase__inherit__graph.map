@@ -1,7 +1,9 @@
 <map id="slick::trader::StrategyBase" name="slick::trader::StrategyBase">
-<area shape="rect" id="Node000001" title=" " alt="" coords="13,349,196,890"/>
-<area shape="rect" id="Node000003" href="$classslick_1_1trader_1_1ManualStrategy.html" title=" " alt="" coords="5,938,204,1301"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="105,902,107,939,102,939,104,908"/>
-<area shape="rect" id="Node000002" href="$classslick_1_1trader_1_1IStrategy.html" title=" " alt="" coords="27,5,182,301"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,313,107,349,102,349,105,319"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="123,349,305,890"/>
+<area shape="rect" id="Node000003" href="$classslick_1_1trader_1_1ManualStrategy.html" title=" " alt="" coords="5,1016,204,1379"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,902,141,1017,136,1016,159,907"/>
+<area shape="rect" id="Node000004" href="$classslick_1_1trader_1_1ScriptStrategy.html" title=" " alt="" coords="229,938,421,1457"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="269,902,278,939,272,938,268,908"/>
+<area shape="rect" id="Node000002" href="$classslick_1_1trader_1_1IStrategy.html" title=" " alt="" coords="137,5,291,301"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,313,217,349,211,349,214,319"/>
 </map>

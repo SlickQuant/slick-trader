@@ -476,6 +476,8 @@
       
         
       
+        
+      
     
     
     
@@ -536,6 +538,34 @@
     
   
     Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python strategies
   
 
     
@@ -1553,6 +1583,18 @@ script test.</p>
 <tr>
 <td><code>test_strategy_ownership.cpp</code></td>
 <td>A strategy adopts and books only orders carrying its own <code>client_order_id</code> prefix. Foreign fills, rejects and cancels never reach its hooks</td>
+</tr>
+<tr>
+<td><code>test_script_strategy.cpp</code></td>
+<td>The Python-free half of script strategies: what crosses the bridge and how (quotes conflate, trades drop and count), orders stay on the worker, risk refusals come back as rejects, stale-epoch submits, gated close all, a script that stalls or ignores a stop, and the triple buffer across two threads</td>
+</tr>
+<tr>
+<td><code>test_python_strategy.cpp</code></td>
+<td>Scripts through the real module (built with Python): only a script an enabled config names is imported, <code>sha256</code> and name checks, quote to order and events back, a raising or over-budget callback halts its strategy, NaN is refused, config updates, gated close all, <code>on_stop</code> cancels</td>
+</tr>
+<tr>
+<td><code>test_sha256.cpp</code></td>
+<td><code>Sha256</code> against the standard vectors</td>
 </tr>
 <tr>
 <td><code>test_order_request_routing.cpp</code></td>

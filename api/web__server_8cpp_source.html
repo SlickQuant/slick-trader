@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.12.0</span>
+   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.13.0</span>
    </div>
    <div id="projectbrief">Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard</div>
   </td>
@@ -964,9 +964,9 @@ $(function(){initNavTree('web__server_8cpp_source.html','',''); });
 <div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>    res-&gt;end(json);</div>
 <div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span>}</div>
 <div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span> </div>
-<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span><span class="keywordtype">void</span> WebServer::send_error_response(uWS::HttpResponse&lt;false&gt;* res, <span class="keyword">const</span> std::string&amp; error, <span class="keywordtype">int</span> status) {</div>
+<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span><span class="keywordtype">void</span> WebServer::send_error_response(uWS::HttpResponse&lt;false&gt;* res, <span class="keyword">const</span> std::string&amp; <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>, <span class="keywordtype">int</span> status) {</div>
 <div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span>    <a class="code hl_typedef" href="namespaceslick_1_1trader.html#ad1336ff9fb32d3dfcab57779b936b47f">json</a> response = {</div>
-<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span>        {<span class="stringliteral">&quot;error&quot;</span>, error}</div>
+<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span>        {<span class="stringliteral">&quot;error&quot;</span>, <a class="code hl_variable" href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a>}</div>
 <div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>    };</div>
 <div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>    send_json_response(res, dump_lossy(response), status);</div>
 <div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>}</div>
@@ -2333,6 +2333,7 @@ $(function(){initNavTree('web__server_8cpp_source.html','',''); });
 <div class="ttc" id="aorder__event_8hpp_html"><div class="ttname"><a href="order__event_8hpp.html">order_event.hpp</a></div></div>
 <div class="ttc" id="apnl__calculator_8hpp_html"><div class="ttname"><a href="pnl__calculator_8hpp.html">pnl_calculator.hpp</a></div></div>
 <div class="ttc" id="aposition__tracker_8hpp_html"><div class="ttname"><a href="position__tracker_8hpp.html">position_tracker.hpp</a></div></div>
+<div class="ttc" id="apython__exports_8cpp_html_a55f6cd4796f0b986a8af2cd6debb9809"><div class="ttname"><a href="python__exports_8cpp.html#a55f6cd4796f0b986a8af2cd6debb9809">error</a></div><div class="ttdeci">const char char * error</div><div class="ttdef"><b>Definition</b> <a href="python__exports_8cpp_source.html#l00027">python_exports.cpp:27</a></div></div>
 <div class="ttc" id="aquote__event_8hpp_html"><div class="ttname"><a href="quote__event_8hpp.html">quote_event.hpp</a></div></div>
 <div class="ttc" id="arisk__manager_8hpp_html"><div class="ttname"><a href="risk__manager_8hpp.html">risk_manager.hpp</a></div></div>
 <div class="ttc" id="astrategy__base_8hpp_html"><div class="ttname"><a href="strategy__base_8hpp.html">strategy_base.hpp</a></div></div>

@@ -1,0 +1,21 @@
+<map id="slick::trader::python::PyBook" name="slick::trader::python::PyBook">
+<area shape="rect" id="Node000001" title=" " alt="" coords="74,688,214,777"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="38,512,114,584"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,581,84,622,95,663,100,673,94,673,90,665,78,624,76,586"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,307,133,396"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="72,408,77,512,72,512,71,414"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="144,503,296,592"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="210,590,185,665,180,674,176,671,180,663,206,594"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="156,296,283,408"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="221,405,222,487,217,486,219,410"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="148,151,281,223"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="217,235,221,297,215,296,216,240"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="146,5,173,78"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="155,75,158,102,164,126,169,137,164,137,159,128,153,102,155,80"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="257,5,284,78"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="258,80,244,128,240,136,235,134,239,126,260,75"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="317,316,435,388"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="356,399,335,442,307,481,283,505,279,501,303,477,330,439,353,403"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="370,151,389,223"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="380,221,380,299,375,298,378,225"/>
+</map>

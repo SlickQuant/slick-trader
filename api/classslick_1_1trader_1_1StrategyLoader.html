@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.12.0</span>
+   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.13.0</span>
    </div>
    <div id="projectbrief">Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard</div>
   </td>
@@ -97,7 +97,7 @@ $(function(){initNavTree('classslick_1_1trader_1_1StrategyLoader.html','','class
 <div class="dynheader">
 Collaboration diagram for slick::trader::StrategyLoader:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1trader_1_1StrategyLoader__coll__graph.svg" width="206" height="307"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1trader_1_1StrategyLoader__coll__graph.svg" width="206" height="368"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -109,10 +109,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a5213a2e44ab5d2077914cfdb1c771e19" id="r_a5213a2e44ab5d2077914cfdb1c771e19"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5213a2e44ab5d2077914cfdb1c771e19">StrategyLoader</a> (StrategyLoader &amp;&amp;)=delete</td></tr>
 <tr class="memitem:a188301bb0f85e842db97c471522ff24b" id="r_a188301bb0f85e842db97c471522ff24b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a4d428a1420eac8ce22cdc8eee935b6ba">StrategyLoader</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a188301bb0f85e842db97c471522ff24b">operator=</a> (<a class="el" href="#a4d428a1420eac8ce22cdc8eee935b6ba">StrategyLoader</a> &amp;&amp;)=delete</td></tr>
 <tr class="memitem:ab66dff471dff205d7a51ede589ba2e94" id="r_ab66dff471dff205d7a51ede589ba2e94"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classslick_1_1trader_1_1IStrategy.html">IStrategy</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab66dff471dff205d7a51ede589ba2e94">load</a> (const std::string &amp;library_path)</td></tr>
+<tr class="memitem:af537b8c9c6bf899b1bf689c8a665424f" id="r_af537b8c9c6bf899b1bf689c8a665424f"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classslick_1_1trader_1_1IStrategy.html">IStrategy</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af537b8c9c6bf899b1bf689c8a665424f">load_script</a> (const std::string &amp;host_library, const std::string &amp;script, const std::string &amp;<a class="el" href="python__exports_8cpp.html#ab40687d5031177b22ba69cfa3a0ddc38">host_config</a>, const std::string &amp;dll_directory={})</td></tr>
 <tr class="memitem:ab69a353d6d732fe4b29af6761acdf4fe" id="r_ab69a353d6d732fe4b29af6761acdf4fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab69a353d6d732fe4b29af6761acdf4fe">unload</a> ()</td></tr>
 <tr class="memitem:a39cb4c3c8a4387e7fe043356537276c2" id="r_a39cb4c3c8a4387e7fe043356537276c2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39cb4c3c8a4387e7fe043356537276c2">is_loaded</a> () const</td></tr>
 <tr class="memitem:a6741cc9dbce05d85307a933813dbd24f" id="r_a6741cc9dbce05d85307a933813dbd24f"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6741cc9dbce05d85307a933813dbd24f">get_library_path</a> () const</td></tr>
 <tr class="memitem:a38e2997533ef05257cb9e445aae70d24" id="r_a38e2997533ef05257cb9e445aae70d24"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38e2997533ef05257cb9e445aae70d24">get_last_error</a> () const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a61216ab7c1c9ea2356fc46b460c0b1cb" id="r_a61216ab7c1c9ea2356fc46b460c0b1cb"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61216ab7c1c9ea2356fc46b460c0b1cb">default_script_host_library</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
@@ -160,9 +165,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="strategy__loader_8cpp_source.html#l00014">14</a> of file <a class="el" href="strategy__loader_8cpp_source.html">strategy_loader.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__loader_8cpp_source.html#l00026">26</a> of file <a class="el" href="strategy__loader_8cpp_source.html">strategy_loader.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="strategy__loader_8cpp_source.html#l00136">unload()</a>.</p>
+<p class="reference">References <a class="el" href="strategy__loader_8cpp_source.html#l00220">unload()</a>.</p>
 
 </div>
 </div>
@@ -221,6 +226,35 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a61216ab7c1c9ea2356fc46b460c0b1cb" name="a61216ab7c1c9ea2356fc46b460c0b1cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61216ab7c1c9ea2356fc46b460c0b1cb">&#9670;&#160;</a></span>default_script_host_library()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string slick::trader::StrategyLoader::default_script_host_library </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="strategy__loader_8cpp_source.html#l00196">196</a> of file <a class="el" href="strategy__loader_8cpp_source.html">strategy_loader.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="strategy__loader_8cpp_source.html#l00021">SCRIPT_HOST_LIBRARY_EXTENSION</a>.</p>
+
+</div>
+</div>
 <a id="a38e2997533ef05257cb9e445aae70d24" name="a38e2997533ef05257cb9e445aae70d24"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a38e2997533ef05257cb9e445aae70d24">&#9670;&#160;</a></span>get_last_error()</h2>
 
@@ -244,7 +278,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="strategy__loader_8hpp_source.html#l00071">71</a> of file <a class="el" href="strategy__loader_8hpp_source.html">strategy_loader.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__loader_8hpp_source.html#l00080">80</a> of file <a class="el" href="strategy__loader_8hpp_source.html">strategy_loader.hpp</a>.</p>
 
 </div>
 </div>
@@ -271,7 +305,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="strategy__loader_8hpp_source.html#l00068">68</a> of file <a class="el" href="strategy__loader_8hpp_source.html">strategy_loader.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__loader_8hpp_source.html#l00077">77</a> of file <a class="el" href="strategy__loader_8hpp_source.html">strategy_loader.hpp</a>.</p>
 
 </div>
 </div>
@@ -298,9 +332,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="strategy__loader_8hpp_source.html#l00065">65</a> of file <a class="el" href="strategy__loader_8hpp_source.html">strategy_loader.hpp</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="strategy__loader_8cpp_source.html#l00018">load()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__loader_8hpp_source.html#l00074">74</a> of file <a class="el" href="strategy__loader_8hpp_source.html">strategy_loader.hpp</a>.</p>
 
 </div>
 </div>
@@ -319,9 +351,44 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="strategy__loader_8cpp_source.html#l00018">18</a> of file <a class="el" href="strategy__loader_8cpp_source.html">strategy_loader.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__loader_8cpp_source.html#l00130">130</a> of file <a class="el" href="strategy__loader_8cpp_source.html">strategy_loader.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="broker__status_8hpp_source.html#l00033">slick::trader::BrokerStatusRegistry::instance()</a>, <a class="el" href="strategy__loader_8hpp_source.html#l00065">is_loaded()</a>, <a class="el" href="istrategy_8hpp_source.html#l00030">slick::trader::STRATEGY_API_VERSION</a>, and <a class="el" href="strategy__loader_8cpp_source.html#l00136">unload()</a>.</p>
+<p class="reference">References <a class="el" href="strategy__loader_8cpp_source.html#l00220">unload()</a>.</p>
+
+</div>
+</div>
+<a id="af537b8c9c6bf899b1bf689c8a665424f" name="af537b8c9c6bf899b1bf689c8a665424f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af537b8c9c6bf899b1bf689c8a665424f">&#9670;&#160;</a></span>load_script()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classslick_1_1trader_1_1IStrategy.html">IStrategy</a> &gt; slick::trader::StrategyLoader::load_script </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>host_library</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>script</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>host_config</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dll_directory</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="strategy__loader_8cpp_source.html#l00164">164</a> of file <a class="el" href="strategy__loader_8cpp_source.html">strategy_loader.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="python__exports_8cpp_source.html#l00027">error</a>, <a class="el" href="python__exports_8cpp_source.html#l00027">host_config</a>, and <a class="el" href="strategy__loader_8cpp_source.html#l00220">unload()</a>.</p>
 
 </div>
 </div>
@@ -375,7 +442,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="#a4d428a1420eac8ce22cdc8eee935b6ba">StrategyLoader()</a>.</p>
+<p class="reference">References <a class="el" href="#a4d428a1420eac8ce22cdc8eee935b6ba">StrategyLoader()</a>, and <a class="el" href="python__exports_8cpp_source.html#l00027">host_config</a>.</p>
 
 </div>
 </div>
@@ -394,9 +461,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="strategy__loader_8cpp_source.html#l00136">136</a> of file <a class="el" href="strategy__loader_8cpp_source.html">strategy_loader.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__loader_8cpp_source.html#l00220">220</a> of file <a class="el" href="strategy__loader_8cpp_source.html">strategy_loader.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="strategy__loader_8cpp_source.html#l00014">~StrategyLoader()</a>, and <a class="el" href="strategy__loader_8cpp_source.html#l00018">load()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="strategy__loader_8cpp_source.html#l00026">~StrategyLoader()</a>, <a class="el" href="strategy__loader_8cpp_source.html#l00130">load()</a>, and <a class="el" href="strategy__loader_8cpp_source.html#l00164">load_script()</a>.</p>
 
 </div>
 </div>

@@ -9,5 +9,6 @@ var searchData=
   ['percentage_6',['PERCENTAGE',['../namespaceslick_1_1trader.html#a5187f89f68264e0057aecd2659a55abda21ee69ba26b6e644d4dddce593855d84',1,'slick::trader']]],
   ['pnl_5fupdate_7',['PNL_UPDATE',['../namespaceslick_1_1trader.html#a09f80b2257801a3249e8ab13171887b9a0957a2527b409793e58bf9484650f643',1,'slick::trader']]],
   ['position_5fupdate_8',['POSITION_UPDATE',['../namespaceslick_1_1trader.html#a09f80b2257801a3249e8ab13171887b9a5d067dd72933c1ae462bcff25d4fd1b1',1,'slick::trader']]],
-  ['pre_5fopen_9',['PRE_OPEN',['../namespaceslick_1_1trader.html#a5570176bc7a78cea89a86d5c01b0a93da25e019a90065951a0c1a32d81716d6c2',1,'slick::trader']]]
+  ['pre_5fopen_9',['PRE_OPEN',['../namespaceslick_1_1trader.html#a5570176bc7a78cea89a86d5c01b0a93da25e019a90065951a0c1a32d81716d6c2',1,'slick::trader']]],
+  ['prune_10',['PRUNE',['../namespaceslick_1_1trader.html#a8a09f04075087350805442ac384d6f2fa4b9d29da2df02b21e28fac56ee7db915',1,'slick::trader']]]
 ];

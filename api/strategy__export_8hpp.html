@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.12.0</span>
+   <div id="projectname">Slick Trader<span id="projectnumber">&#160;0.13.0</span>
    </div>
    <div id="projectbrief">Multi-broker algorithmic trading engine with plugin strategies and a live web dashboard</div>
   </td>
@@ -100,13 +100,19 @@ Include dependency graph for strategy_export.hpp:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="strategy__export_8hpp__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
+</div><div class="textblock"><div class="dynheader">
+This graph shows which files directly or indirectly include this file:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="strategy__export_8hpp__dep__incl.svg" width="210" height="131"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 </div>
 <p><a href="strategy__export_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a95a3631abb796df75bc431200e203039" id="r_a95a3631abb796df75bc431200e203039"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a>&#160;&#160;&#160;__attribute__((visibility(&quot;default&quot;)))</td></tr>
+<tr class="memitem:a95a3631abb796df75bc431200e203039" id="r_a95a3631abb796df75bc431200e203039"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a>&#160;&#160;&#160;<a class="el" href="python__exports_8cpp.html#ad2d769d8b2fbdd7c4eab7db15f168315">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
 <tr class="memitem:ad64654c8971f036fad4a2a056c8b07f6" id="r_ad64654c8971f036fad4a2a056c8b07f6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad64654c8971f036fad4a2a056c8b07f6">SLICK_TRADER_IMPORT</a></td></tr>
+<tr class="memitem:a73e9f3c0d8f5a8110f3b52b6d788c1db" id="r_a73e9f3c0d8f5a8110f3b52b6d788c1db"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73e9f3c0d8f5a8110f3b52b6d788c1db">SLICK_TRADER_EXPORT_HOST_HOOKS</a>()</td></tr>
 <tr class="memitem:ae6d6f478eeaf74b51405786a20b25620" id="r_ae6d6f478eeaf74b51405786a20b25620"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6d6f478eeaf74b51405786a20b25620">SLICK_TRADER_EXPORT_STRATEGY</a>(StrategyClass)</td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -117,12 +123,42 @@ Macros</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SLICK_TRADER_EXPORT&#160;&#160;&#160;__attribute__((visibility(&quot;default&quot;)))</td>
+          <td class="memname">#define SLICK_TRADER_EXPORT&#160;&#160;&#160;<a class="el" href="python__exports_8cpp.html#ad2d769d8b2fbdd7c4eab7db15f168315">__attribute__</a>((visibility(&quot;default&quot;)))</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="strategy__export_8hpp_source.html#l00011">11</a> of file <a class="el" href="strategy__export_8hpp_source.html">strategy_export.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a73e9f3c0d8f5a8110f3b52b6d788c1db" name="a73e9f3c0d8f5a8110f3b52b6d788c1db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73e9f3c0d8f5a8110f3b52b6d788c1db">&#9670;&#160;</a></span>SLICK_TRADER_EXPORT_HOST_HOOKS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SLICK_TRADER_EXPORT_HOST_HOOKS</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_define" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a> uint32_t get_strategy_api_version() { \</div>
+<div class="line">        <span class="keywordflow">return</span> <a class="code hl_variable" href="namespaceslick_1_1trader.html#ad5336c59c0f1d84bd8ca58772f9480af">slick::trader::STRATEGY_API_VERSION</a>; \</div>
+<div class="line">    } \</div>
+<div class="line">    <a class="code hl_define" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a> <span class="keywordtype">void</span> set_logger_instance(slick::logger::Logger* logger) { \</div>
+<div class="line">        slick::logger::Logger::set_instance(logger); \</div>
+<div class="line">    } \</div>
+<div class="line">    <a class="code hl_define" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a> <span class="keywordtype">void</span> set_broker_status_registry(slick::trader::BrokerStatusRegistry* registry) { \</div>
+<div class="line">        slick::trader::BrokerStatusRegistry::set_instance(registry); \</div>
+<div class="line">    }</div>
+<div class="ttc" id="anamespaceslick_1_1trader_html_ad5336c59c0f1d84bd8ca58772f9480af"><div class="ttname"><a href="namespaceslick_1_1trader.html#ad5336c59c0f1d84bd8ca58772f9480af">slick::trader::STRATEGY_API_VERSION</a></div><div class="ttdeci">constexpr uint32_t STRATEGY_API_VERSION</div><div class="ttdef"><b>Definition</b> <a href="istrategy_8hpp_source.html#l00030">istrategy.hpp:30</a></div></div>
+<div class="ttc" id="astrategy__export_8hpp_html_a95a3631abb796df75bc431200e203039"><div class="ttname"><a href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a></div><div class="ttdeci">#define SLICK_TRADER_EXPORT</div><div class="ttdef"><b>Definition</b> <a href="strategy__export_8hpp_source.html#l00011">strategy_export.hpp:11</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="strategy__export_8hpp_source.html#l00028">28</a> of file <a class="el" href="strategy__export_8hpp_source.html">strategy_export.hpp</a>.</p>
 
 </div>
 </div>
@@ -141,13 +177,11 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> { \</div>
-<div class="line">        <a class="code hl_define" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a> uint32_t get_strategy_api_version() { \</div>
-<div class="line">            <span class="keywordflow">return</span> <a class="code hl_variable" href="namespaceslick_1_1trader.html#ad5336c59c0f1d84bd8ca58772f9480af">slick::trader::STRATEGY_API_VERSION</a>; \</div>
-<div class="line">        } \</div>
+<div class="line">        SLICK_TRADER_EXPORT_HOST_HOOKS() \</div>
 <div class="line">        <a class="code hl_define" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a> <a class="code hl_class" href="classslick_1_1trader_1_1IStrategy.html">slick::trader::IStrategy</a>* create_strategy() { \</div>
 <div class="line">            <span class="keywordflow">return</span> <span class="keyword">new</span> StrategyClass(); \</div>
 <div class="line">        } \</div>
-<div class="line">        <a class="code hl_define" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a> <span class="keywordtype">void</span> destroy_strategy(slick::trader::IStrategy* strategy) { \</div>
+<div class="line">        <a class="code hl_define" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a> <span class="keywordtype">void</span> destroy_strategy(<a class="code hl_class" href="classslick_1_1trader_1_1IStrategy.html">slick::trader::IStrategy</a>* strategy) { \</div>
 <div class="line">            <span class="keyword">delete</span> strategy; \</div>
 <div class="line">        } \</div>
 <div class="line">        <a class="code hl_define" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a> <span class="keyword">const</span> <span class="keywordtype">char</span>* get_strategy_name() { \</div>
@@ -158,19 +192,11 @@ Macros</h2></td></tr>
 <div class="line">            <span class="keyword">static</span> StrategyClass instance; \</div>
 <div class="line">            <span class="keywordflow">return</span> instance.version(); \</div>
 <div class="line">        } \</div>
-<div class="line">        <a class="code hl_define" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a> <span class="keywordtype">void</span> set_logger_instance(slick::logger::Logger* logger) { \</div>
-<div class="line">            slick::logger::Logger::set_instance(logger); \</div>
-<div class="line">        } \</div>
-<div class="line">        <a class="code hl_define" href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a> <span class="keywordtype">void</span> set_broker_status_registry(slick::trader::BrokerStatusRegistry* registry) { \</div>
-<div class="line">            slick::trader::BrokerStatusRegistry::set_instance(registry); \</div>
-<div class="line">        } \</div>
 <div class="line">    }</div>
 <div class="ttc" id="aclassslick_1_1trader_1_1IStrategy_html"><div class="ttname"><a href="classslick_1_1trader_1_1IStrategy.html">slick::trader::IStrategy</a></div><div class="ttdef"><b>Definition</b> <a href="istrategy_8hpp_source.html#l00035">istrategy.hpp:35</a></div></div>
 <div class="ttc" id="aclassslick_1_1trader_1_1IStrategy_html_a8edae344881b1a2ad877eab3d01eb645"><div class="ttname"><a href="classslick_1_1trader_1_1IStrategy.html#a8edae344881b1a2ad877eab3d01eb645">slick::trader::IStrategy::name</a></div><div class="ttdeci">virtual const char * name() const =0</div></div>
-<div class="ttc" id="anamespaceslick_1_1trader_html_ad5336c59c0f1d84bd8ca58772f9480af"><div class="ttname"><a href="namespaceslick_1_1trader.html#ad5336c59c0f1d84bd8ca58772f9480af">slick::trader::STRATEGY_API_VERSION</a></div><div class="ttdeci">constexpr uint32_t STRATEGY_API_VERSION</div><div class="ttdef"><b>Definition</b> <a href="istrategy_8hpp_source.html#l00030">istrategy.hpp:30</a></div></div>
-<div class="ttc" id="astrategy__export_8hpp_html_a95a3631abb796df75bc431200e203039"><div class="ttname"><a href="#a95a3631abb796df75bc431200e203039">SLICK_TRADER_EXPORT</a></div><div class="ttdeci">#define SLICK_TRADER_EXPORT</div><div class="ttdef"><b>Definition</b> <a href="strategy__export_8hpp_source.html#l00011">strategy_export.hpp:11</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="strategy__export_8hpp_source.html#l00025">25</a> of file <a class="el" href="strategy__export_8hpp_source.html">strategy_export.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="strategy__export_8hpp_source.html#l00039">39</a> of file <a class="el" href="strategy__export_8hpp_source.html">strategy_export.hpp</a>.</p>
 
 </div>
 </div>

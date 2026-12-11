@@ -1,0 +1,12 @@
+<map id="slick&#45;trader/strategy/script/script_context.hpp" name="slick&#45;trader/strategy/script/script_context.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="132,5,317,50"/>
+<area shape="rect" id="Node000002" href="$python__runtime_8cpp.html" title=" " alt="" coords="5,174,206,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,61,153,79,134,99,117,138,109,174,105,172,112,137,130,97,149,75,175,57"/>
+<area shape="rect" id="Node000003" href="$script__api_8hpp.html" title=" " alt="" coords="144,98,305,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,64,227,99,222,96,223,68"/>
+<area shape="rect" id="Node000005" href="$script__context_8cpp.html" title=" " alt="" coords="329,98,527,126"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="293,54,398,97,393,98,292,59"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="193,134,128,176,125,171,188,134"/>
+<area shape="rect" id="Node000004" href="$python__bindings_8cpp.html" title=" " alt="" coords="230,174,434,201"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="257,132,316,173,310,173,255,137"/>
+</map>

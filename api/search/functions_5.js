@@ -1,20 +1,13 @@
 var searchData=
 [
-  ['feed_0',['feed',['../classslick_1_1trader_1_1StreamAssembler.html#a351a29e5b7c8afeb441bbf7b432ebd3f',1,'slick::trader::StreamAssembler']]],
-  ['feeds_1',['feeds',['../classslick_1_1trader_1_1SimControl.html#ad5eac4c7a2aa958806c9d9bd22ed414c',1,'slick::trader::SimControl']]],
-  ['fill_5fdispatched_2',['fill_dispatched',['../classslick_1_1trader_1_1PositionTracker.html#ab99e1266f6fa7b4d2128077477c057ef',1,'slick::trader::PositionTracker']]],
-  ['fill_5fhandled_3',['fill_handled',['../classslick_1_1trader_1_1PositionTracker.html#a8618bc4ab36c27c81bcecd7df3b007bb',1,'slick::trader::PositionTracker']]],
-  ['fillhistory_4',['FillHistory',['../classslick_1_1trader_1_1FillHistory.html#a6fcb98c68d43996f5ea72b10d8242515',1,'slick::trader::FillHistory']]],
-  ['filljournal_5',['FillJournal',['../classslick_1_1trader_1_1FillJournal.html#a5e8a7cf9fda961b63525f16ab3f2ad69',1,'slick::trader::FillJournal']]],
-  ['fills_6',['fills',['../classslick_1_1trader_1_1FillJournal.html#a04dd732f3db57e56759b58635ca195fd',1,'slick::trader::FillJournal']]],
-  ['find_7',['find',['../classslick_1_1trader_1_1OrderBookPublisher.html#afa7ad3d3be01eed0346a02b1d3e397ac',1,'slick::trader::OrderBookPublisher::find()'],['../classslick_1_1trader_1_1BrokerRegistry.html#a63924af3d92a2e261996a0b868e767ca',1,'slick::trader::BrokerRegistry::find()'],['../classslick_1_1trader_1_1MdRequestQueues.html#abc352aa0a7ddbe6c16ebecb08e8b2769',1,'slick::trader::MdRequestQueues::find()']]],
-  ['flush_8',['flush',['../classslick_1_1trader_1_1LevelBook.html#ae3258823f7213643cf3b0d5919c5b544',1,'slick::trader::LevelBook::flush()'],['../classslick_1_1trader_1_1PositionStore.html#a83df1c6a87ec6a660e4461b621aadb32',1,'slick::trader::PositionStore::flush()'],['../classslick_1_1trader_1_1MappedFile.html#ad8c325f1495518a4d62ae4356586b4a1',1,'slick::trader::MappedFile::flush()']]],
-  ['for_5feach_9',['for_each',['../classslick_1_1trader_1_1InstrumentDirectory.html#a8b5158a1be0a4857203d437658313e95',1,'slick::trader::InstrumentDirectory::for_each()'],['../classslick_1_1trader_1_1SlotStore.html#a7ec2110253a796f4bce7a22c7b77f194',1,'slick::trader::SlotStore::for_each()'],['../classslick_1_1trader_1_1PositionStore.html#a09bd28e69c41dc94789da3d07e6ae5b1',1,'slick::trader::PositionStore::for_each()'],['../classslick_1_1trader_1_1Level2Book.html#a7eaff220d622713a9669a20e1f1d6c1b',1,'slick::trader::Level2Book::for_each()']]],
-  ['for_5feach_5flevel_10',['for_each_level',['../classslick_1_1trader_1_1LevelBook.html#a38aa0d63cb9b3e449ce3972e5a51f8ea',1,'slick::trader::LevelBook']]],
-  ['for_5feach_5flisted_11',['for_each_listed',['../classslick_1_1trader_1_1ManualStrategy.html#ae981b7461e026696a75247b19d01308a',1,'slick::trader::ManualStrategy']]],
-  ['for_5feach_5fpart_12',['for_each_part',['../namespaceslick_1_1trader.html#a57957de8b7e4008e30d5b95a8db4c34c',1,'slick::trader']]],
-  ['from_5fjson_13',['from_json',['../classslick_1_1trader_1_1FeeTable.html#aef4f140a2a29db1ff6342b2e39d388ce',1,'slick::trader::FeeTable::from_json()'],['../structslick_1_1trader_1_1StrategyConfig.html#aa874008961ddd720c696acb67ed90bb9',1,'slick::trader::StrategyConfig::from_json()']]],
-  ['from_5fprice_5ft_14',['from_price_t',['../namespaceslick_1_1trader.html#a2528e4815374891cbd9d689073840b45',1,'slick::trader']]],
-  ['from_5fqty_5ft_15',['from_qty_t',['../namespaceslick_1_1trader.html#ad69fdc47b4911ab22e647a220f81338c',1,'slick::trader']]],
-  ['from_5fratio_16',['from_ratio',['../classslick_1_1trader_1_1PriceScale.html#a6f8d2da6401f450d8eddf297927aef4c',1,'slick::trader::PriceScale']]]
+  ['enabled_0',['enabled',['../structslick_1_1trader_1_1SimControlConfig.html#a614ae56d24be421bef59ec6a90208e59',1,'slick::trader::SimControlConfig']]],
+  ['end_1',['end',['../classslick_1_1trader_1_1CoinbaseOrderStates.html#a96470ff6e40a543ac8df3dafaa686a10',1,'slick::trader::CoinbaseOrderStates']]],
+  ['end_5fof_5fevent_2',['end_of_event',['../classslick_1_1trader_1_1OrderBookPublisher.html#a708200d11b45e6c0a936120e5a20655f',1,'slick::trader::OrderBookPublisher']]],
+  ['ended_3',['ended',['../classslick_1_1trader_1_1CoinbaseOrderStates.html#a8a33a8a2e7d764cd44c6813af06a3264',1,'slick::trader::CoinbaseOrderStates']]],
+  ['env_5for_4',['env_or',['../namespaceslick_1_1trader.html#a12337909f98671fd08792dd0206281da',1,'slick::trader']]],
+  ['environment_5',['environment',['../classslick_1_1trader_1_1SimControl.html#aaad8ec4bcdba1a9d60a20d1f3ad349f6',1,'slick::trader::SimControl']]],
+  ['environment_5fis_6',['environment_is',['../namespaceslick_1_1trader.html#a683a4add3f32e0489022c0b3154ac70f',1,'slick::trader']]],
+  ['erase_5fstrategy_7',['erase_strategy',['../classslick_1_1trader_1_1PositionStore.html#a3429f277b21a869ae81dab7b8365ce2a',1,'slick::trader::PositionStore']]],
+  ['event_8',['Event',['../structslick_1_1trader_1_1Event.html#aabd5389d2d8f37000eb7b4e7b70a1e60',1,'slick::trader::Event']]],
+  ['event_5ftime_5fns_9',['event_time_ns',['../classslick_1_1trader_1_1Level2Book.html#a5c736ba40d06e2ef1e683be1af6e8a1d',1,'slick::trader::Level2Book']]]
 ];

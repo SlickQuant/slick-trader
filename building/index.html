@@ -476,6 +476,8 @@
       
         
       
+        
+      
     
     
     
@@ -536,6 +538,34 @@
     
   
     Writing a strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-strategy-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python strategies
   
 
     
@@ -1555,7 +1585,17 @@ CMake fetches that version with <code>FetchContent</code>.</p>
 <td><code>find_package(GTest CONFIG REQUIRED)</code> in <code>tests/</code>, only when <code>SLICK_TRADER_BUILD_TESTS</code> is ON</td>
 </tr>
 <tr>
-<td>Python3, Lua 5.4</td>
+<td>Python 3.10+ (<code>Interpreter</code>, <code>Development.Embed</code>)</td>
+<td>none</td>
+<td>Optional, for the Python strategy module. Needs a <code>libpython</code>, not just the interpreter</td>
+</tr>
+<tr>
+<td><code>pybind11</code></td>
+<td>3.0</td>
+<td>Only with Python. Package, else fetched at <code>v3.0.1</code></td>
+</tr>
+<tr>
+<td>Lua 5.4</td>
 <td>none</td>
 <td>Optional. See the options table</td>
 </tr>
@@ -1674,7 +1714,7 @@ dashboard to <code>share/slick-trader/web</code>.</p>
 <tr>
 <td><code>SLICK_TRADER_ENABLE_PYTHON_STRATEGY</code></td>
 <td>ON</td>
-<td>Look for Python3 development files and define <code>SLICK_TRADER_PYTHON_SUPPORT</code>. Nothing in the code reads that define yet</td>
+<td>Build <code>slick_trader_python</code>, the module that runs <code>.py</code> strategies, when Python 3.10+ is found. It lands next to the executable. OFF, or no Python, builds nothing of it. See <a href="../python-strategy-guide/">Python strategies</a></td>
 </tr>
 <tr>
 <td><code>SLICK_TRADER_ENABLE_LUA_STRATEGY</code></td>

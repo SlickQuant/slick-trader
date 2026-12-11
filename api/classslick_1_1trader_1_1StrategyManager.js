@@ -11,6 +11,7 @@ var classslick_1_1trader_1_1StrategyManager =
     [ "is_running", "classslick_1_1trader_1_1StrategyManager.html#a02709f9e14a51f94f26a352d5ecfd0c1", null ],
     [ "load_strategies", "classslick_1_1trader_1_1StrategyManager.html#adb261f3ed809c8455e67906e48c0fb2c", null ],
     [ "manual", "classslick_1_1trader_1_1StrategyManager.html#a7ef0706cee14c57b5bc9cd6ff9fe4fcf", null ],
+    [ "poll_strategies", "classslick_1_1trader_1_1StrategyManager.html#a43583025d4e591774c80e5a74a8bd0bd", null ],
     [ "process_event", "classslick_1_1trader_1_1StrategyManager.html#a5e477df0107a4671703347a76072b4a3", null ],
     [ "shutdown", "classslick_1_1trader_1_1StrategyManager.html#aef0065363b3f26b4c7ad26429353ce3b", null ],
     [ "start", "classslick_1_1trader_1_1StrategyManager.html#a15fcda0f3fa4eb7d792aa1e27612dd58", null ],

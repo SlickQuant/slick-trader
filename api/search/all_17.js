@@ -16,6 +16,7 @@ var searchData=
   ['workspacestore_13',['WorkspaceStore',['../classslick_1_1trader_1_1WorkspaceStore.html',1,'slick::trader']]],
   ['write_5fjson_14',['write_json',['../classslick_1_1trader_1_1FillHistory.html#a852bad0a0a572b164c471e1a32fd8519',1,'slick::trader::FillHistory']]],
   ['write_5flevel2_5fmessage_15',['write_level2_message',['../namespaceslick_1_1trader.html#a1abb9b90733b1558275cda8f2ddfff60',1,'slick::trader']]],
-  ['write_5ftrade_5fmessage_16',['write_trade_message',['../namespaceslick_1_1trader.html#a2e5505005b2c544067f1db7d5e638702',1,'slick::trader']]],
-  ['ws_5furl_17',['ws_url',['../classslick_1_1trader_1_1CoinbaseMDConnector.html#a4218e7ff934435b47617db0a2ed50810',1,'slick::trader::CoinbaseMDConnector']]]
+  ['write_5fslot_16',['write_slot',['../classslick_1_1trader_1_1TripleBuffer.html#a4cee25c3f4fb5f3df90615d716d79bd0',1,'slick::trader::TripleBuffer']]],
+  ['write_5ftrade_5fmessage_17',['write_trade_message',['../namespaceslick_1_1trader.html#a2e5505005b2c544067f1db7d5e638702',1,'slick::trader']]],
+  ['ws_5furl_18',['ws_url',['../classslick_1_1trader_1_1CoinbaseMDConnector.html#a4218e7ff934435b47617db0a2ed50810',1,'slick::trader::CoinbaseMDConnector']]]
 ];
