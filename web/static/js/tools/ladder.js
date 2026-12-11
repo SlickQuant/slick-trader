@@ -12,6 +12,7 @@ import { local, session } from '../core/store.js';
 import { setWindowParams } from '../core/windows.js';
 import * as bus from '../core/bus.js';
 import { Picker, useInstruments } from '../components/picker.js';
+import { dropMovedClicks, fitColumns } from './ladder-columns.js';
 
 // Ticks for instruments whose broker names none.
 const FALLBACK_TICKS = { 'ES': 0.25, 'NQ': 0.25 };
@@ -28,9 +29,11 @@ const onGrid = (instrument) => GRID_BROKERS.has(instruments.brokerFor(instrument
 const SETTINGS_KEY = 'ladder.settings';
 const DEFAULT_SETTINGS = {
     confirmOrders: true, autoCenter: false, showWork: true, showLtq: true, emptyRows: 'show', rowHeight: 20,
+    fontSize: 12,
 };
 const EMPTY_ROWS = { show: 'Show', hide: 'Hide' };
 const ROW_HEIGHTS = [16, 18, 20, 24, 28];
+const FONT_SIZES = [10, 11, 12, 13, 14, 16, 18];
 const sameSettings = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // This window's settings, kept across a reload, else those a workspace opened it with. Keys it no
@@ -49,6 +52,9 @@ function initialSettings(params) {
     const settings = { ...DEFAULT_SETTINGS, ...Object.fromEntries(known) };
     if (!Object.hasOwn(EMPTY_ROWS, settings.emptyRows)) {
         settings.emptyRows = DEFAULT_SETTINGS.emptyRows;
+    }
+    if (!FONT_SIZES.includes(settings.fontSize)) {
+        settings.fontSize = DEFAULT_SETTINGS.fontSize;
     }
     return settings;
 }
@@ -141,6 +147,7 @@ export class LadderView {
         this.container = container;
         this.handlers = handlers;
         this.ladder = null;
+        this.undropClicks = null;   // removes dropMovedClicks' window listener
         this.instrument = null;
         this.tick = 0;
         this.orders = new Map();   // order_id -> workingOrder(), every instrument's
@@ -193,6 +200,8 @@ export class LadderView {
             },
         });
         keepEmptyRowPrices(this.ladder.renderer);
+        fitColumns(this.ladder.renderer, settings.fontSize);
+        this.undropClicks = dropMovedClicks(this.ladder);
         this.pushRows(this.shownRows());
     }
 
@@ -202,6 +211,8 @@ export class LadderView {
         } catch (error) {
             console.error('[Ladder] Error destroying the ladder:', error);
         }
+        this.undropClicks?.();
+        this.undropClicks = null;
         this.ladder = null;
         this.container.replaceChildren();
     }
@@ -406,6 +417,11 @@ function SettingsDialog({ settings, grid, onSave, onClose }) {
                 <label class="field"><span>Row height</span>
                     <select value=${draft.rowHeight} onChange=${(e) => set('rowHeight', parseInt(e.target.value))}>
                         ${ROW_HEIGHTS.map((h) => html`<option value=${h}>${h}px</option>`)}
+                    </select>
+                </label>
+                <label class="field"><span>Font size</span>
+                    <select value=${draft.fontSize} onChange=${(e) => set('fontSize', parseInt(e.target.value))}>
+                        ${FONT_SIZES.map((s) => html`<option value=${s}>${s}px</option>`)}
                     </select>
                 </label>
                 <div class="form-hint">For this ladder only. A workspace saved with it keeps them.</div>

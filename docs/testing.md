@@ -28,6 +28,15 @@ before anything logs. The console shows errors only. The logger level is `warn`,
 the `LogCount` sink (below), so a test can assert that a line was logged. Several tests drive the "foreign
 order ignored" paths on purpose, which are chatty at debug level.
 
+The dashboard's scripts have node tests under `tests/web/`, run by node's own test runner against the
+vendored libraries with a stand-in canvas. CTest registers them (`web.ladder_columns`) when CMake finds
+`node` 18.1 or later, and skips them otherwise. `web/static/js/tools/package.json` declares those scripts
+ES modules, so node needs no module detection to import them. Run them directly with:
+
+```bash
+node --test tests/web/ladder_columns.test.mjs
+```
+
 ## Layout
 
 | Path | Role |
@@ -38,6 +47,7 @@ order ignored" paths on purpose, which are chatty at debug level.
 | `tests/fake_sim.hpp` | A fake slick-sim CLI port |
 | `tests/raw_client.hpp` | A raw-socket HTTP and WebSocket client |
 | `tests/log_count.hpp` | Counts log lines by text |
+| `tests/web/*.test.mjs` | Node tests of the dashboard's scripts |
 | `tests/probe_plugin.cpp`, `tests/stale_plugin.cpp` | The two test plugins |
 
 ## Fixtures

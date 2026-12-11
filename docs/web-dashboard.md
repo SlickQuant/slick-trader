@@ -235,6 +235,14 @@ swallows that one menu.
 | Show columns | Work and LTQ on | Hides either column |
 | Empty price rows | Show | Only on a CME or ICE ladder, see below |
 | Row height | 20 px | 16, 18, 20, 24 or 28 |
+| Font size | 12 px | 10, 11, 12, 13, 14, 16 or 18. Columns size to it |
+
+Each column is as wide as the wider of its title and the widest text on screen, in the chosen font.
+A ladder of small sizes is narrow and widens only as its text does. The library draws in 14px with
+every column at least 66.7px, so `js/tools/ladder-columns.js` patches each ladder's renderer for
+this, as `ladder.js` does its centring. A column can widen between a click's press and its release
+(or a tap's touch and lift), as Work does when an order comes in at that price. When that puts
+another column under the pointer, the click is dropped, so a press on Bid can't cancel Work orders.
 
 They last through a reload (kept in the window's `sessionStorage`) and a workspace saves them with the
 ladder, but only the ones that differ from the defaults. A new ladder starts on the defaults.
@@ -396,7 +404,8 @@ web/static/
   js/core/                     api, websocket, connection, health, sim, windows, bus, instruments,
                                log, notify, load, store, hooks, html
   js/components/               picker, strategies, workspaces, env-bar, sim-panel, icons
-  js/tools/                    ladder, order (the Ticket), orders, fills, positions, pnl, log
+  js/tools/                    ladder (and ladder-columns, its column widths and font), order (the
+                               Ticket), orders, fills, positions, pnl, log
 ```
 
 ### Updating the vendored libraries

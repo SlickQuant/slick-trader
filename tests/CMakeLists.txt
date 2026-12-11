@@ -106,3 +106,27 @@ gtest_discover_tests(slick-trader-tests
     DISCOVERY_MODE PRE_TEST
     PROPERTIES TIMEOUT 60
 )
+
+# The dashboard's scripts, under node's own test runner against the vendored libraries. It needs node
+# 18.1 or later for `node --test`. js/tools/package.json declares those scripts ES modules, so no
+# module detection is needed. Skipped without such a node: nothing else in the build needs it.
+find_program(SLICK_TRADER_NODE node)
+set(_slick_trader_node_version "")
+if(SLICK_TRADER_NODE)
+    execute_process(COMMAND ${SLICK_TRADER_NODE} --version
+        OUTPUT_VARIABLE _slick_trader_node_version OUTPUT_STRIP_TRAILING_WHITESPACE
+        RESULT_VARIABLE _slick_trader_node_result ERROR_QUIET)
+    if(_slick_trader_node_result EQUAL 0)
+        string(REGEX REPLACE "^v" "" _slick_trader_node_version "${_slick_trader_node_version}")
+    else()
+        set(_slick_trader_node_version "")
+    endif()
+endif()
+if(_slick_trader_node_version AND _slick_trader_node_version VERSION_GREATER_EQUAL 18.1)
+    add_test(NAME web.ladder_columns
+        COMMAND ${SLICK_TRADER_NODE} --test ${CMAKE_CURRENT_SOURCE_DIR}/web/ladder_columns.test.mjs)
+    set_tests_properties(web.ladder_columns PROPERTIES TIMEOUT 60)
+else()
+    message(STATUS "node 18.1 or later not found (${SLICK_TRADER_NODE} ${_slick_trader_node_version}): "
+                   "the dashboard's script tests are skipped")
+endif()
