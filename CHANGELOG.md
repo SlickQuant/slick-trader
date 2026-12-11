@@ -1,3 +1,20 @@
+# v0.13.0 - 12-08-2026
+
+## Added
+
+- Strategies in Python. A `.py` file in the plugins folder runs as a strategy when an enabled strategy
+  config names it in `script` (optionally pinned by `sha256`). It runs on its own Python thread in the
+  new `slick_trader_python` module, and the engine treats it like any strategy: risk limits, order
+  ownership, positions, REST control and halts all apply. Market data and orders cross lock-free queues,
+  so a slow script loses quotes (they conflate) and never stalls the engine. An exception or a callback
+  over `callback_budget_ms` halts that strategy and cancels its orders. See `docs/python-strategy-guide.md`
+  and the examples `strategies/python/quoter.py` and `market_maker.py`.
+
+## Changed
+
+- `SLICK_TRADER_ENABLE_PYTHON_STRATEGY` now builds that module, with pybind11, when Python 3.10+ is found.
+  It no longer defines `SLICK_TRADER_PYTHON_SUPPORT`.
+
 # v0.12.0 - 12-07-2026
 
 ## Added

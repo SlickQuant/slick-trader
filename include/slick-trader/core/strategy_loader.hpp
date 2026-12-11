@@ -58,6 +58,15 @@ public:
     // Returns nullptr on failure
     std::shared_ptr<IStrategy> load(const std::string& library_path);
 
+    // Load a Python script through the script host module (slick_trader_python).
+    // host_config is the module's JSON settings. dll_directory, on Windows, is where it finds the
+    // python3xx.dll the module needs when that is not on PATH. Returns nullptr on failure.
+    std::shared_ptr<IStrategy> load_script(const std::string& host_library, const std::string& script,
+                                           const std::string& host_config, const std::string& dll_directory = {});
+
+    // The script host module next to the executable, e.g. <exe dir>/slick_trader_python.dll
+    static std::string default_script_host_library();
+
     // Unload a previously loaded strategy
     void unload();
 
@@ -78,6 +87,14 @@ private:
     using GetVersionFunc = const char* (*)();
     using SetLoggerFunc = void (*)(slick::logger::Logger*);
     using SetBrokerStatusFunc = void (*)(BrokerStatusRegistry*);
+    using CreateScriptFunc = IStrategy* (*)(const char* script, const char* host_config, char* error, size_t error_size);
+
+    // Open the library, find the exports, check the API version and point the plugin at the
+    // host's logger and registry. False (with last_error_ set where useful) after unload() on failure.
+    bool open_library(const std::string& library_path, const std::string& dll_directory = {});
+    void* find_symbol(const char* name) const;
+    // Wrap raw in a shared_ptr that destroys it through the library, which then stays loaded.
+    std::shared_ptr<IStrategy> adopt(IStrategy* raw);
 
     void* handle_{nullptr};
     std::string library_path_;

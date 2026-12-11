@@ -19,14 +19,26 @@
 // get_strategy_api_version() is the STRATEGY_API_VERSION it was built against: StrategyLoader
 // loads only its own.
 //
+// SLICK_TRADER_EXPORT_HOST_HOOKS() is the version and set_* part, for the Python module to reuse
+// (inside extern "C").
+//
 // The set_* entry points exist because a plugin links slick-trader-core statically
 // and therefore owns private copies of the host's singletons. StrategyLoader calls
 // them before create_strategy() to redirect the plugin at the host's instances.
+#define SLICK_TRADER_EXPORT_HOST_HOOKS() \
+    SLICK_TRADER_EXPORT uint32_t get_strategy_api_version() { \
+        return slick::trader::STRATEGY_API_VERSION; \
+    } \
+    SLICK_TRADER_EXPORT void set_logger_instance(slick::logger::Logger* logger) { \
+        slick::logger::Logger::set_instance(logger); \
+    } \
+    SLICK_TRADER_EXPORT void set_broker_status_registry(slick::trader::BrokerStatusRegistry* registry) { \
+        slick::trader::BrokerStatusRegistry::set_instance(registry); \
+    }
+
 #define SLICK_TRADER_EXPORT_STRATEGY(StrategyClass) \
     extern "C" { \
-        SLICK_TRADER_EXPORT uint32_t get_strategy_api_version() { \
-            return slick::trader::STRATEGY_API_VERSION; \
-        } \
+        SLICK_TRADER_EXPORT_HOST_HOOKS() \
         SLICK_TRADER_EXPORT slick::trader::IStrategy* create_strategy() { \
             return new StrategyClass(); \
         } \
@@ -40,11 +52,5 @@
         SLICK_TRADER_EXPORT const char* get_strategy_version() { \
             static StrategyClass instance; \
             return instance.version(); \
-        } \
-        SLICK_TRADER_EXPORT void set_logger_instance(slick::logger::Logger* logger) { \
-            slick::logger::Logger::set_instance(logger); \
-        } \
-        SLICK_TRADER_EXPORT void set_broker_status_registry(slick::trader::BrokerStatusRegistry* registry) { \
-            slick::trader::BrokerStatusRegistry::set_instance(registry); \
         } \
     }

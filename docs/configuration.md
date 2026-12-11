@@ -189,7 +189,8 @@ The block must be an object. An array (the old inline layout) makes `config.valu
 | Key | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `enabled` | bool | `true` | When false the manager exists but loads nothing, not even `MANUAL` |
-| `strategy_plugins_folder` | string | `"strategies"` | Created if it is missing. Every file with the platform's plugin extension (`.dll`, `.so`, `.dylib`) in it is tried as a plugin, in sorted order |
+| `strategy_plugins_folder` | string | `"strategies"` | Created if it is missing. Every file with the platform's plugin extension (`.dll`, `.so`, `.dylib`) in it is tried as a plugin, in sorted order. A `.py` file loads only when an enabled strategy config names it in `script` |
+| `python` | object | none | Settings of the Python strategy module: `host_library`, `executable`, `home`, `dll_directory`, `callback_budget_ms`, `stop_timeout_ms`, `init_timeout_ms`. See [Python strategies](python-strategy-guide.md) |
 | `strategy_configs_folder` | string | the plugins folder | Where `*.config.json` files are scanned |
 | `TOB_queue_size` | int | `1048576` | Buffer for the top-of-book producer the manager publishes on the event bus |
 | `TOB_control_size` | int | `65536` | Its control area |

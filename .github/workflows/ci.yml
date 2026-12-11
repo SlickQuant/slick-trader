@@ -22,6 +22,11 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    # The Python strategy module embeds this interpreter; a release needs the same minor version.
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
     - name: Clone vcpkg
       shell: bash
       run: git clone --depth 1 https://github.com/microsoft/vcpkg.git "${{ runner.temp }}/vcpkg"
@@ -152,6 +157,7 @@ jobs:
         Copy-Item build/src/Release/*.dll -Destination release-stage -ErrorAction SilentlyContinue
         Copy-Item "${{ runner.temp }}\vcpkg\installed\x64-windows\bin\*.dll" -Destination release-stage -ErrorAction SilentlyContinue
         Copy-Item build/strategies/Release/*.dll -Destination release-stage/strategies
+        Copy-Item strategies/python/* -Destination release-stage/strategies
 
     - name: Stage release artifact (Linux)
       if: matrix.build_type == 'Release' && runner.os == 'Linux'
@@ -161,6 +167,8 @@ jobs:
         cp build/src/slick-trader release-stage/
         cp "${{ runner.temp }}/vcpkg/installed/x64-linux/lib/"*.so* release-stage/ 2>/dev/null || true
         cp build/strategies/*.so release-stage/strategies/
+        cp build/src/slick_trader_python.so release-stage/
+        cp strategies/python/* release-stage/strategies/
 
     - name: Stage release artifact (macOS)
       if: matrix.build_type == 'Release' && runner.os == 'macOS'
@@ -170,6 +178,8 @@ jobs:
         cp build/src/slick-trader release-stage/
         cp "${{ runner.temp }}/vcpkg/installed/arm64-osx/lib/"*.dylib release-stage/ 2>/dev/null || true
         cp build/strategies/*.dylib release-stage/strategies/
+        cp build/src/slick_trader_python.dylib release-stage/
+        cp strategies/python/* release-stage/strategies/
 
     - name: Upload release build artifact
       if: matrix.build_type == 'Release'

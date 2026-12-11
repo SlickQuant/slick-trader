@@ -1,0 +1,21 @@
+{
+    "name": "PyMarketMaker",
+    "script": "market_maker.py",
+    "enabled": true,
+    "parameters": {
+        "broker": "COINBASE",
+        "instrument": "BTC-USD",
+        "inventory_skew_factor": 0.3,
+        "imbalance_sensitivity": 0.3,
+        "max_inventory": 0.005,
+        "min_profit_usd": 0.1,
+        "order_size": 0.001,
+        "refresh_threshold_bps": 1.0
+    },
+    "risk_limits": {
+        "max_loss_per_strategy": -100.0,
+        "max_order_value": 500.0,
+        "max_orders_per_second": 5,
+        "max_position_size": 0.01
+    }
+}

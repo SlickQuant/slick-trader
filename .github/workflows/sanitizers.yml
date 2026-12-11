@@ -97,12 +97,14 @@ jobs:
       run: sudo sysctl -w vm.mmap_rnd_bits=28
 
     # SLICK_TRADER_SANITIZER instruments every target, the fetched dependencies and
-    # the strategy plugins included, whatever the build type.
+    # the strategy plugins included, whatever the build type. The Python module is left out: the
+    # interpreter is not built with the sanitizer, and the script bridge is covered without it.
     - name: Configure CMake
       shell: bash
       run: >
         cmake -B build
         -DCMAKE_BUILD_TYPE=Debug
+        -DSLICK_TRADER_ENABLE_PYTHON_STRATEGY=OFF
         -DCMAKE_C_COMPILER=gcc-14
         -DCMAKE_CXX_COMPILER=g++-14
         -DSLICK_TRADER_SANITIZER=${{ matrix.sanitizer }}

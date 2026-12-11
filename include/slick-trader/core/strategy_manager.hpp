@@ -3,6 +3,7 @@
 #include <slick-trader/strategy/istrategy.hpp>
 #include <slick-trader/strategy/strategy_base.hpp>
 #include <slick-trader/strategy/manual_strategy.hpp>
+#include <slick-trader/strategy/polled_strategy.hpp>
 #include <slick-trader/events/event.hpp>
 #include <slick-trader/events/order_event.hpp>
 #include <slick-trader/events/level2_update_event.hpp>
@@ -41,6 +42,7 @@ namespace slick::trader {
 class PositionTracker;
 class PnLCalculator;
 class RiskManager;
+struct StrategyConfig;
 class StrategyManager;
 using json = nlohmann::json;
 using multiplex_record = slick::stream_buffer_multiplexer::multiplex_record;
@@ -173,6 +175,10 @@ public:
     // without the thread.
     void process_event(const Event* event);
 
+    // Gives each strategy that has work between events its turn (IPolledStrategy::poll()): the worker
+    // does it after every pass of its loop, and a test can do it without the thread. True when one did something.
+    bool poll_strategies();
+
     // The market-by-order book of an instrument, or nullptr when none was subscribed or
     // published. Owned by the worker thread: read it from there (a strategy callback).
     const slick::orderbook::OrderBookL3* get_order_book_l3(std::string_view instrument) const {
@@ -184,6 +190,15 @@ private:
     friend struct OrderBookObserverImpl;
 
     void run();
+
+    // Enabled check, initialize(), registration and risk limits for a loaded strategy.
+    void register_loaded_strategy(const std::shared_ptr<IStrategy>& strategy,
+                                  std::unordered_map<std::string, StrategyConfig>& configs,
+                                  const std::string& source);
+
+    // Loads the scripts that enabled configs name (config: the "strategies" block).
+    void load_scripts(const json& config, const std::string& plugins_folder,
+                      std::unordered_map<std::string, StrategyConfig>& configs);
 
     // `book`: whether to keep the book for the strategies too. Not for MANUAL's, which stream
     // to the Web UI alone: a venue's worth would take a 16-bit book id each, and its quotes and
@@ -272,6 +287,7 @@ private:
     std::vector<std::shared_ptr<IStrategy>> strategies_;
     std::unordered_map<std::string, std::shared_ptr<IStrategy>> strategy_map_;
     std::shared_ptr<ManualStrategy> manual_;    // also in strategies_; null until one is added
+    std::vector<IPolledStrategy*> polled_;      // the strategies of strategies_ that are polled
 
     static constexpr size_t BROKER_COUNT = static_cast<size_t>(BrokerId::_BROKER_ID_COUNT_);
     // Every instrument each broker defined, with its tick, so a list MANUAL is given later takes them too.

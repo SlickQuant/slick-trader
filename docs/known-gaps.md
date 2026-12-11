@@ -43,11 +43,16 @@ default subscriptions still go out.
 When the plugin folder has no plugins, the warning "No strategy plugins found in" prints the
 configs folder, not the plugins folder.
 
-### Reserved Python and Lua options
+### Reserved Lua option
 
-`SLICK_TRADER_ENABLE_PYTHON_STRATEGY` and `SLICK_TRADER_ENABLE_LUA_STRATEGY` only define
-`SLICK_TRADER_PYTHON_SUPPORT` and `SLICK_TRADER_LUA_SUPPORT`. Nothing reads either macro, so there
-is no script-based strategy support.
+`SLICK_TRADER_ENABLE_LUA_STRATEGY` only defines `SLICK_TRADER_LUA_SUPPORT`. Nothing reads the macro,
+so there are no Lua strategies. Python strategies exist: see [Python strategies](python-strategy-guide.md).
+
+### Python strategies
+
+A script that never returns from a callback stalls every script, and only a restart clears it. Close all
+from a script is gated by risk, while the engine's own auto-pause still uses the ungated C++ close.
+Scripts do not get market-by-order books, queue position or a PnL accessor yet.
 
 ### Debug logging needs a single-config Debug build
 

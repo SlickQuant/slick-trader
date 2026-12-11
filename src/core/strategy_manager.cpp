@@ -3,6 +3,7 @@
 #include <slick-trader/core/strategy_config.hpp>
 #include <slick-trader/strategy/manual_strategy.hpp>
 #include <slick-trader/brokers/common/md_event_writer.hpp>
+#include <slick-trader/utils/sha256.hpp>
 #include <algorithm>
 #include <cassert>
 #include <cstring>
@@ -135,54 +136,15 @@ void StrategyManager::load_strategies(const json& config) {
         for (const auto& plugin_path : plugin_paths) {
             auto strategy = loader_.load(plugin_path);
             if (strategy) {
-                std::string strategy_name = strategy->name();
-
-                // Check if strategy is enabled in config (default: enabled)
-                bool enabled = true;
-                auto iter = strategy_configs.find(strategy_name);
-                bool has_config = iter != strategy_configs.end();
-                if (has_config) {
-                    enabled = iter->second.enabled;
-                } else {
-                    LOG_WARN("No config find for strategy {}", strategy_name);
-                }
-
-                if (!enabled) {
-                    LOG_INFO("⊘ Strategy {} is disabled in config, skipping", strategy_name);
-                    continue;
-                }
-
-                // Initialized whatever its config holds: initialize() hands it the risk manager and
-                // order queue it trades through, and a config with no "parameters" left them null.
-                static const json no_parameters = json::object();
-                const json& params = has_config ? iter->second.parameters : no_parameters;
-                strategy->initialize(params, position_tracker_, pnl_calculator_, risk_manager_, order_request_queue_);
-                LOG_INFO("  Passed {} parameter(s) to strategy {}", params.size(), strategy_name);
-
-                add_strategy(strategy);
-                LOG_INFO("✓ Loaded strategy: {} from {}", strategy_name,
-                         std::filesystem::path(plugin_path).filename().string());
-
-                // Apply risk limits from config or use defaults
-                RiskLimits limits;
-                if (strategy_configs.count(strategy_name)) {
-                    limits = strategy_configs[strategy_name].risk_limits;
-                    LOG_INFO("  Using custom risk limits from config");
-                } else {
-                    // Default risk limits
-                    limits.max_position_size = to_qty_t(1.0);       // Max 1 BTC/ETH
-                    limits.max_order_value = to_price_t(50000.0);   // Max $50k per order
-                    limits.max_orders_per_second = 10;              // Max 10 orders/sec
-                    LOG_INFO("  Using default risk limits (no config found)");
-                }
-
-                risk_manager_.set_limits(strategy_name, limits);
+                register_loaded_strategy(strategy, strategy_configs, plugin_path);
             } else {
                 LOG_WARN("⚠ Failed to load plugin: {}", std::filesystem::path(plugin_path).filename().string());
                 LOG_WARN("  Error: {}", loader_.get_last_error());
             }
         }
     }
+
+    load_scripts(config, strategy_plugins_folder, strategy_configs);
 
     // Always register ManualStrategy for orders placed through the Web UI, configured by a
     // <name>.config.json naming it if there is one: its "instruments" narrow what ladders list.
@@ -205,11 +167,172 @@ void StrategyManager::load_strategies(const json& config) {
     }
 }
 
+// Enabled check, initialize(), registration and risk limits: the part of loading a strategy that
+// a C++ plugin and a script share.
+void StrategyManager::register_loaded_strategy(const std::shared_ptr<IStrategy>& strategy,
+                                               std::unordered_map<std::string, StrategyConfig>& configs,
+                                               const std::string& source) {
+    std::string strategy_name = strategy->name();
+
+    // Check if strategy is enabled in config (default: enabled)
+    bool enabled = true;
+    auto iter = configs.find(strategy_name);
+    bool has_config = iter != configs.end();
+    if (has_config) {
+        enabled = iter->second.enabled;
+    } else {
+        LOG_WARN("No config find for strategy {}", strategy_name);
+    }
+
+    if (!enabled) {
+        LOG_INFO("⊘ Strategy {} is disabled in config, skipping", strategy_name);
+        return;
+    }
+
+    // Initialized whatever its config holds: initialize() hands it the risk manager and
+    // order queue it trades through, and a config with no "parameters" left them null.
+    static const json no_parameters = json::object();
+    const json& params = has_config ? iter->second.parameters : no_parameters;
+    if (!strategy->initialize(params, position_tracker_, pnl_calculator_, risk_manager_, order_request_queue_)) {
+        // A script whose on_initialize failed never goes live: left registered it could be started, and never answer.
+        LOG_ERROR("⚠ Strategy {} failed to initialize, not loaded", strategy_name);
+        return;
+    }
+    LOG_INFO("  Passed {} parameter(s) to strategy {}", params.size(), strategy_name);
+
+    add_strategy(strategy);
+    LOG_INFO("✓ Loaded strategy: {} from {}", strategy_name,
+             std::filesystem::path(source).filename().string());
+
+    // Apply risk limits from config or use defaults
+    RiskLimits limits;
+    if (has_config) {
+        limits = iter->second.risk_limits;
+        LOG_INFO("  Using custom risk limits from config");
+    } else {
+        // Default risk limits
+        limits.max_position_size = to_qty_t(1.0);       // Max 1 BTC/ETH
+        limits.max_order_value = to_price_t(50000.0);   // Max $50k per order
+        limits.max_orders_per_second = 10;              // Max 10 orders/sec
+        LOG_INFO("  Using default risk limits (no config found)");
+    }
+
+    risk_manager_.set_limits(strategy_name, limits);
+}
+
+// Python scripts. Importing one runs its top-level code, so a script loads only when an enabled
+// config names it in "script"; every other .py in the folder is skipped before it is read.
+void StrategyManager::load_scripts(const json& config, const std::string& plugins_folder,
+                                   std::unordered_map<std::string, StrategyConfig>& configs) {
+    std::vector<StrategyConfig> wanted;
+    for (const auto& [name, strategy_config] : configs) {
+        if (!strategy_config.script.empty()) {
+            wanted.push_back(strategy_config);
+        }
+    }
+    std::sort(wanted.begin(), wanted.end(), [](const StrategyConfig& a, const StrategyConfig& b) {
+        return a.name < b.name;
+    });
+
+    // The .py files that are candidates at all, to say which were left alone.
+    std::vector<std::string> present;
+    try {
+        for (const auto& entry : std::filesystem::directory_iterator(plugins_folder)) {
+            const auto filename = entry.path().filename().string();
+            if (entry.is_regular_file() && entry.path().extension() == ".py" && !filename.starts_with("_")) {
+                present.push_back(filename);
+            }
+        }
+    } catch (const std::filesystem::filesystem_error& e) {
+        LOG_ERROR("Failed to scan for scripts: {}", e.what());
+    }
+    std::sort(present.begin(), present.end());
+
+    if (present.empty() && wanted.empty()) {
+        return;
+    }
+
+    const json python_config = config.contains("python") && config["python"].is_object() ? config["python"] : json::object();
+    std::set<std::string> loaded_scripts;
+
+    for (const auto& strategy_config : wanted) {
+        const auto& script = strategy_config.script;
+        if (!strategy_config.enabled) {
+            LOG_INFO("⊘ Script strategy {} ({}) is disabled in config, skipping", strategy_config.name, script);
+            continue;
+        }
+        // A file in the plugins folder, never a path out of it.
+        if (std::filesystem::path(script).filename().string() != script || script.starts_with("_") ||
+            std::filesystem::path(script).extension() != ".py") {
+            LOG_ERROR("Script '{}' of strategy {}: must be a .py file name in {}", script, strategy_config.name, plugins_folder);
+            continue;
+        }
+        const auto path = (std::filesystem::path(plugins_folder) / script).string();
+        std::string text;
+        {
+            std::ifstream in(path, std::ios::binary);
+            if (!in.is_open()) {
+                LOG_ERROR("Script '{}' of strategy {} not found in {}", script, strategy_config.name, plugins_folder);
+                continue;
+            }
+            text.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+        }
+        if (!strategy_config.sha256.empty()) {
+            const auto actual = Sha256::hash(text);
+            if (!hex_equal(strategy_config.sha256, actual)) {
+                LOG_ERROR("Script '{}' of strategy {} refused: sha256 is {}, config expects {}", script,
+                          strategy_config.name, actual, strategy_config.sha256);
+                continue;
+            }
+        }
+
+        // Read as strings only: a "python" setting of another type must not throw out of load_strategies().
+        const auto setting = [&](const char* key, std::string fallback) {
+            const auto it = python_config.find(key);
+            return it != python_config.end() && it->is_string() ? it->get<std::string>() : std::move(fallback);
+        };
+        const auto host_library = setting("host_library", StrategyLoader::default_script_host_library());
+        if (!std::filesystem::exists(host_library)) {
+            LOG_ERROR("Script '{}' of strategy {} needs the Python module {}, which is missing. "
+                      "Build with SLICK_TRADER_ENABLE_PYTHON_STRATEGY or set strategies.python.host_library",
+                      script, strategy_config.name, host_library);
+            break;
+        }
+
+        json host_config = python_config;
+        host_config["plugins_folder"] = std::filesystem::absolute(plugins_folder).string();
+        // The module hashes the bytes it compiles itself, so the file cannot change after this check.
+        host_config["sha256"] = strategy_config.sha256;
+        auto strategy = loader_.load_script(host_library, path, host_config.dump(), setting("dll_directory", {}));
+        if (!strategy) {
+            LOG_WARN("⚠ Failed to load script: {}", script);
+            LOG_WARN("  Error: {}", loader_.get_last_error());
+            continue;
+        }
+        if (strategy->name() != strategy_config.name) {
+            LOG_ERROR("Script '{}' names its strategy '{}' but its config is for '{}'; not loaded", script,
+                      strategy->name(), strategy_config.name);
+            continue;
+        }
+        loaded_scripts.insert(script);
+        register_loaded_strategy(strategy, configs, path);
+    }
+
+    for (const auto& file : present) {
+        if (!loaded_scripts.contains(file)) {
+            LOG_INFO("Script {} not loaded: no enabled strategy config names it in \"script\"", file);
+        }
+    }
+}
+
 void StrategyManager::add_strategy(std::shared_ptr<IStrategy> strategy) {
     strategies_.push_back(strategy);
     strategy_map_[strategy->name()] = strategy;
     if (auto manual = std::dynamic_pointer_cast<ManualStrategy>(strategy)) {
         manual_ = std::move(manual);
+    }
+    if (auto* polled = dynamic_cast<IPolledStrategy*>(strategy.get())) {
+        polled_.push_back(polled);
     }
 
     // Track which MD brokers this strategy depends on (for auto-pause on MD disconnect)
@@ -309,6 +432,11 @@ void StrategyManager::stop() {
         }
 
         strategy->stop();
+    }
+
+    // What a strategy still has to send, with the worker gone: a script's cancels from its on_stop.
+    for (auto* polled : polled_) {
+        polled->drain();
     }
     drain_requests();
 
@@ -513,6 +641,9 @@ void StrategyManager::run() {
             process_event(reinterpret_cast<const Event*>(record.data));
             busy = true;
         }
+        if (poll_strategies()) {
+            busy = true;
+        }
 
         auto now = std::chrono::steady_clock::now();
         // Retried at an interval, not on every event: a connector frees room a request at a time.
@@ -532,6 +663,16 @@ void StrategyManager::run() {
     }
 
     LOG_INFO("StrategyManager: Worker thread stopped");
+}
+
+bool StrategyManager::poll_strategies() {
+    bool did = false;
+    for (auto* polled : polled_) {
+        if (polled->poll()) {
+            did = true;
+        }
+    }
+    return did;
 }
 
 // A parameter update published by the WebServer. Running it here is the point of routing it

@@ -14,6 +14,8 @@ add_library(slick-trader-core STATIC
     core/risk_manager.cpp
     core/strategy_loader.cpp
     core/strategy_manager.cpp
+    strategy/script_context.cpp
+    strategy/script_strategy.cpp
     utils/mapped_file.cpp
     web/web_server.cpp
     web/workspace_store.cpp
@@ -90,6 +92,11 @@ target_link_libraries(slick-trader PRIVATE
     ${CMAKE_DL_LIBS}
 )
 slick_trader_link_brokers(slick-trader)
+
+# The Python strategy module, next to the executable where the loader looks for it.
+if(SLICK_TRADER_PYTHON_AVAILABLE)
+    add_subdirectory(python)
+endif()
 
 # Install targets
 install(TARGETS slick-trader
