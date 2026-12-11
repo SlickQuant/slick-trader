@@ -1443,6 +1443,12 @@ binary must be runnable. Each test gets a 60 second timeout. Filter either way:<
 before anything logs. The console shows errors only. The logger level is <code>warn</code>, and warnings reach
 the <code>LogCount</code> sink (below), so a test can assert that a line was logged. Several tests drive the "foreign
 order ignored" paths on purpose, which are chatty at debug level.</p>
+<p>The dashboard's scripts have node tests under <code>tests/web/</code>, run by node's own test runner against the
+vendored libraries with a stand-in canvas. CTest registers them (<code>web.ladder_columns</code>) when CMake finds
+<code>node</code> 18.1 or later, and skips them otherwise. <code>web/static/js/tools/package.json</code> declares those scripts
+ES modules, so node needs no module detection to import them. Run them directly with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/web/ladder_columns.test.mjs
+</code></pre></div>
 <h2 id="layout">Layout<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1475,6 +1481,10 @@ order ignored" paths on purpose, which are chatty at debug level.</p>
 <tr>
 <td><code>tests/log_count.hpp</code></td>
 <td>Counts log lines by text</td>
+</tr>
+<tr>
+<td><code>tests/web/*.test.mjs</code></td>
+<td>Node tests of the dashboard's scripts</td>
 </tr>
 <tr>
 <td><code>tests/probe_plugin.cpp</code>, <code>tests/stale_plugin.cpp</code></td>

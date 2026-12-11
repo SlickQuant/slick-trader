@@ -2008,8 +2008,19 @@ swallows that one menu.</p>
 <td>20 px</td>
 <td>16, 18, 20, 24 or 28</td>
 </tr>
+<tr>
+<td>Font size</td>
+<td>12 px</td>
+<td>10, 11, 12, 13, 14, 16 or 18. Columns size to it</td>
+</tr>
 </tbody>
 </table>
+<p>Each column is as wide as the wider of its title and the widest text on screen, in the chosen font.
+A ladder of small sizes is narrow and widens only as its text does. The library draws in 14px with
+every column at least 66.7px, so <code>js/tools/ladder-columns.js</code> patches each ladder's renderer for
+this, as <code>ladder.js</code> does its centring. A column can widen between a click's press and its release
+(or a tap's touch and lift), as Work does when an order comes in at that price. When that puts
+another column under the pointer, the click is dropped, so a press on Bid can't cancel Work orders.</p>
 <p>They last through a reload (kept in the window's <code>sessionStorage</code>) and a workspace saves them with the
 ladder, but only the ones that differ from the defaults. A new ladder starts on the defaults.</p>
 <p><strong>Empty rows.</strong> A CME or ICE book is a fixed grid of price levels. The ladder keeps a row for every
@@ -2226,7 +2237,8 @@ never mix. The kinds in use:</p>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>  js/core/                     api, websocket, connection, health, sim, windows, bus, instruments,
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>                               log, notify, load, store, hooks, html
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>  js/components/               picker, strategies, workspaces, env-bar, sim-panel, icons
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>  js/tools/                    ladder, order (the Ticket), orders, fills, positions, pnl, log
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>  js/tools/                    ladder (and ladder-columns, its column widths and font), order (the
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>                               Ticket), orders, fills, positions, pnl, log
 </code></pre></div>
 <h3 id="updating-the-vendored-libraries">Updating the vendored libraries<a class="headerlink" href="#updating-the-vendored-libraries" title="Permanent link">&para;</a></h3>
 <p><code>package.json</code> at the repo root names the versions (<code>preact</code> 11.0.2, <code>htm</code> 3.1.1, <code>chart.js</code> 4.4.1 and
