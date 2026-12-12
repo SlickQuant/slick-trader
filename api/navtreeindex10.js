@@ -1,15 +1,5 @@
 var NAVTREEINDEX10 =
 {
-"structslick_1_1trader_1_1OrderEventBase.html#af0a978f06b2179b5ed4a3c2742818ab9":[1,0,0,0,66,1],
-"structslick_1_1trader_1_1OrderFillEvent.html":[0,0,2,0,72],
-"structslick_1_1trader_1_1OrderFillEvent.html":[1,0,0,0,72],
-"structslick_1_1trader_1_1OrderFillEvent.html#a2148678373d296369622a07c2dc29c2e":[0,0,2,0,72,0],
-"structslick_1_1trader_1_1OrderFillEvent.html#a2148678373d296369622a07c2dc29c2e":[1,0,0,0,72,0],
-"structslick_1_1trader_1_1OrderFillEvent.html#a393ca80f7da564f4a0dcf2fd2b8929a9":[0,0,2,0,72,7],
-"structslick_1_1trader_1_1OrderFillEvent.html#a393ca80f7da564f4a0dcf2fd2b8929a9":[1,0,0,0,72,7],
-"structslick_1_1trader_1_1OrderFillEvent.html#a7e318adb22d0a3bf1eb35887a1c58937":[0,0,2,0,72,5],
-"structslick_1_1trader_1_1OrderFillEvent.html#a7e318adb22d0a3bf1eb35887a1c58937":[1,0,0,0,72,5],
-"structslick_1_1trader_1_1OrderFillEvent.html#a7fc4d89bb76b18e96b877a5faba0bb4d":[0,0,2,0,72,3],
 "structslick_1_1trader_1_1OrderFillEvent.html#a7fc4d89bb76b18e96b877a5faba0bb4d":[1,0,0,0,72,3],
 "structslick_1_1trader_1_1OrderFillEvent.html#a7fcac109bab33cb1c29b266c05cf05c0":[0,0,2,0,72,1],
 "structslick_1_1trader_1_1OrderFillEvent.html#a7fcac109bab33cb1c29b266c05cf05c0":[1,0,0,0,72,1],
@@ -249,5 +239,15 @@ var NAVTREEINDEX10 =
 "structslick_1_1trader_1_1ScriptCommand.html#a46c847cd37984f54e347cbe6dcae9309":[1,0,0,0,94,9],
 "structslick_1_1trader_1_1ScriptCommand.html#a528b95a0932168f8a3a22ddd1d737d19":[0,0,2,0,94,2],
 "structslick_1_1trader_1_1ScriptCommand.html#a528b95a0932168f8a3a22ddd1d737d19":[1,0,0,0,94,2],
-"structslick_1_1trader_1_1ScriptCommand.html#a790e7e328f3dd360657c94561d1adca1":[0,0,2,0,94,4]
+"structslick_1_1trader_1_1ScriptCommand.html#a790e7e328f3dd360657c94561d1adca1":[0,0,2,0,94,4],
+"structslick_1_1trader_1_1ScriptCommand.html#a790e7e328f3dd360657c94561d1adca1":[1,0,0,0,94,4],
+"structslick_1_1trader_1_1ScriptCommand.html#a842bc5a9cd16adc00b6ed8a3a5d71263":[0,0,2,0,94,6],
+"structslick_1_1trader_1_1ScriptCommand.html#a842bc5a9cd16adc00b6ed8a3a5d71263":[1,0,0,0,94,6],
+"structslick_1_1trader_1_1ScriptCommand.html#a8b3b09563e9190b71c9d83e4a18e68d3":[0,0,2,0,94,3],
+"structslick_1_1trader_1_1ScriptCommand.html#a8b3b09563e9190b71c9d83e4a18e68d3":[1,0,0,0,94,3],
+"structslick_1_1trader_1_1ScriptCommand.html#ac20da7e670d40ee10017a354c03b9796":[0,0,2,0,94,5],
+"structslick_1_1trader_1_1ScriptCommand.html#ac20da7e670d40ee10017a354c03b9796":[1,0,0,0,94,5],
+"structslick_1_1trader_1_1ScriptCommand.html#ad5607152294dddbfca1453435e6dacb5":[0,0,2,0,94,0],
+"structslick_1_1trader_1_1ScriptCommand.html#ad5607152294dddbfca1453435e6dacb5":[1,0,0,0,94,0],
+"structslick_1_1trader_1_1ScriptCommand.html#aea3568f42c5fe3b3e574125310f5b907":[0,0,2,0,94,10]
 };

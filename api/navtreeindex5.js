@@ -1,15 +1,5 @@
 var NAVTREEINDEX5 =
 {
-"classslick_1_1trader_1_1StrategyBase.html#ab8ac46c8fc2d0dd8e75d0c978f8013aa":[1,0,0,0,102,41],
-"classslick_1_1trader_1_1StrategyBase.html#abdf165e971bc8503e8fcdb3267df5a36":[0,0,2,0,102,50],
-"classslick_1_1trader_1_1StrategyBase.html#abdf165e971bc8503e8fcdb3267df5a36":[1,0,0,0,102,50],
-"classslick_1_1trader_1_1StrategyBase.html#ac8a406c9eb444e8d86a912f381aba035":[0,0,2,0,102,15],
-"classslick_1_1trader_1_1StrategyBase.html#ac8a406c9eb444e8d86a912f381aba035":[1,0,0,0,102,15],
-"classslick_1_1trader_1_1StrategyBase.html#acb90d483a947141d7cb1081640df86de":[0,0,2,0,102,23],
-"classslick_1_1trader_1_1StrategyBase.html#acb90d483a947141d7cb1081640df86de":[1,0,0,0,102,23],
-"classslick_1_1trader_1_1StrategyBase.html#acc33638839b239e79cdcb1b0fa61190f":[0,0,2,0,102,1],
-"classslick_1_1trader_1_1StrategyBase.html#acc33638839b239e79cdcb1b0fa61190f":[1,0,0,0,102,1],
-"classslick_1_1trader_1_1StrategyBase.html#ad28024c3ac530c155449eb97481737e2":[0,0,2,0,102,43],
 "classslick_1_1trader_1_1StrategyBase.html#ad28024c3ac530c155449eb97481737e2":[1,0,0,0,102,43],
 "classslick_1_1trader_1_1StrategyBase.html#ad5fe35194ae804bd482931eef19c8f84":[0,0,2,0,102,44],
 "classslick_1_1trader_1_1StrategyBase.html#ad5fe35194ae804bd482931eef19c8f84":[1,0,0,0,102,44],
@@ -249,5 +239,15 @@ var NAVTREEINDEX5 =
 "dir_2a40a430e64862ba0d3874c8f925a2cd.html":[2,0,3,0,1],
 "dir_313caf1132e152dd9b58bea13a4052ca.html":[2,0,5],
 "dir_4c18b7c372531510885e2fee541b307e.html":[2,0,3,0,2],
-"dir_514950f6fbf0a907792a4bfdbf24c5e4.html":[2,0,0]
+"dir_514950f6fbf0a907792a4bfdbf24c5e4.html":[2,0,0],
+"dir_540d31d9d10a6dd02c114bcbc29dc8de.html":[2,0,0,2],
+"dir_5c0d64f70903e893b1efe571a4b8de29.html":[2,0,2],
+"dir_6288ac241de687cd8bf4cd55f607dc75.html":[2,0,0,0],
+"dir_7c1d87413c824ced3b0734bf1facb170.html":[2,0,0,1],
+"dir_82a9a89e9fbe0a2ce97c28ed439b3086.html":[2,0,3,5],
+"dir_83cb18f5be722f5bd8b8ce2ab3fb8d14.html":[2,0,3],
+"dir_94bf41c4d74c507902acd18ce6eb626b.html":[2,0,4],
+"dir_94dbdce10cc6f9a0f62943595c6f14de.html":[2,0,3,6],
+"dir_ade1796961f2845c4f7c5c74588defb7.html":[2,0,3,4,0],
+"dir_aebb8dcc11953d78e620bbef0b9e2183.html":[2,0,1]
 };

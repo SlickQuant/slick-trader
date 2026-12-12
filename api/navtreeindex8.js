@@ -1,15 +1,5 @@
 var NAVTREEINDEX8 =
 {
-"risk__manager_8cpp_source.html":[2,0,1,5],
-"risk__manager_8hpp.html":[2,0,3,1,9],
-"risk__manager_8hpp_source.html":[2,0,3,1,9],
-"script__api_8hpp.html":[2,0,2,5],
-"script__api_8hpp_source.html":[2,0,2,5],
-"script__context_8cpp.html":[2,0,4,0],
-"script__context_8cpp_source.html":[2,0,4,0],
-"script__context_8hpp.html":[2,0,3,4,0,1],
-"script__context_8hpp_source.html":[2,0,3,4,0,1],
-"script__strategy_8cpp.html":[2,0,4,1],
 "script__strategy_8cpp_source.html":[2,0,4,1],
 "script__strategy_8hpp.html":[2,0,3,4,0,2],
 "script__strategy_8hpp_source.html":[2,0,3,4,0,2],
@@ -249,5 +239,15 @@ var NAVTREEINDEX8 =
 "structslick_1_1trader_1_1LevelBook_1_1Level.html#ac23aefe0f89e0ede46f38284f3dcc8ca":[1,0,0,0,11,0,0],
 "structslick_1_1trader_1_1LevelBook_1_1Level.html#af32636a7cc72b8bbc0f92c045933c7e1":[0,0,2,0,11,0,1],
 "structslick_1_1trader_1_1LevelBook_1_1Level.html#af32636a7cc72b8bbc0f92c045933c7e1":[1,0,0,0,11,0,1],
-"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html":[0,0,2,0,11,1]
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html":[0,0,2,0,11,1],
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html":[1,0,0,0,11,1],
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html#a08823dc8740a5c26b716a0837ae7ba0f":[0,0,2,0,11,1,2],
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html#a08823dc8740a5c26b716a0837ae7ba0f":[1,0,0,0,11,1,2],
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html#a178048ac2592d4ad5f12a01ad3737f19":[0,0,2,0,11,1,3],
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html#a178048ac2592d4ad5f12a01ad3737f19":[1,0,0,0,11,1,3],
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html#a476b4d4b03ff8c343f8d88b2953fd12d":[0,0,2,0,11,1,0],
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html#a476b4d4b03ff8c343f8d88b2953fd12d":[1,0,0,0,11,1,0],
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html#a9d0ce82dc5d1e75080cdab076defd95c":[0,0,2,0,11,1,1],
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html#a9d0ce82dc5d1e75080cdab076defd95c":[1,0,0,0,11,1,1],
+"structslick_1_1trader_1_1MDSubscription.html":[0,0,2,0,63]
 };

@@ -1,15 +1,5 @@
 var NAVTREEINDEX11 =
 {
-"structslick_1_1trader_1_1ScriptCommand.html#a790e7e328f3dd360657c94561d1adca1":[1,0,0,0,94,4],
-"structslick_1_1trader_1_1ScriptCommand.html#a842bc5a9cd16adc00b6ed8a3a5d71263":[0,0,2,0,94,6],
-"structslick_1_1trader_1_1ScriptCommand.html#a842bc5a9cd16adc00b6ed8a3a5d71263":[1,0,0,0,94,6],
-"structslick_1_1trader_1_1ScriptCommand.html#a8b3b09563e9190b71c9d83e4a18e68d3":[0,0,2,0,94,3],
-"structslick_1_1trader_1_1ScriptCommand.html#a8b3b09563e9190b71c9d83e4a18e68d3":[1,0,0,0,94,3],
-"structslick_1_1trader_1_1ScriptCommand.html#ac20da7e670d40ee10017a354c03b9796":[0,0,2,0,94,5],
-"structslick_1_1trader_1_1ScriptCommand.html#ac20da7e670d40ee10017a354c03b9796":[1,0,0,0,94,5],
-"structslick_1_1trader_1_1ScriptCommand.html#ad5607152294dddbfca1453435e6dacb5":[0,0,2,0,94,0],
-"structslick_1_1trader_1_1ScriptCommand.html#ad5607152294dddbfca1453435e6dacb5":[1,0,0,0,94,0],
-"structslick_1_1trader_1_1ScriptCommand.html#aea3568f42c5fe3b3e574125310f5b907":[0,0,2,0,94,10],
 "structslick_1_1trader_1_1ScriptCommand.html#aea3568f42c5fe3b3e574125310f5b907":[1,0,0,0,94,10],
 "structslick_1_1trader_1_1ScriptCommand.html#aecf2a70374af4ee3dc76648a7ce61369":[0,0,2,0,94,8],
 "structslick_1_1trader_1_1ScriptCommand.html#aecf2a70374af4ee3dc76648a7ce61369":[1,0,0,0,94,8],
@@ -249,5 +239,15 @@ var NAVTREEINDEX11 =
 "structslick_1_1trader_1_1StrategyConfigEvent.html#af05dd9d798afb1996a3e9cb922653f5a":[1,0,0,0,82,3],
 "structslick_1_1trader_1_1StrategyConfigEvent.html#afa944976119b50603cf4087f8330b7f1":[0,0,2,0,82,5],
 "structslick_1_1trader_1_1StrategyConfigEvent.html#afa944976119b50603cf4087f8330b7f1":[1,0,0,0,82,5],
-"structslick_1_1trader_1_1StrategyConfigEvent.html#afb3d02c5c68253fdaa3aab53aaa48436":[0,0,2,0,82,7]
+"structslick_1_1trader_1_1StrategyConfigEvent.html#afb3d02c5c68253fdaa3aab53aaa48436":[0,0,2,0,82,7],
+"structslick_1_1trader_1_1StrategyConfigEvent.html#afb3d02c5c68253fdaa3aab53aaa48436":[1,0,0,0,82,7],
+"structslick_1_1trader_1_1StringHash.html":[0,0,2,0,106],
+"structslick_1_1trader_1_1StringHash.html":[1,0,0,0,106],
+"structslick_1_1trader_1_1StringHash.html#a504b94efe354d33e591a97f4a5a8c6d2":[0,0,2,0,106,1],
+"structslick_1_1trader_1_1StringHash.html#a504b94efe354d33e591a97f4a5a8c6d2":[1,0,0,0,106,1],
+"structslick_1_1trader_1_1StringHash.html#a680b6a57a873db385b9ffb699ed19558":[0,0,2,0,106,0],
+"structslick_1_1trader_1_1StringHash.html#a680b6a57a873db385b9ffb699ed19558":[1,0,0,0,106,0],
+"structslick_1_1trader_1_1SubscriptionRequest.html":[0,0,2,0,107],
+"structslick_1_1trader_1_1SubscriptionRequest.html":[1,0,0,0,107],
+"structslick_1_1trader_1_1SubscriptionRequest.html#a3f312d0742d63adfda30f4bae0dfc21b":[0,0,2,0,107,2]
 };

@@ -67,16 +67,16 @@ var NAVTREEINDEX =
 "classslick_1_1trader_1_1FeeTable.html",
 "classslick_1_1trader_1_1Level2Book.html#a5c736ba40d06e2ef1e683be1af6e8a1d",
 "classslick_1_1trader_1_1PolledLink.html#aa3c10c4f4d8abe4aff952ff008aca9df",
-"classslick_1_1trader_1_1ScriptStrategy.html#a53a612d6ed616d1462b278bf46405971",
-"classslick_1_1trader_1_1StrategyBase.html#ab8ac46c8fc2d0dd8e75d0c978f8013aa",
-"dir_540d31d9d10a6dd02c114bcbc29dc8de.html",
-"namespaceslick_1_1trader.html#a3c2fce6fa5d543f659c3121158aa826e",
-"risk__manager_8cpp_source.html",
-"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html",
-"structslick_1_1trader_1_1OrderEventBase.html#af0a978f06b2179b5ed4a3c2742818ab9",
-"structslick_1_1trader_1_1ScriptCommand.html#a790e7e328f3dd360657c94561d1adca1",
-"structslick_1_1trader_1_1StrategyConfigEvent.html#afb3d02c5c68253fdaa3aab53aaa48436",
-"structslick_1_1trader_1_1sim__cli_1_1Request.html#a79ec87a36145a9afdc18b59861a66f1d"
+"classslick_1_1trader_1_1ScriptStrategy.html#aa31d5d39a4953d68116756d8bc4363e6",
+"classslick_1_1trader_1_1StrategyBase.html#ad28024c3ac530c155449eb97481737e2",
+"dir_e63b44ae47b1820a95e84d104af1e702.html",
+"namespaceslick_1_1trader.html#a5187f89f68264e0057aecd2659a55abda28d69a1aed964bab5408fb91c043fa6f",
+"script__strategy_8cpp_source.html",
+"structslick_1_1trader_1_1MDSubscription.html",
+"structslick_1_1trader_1_1OrderFillEvent.html#a7fc4d89bb76b18e96b877a5faba0bb4d",
+"structslick_1_1trader_1_1ScriptCommand.html#aea3568f42c5fe3b3e574125310f5b907",
+"structslick_1_1trader_1_1SubscriptionRequest.html#a3f312d0742d63adfda30f4bae0dfc21b",
+"trading__engine_8cpp_source.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

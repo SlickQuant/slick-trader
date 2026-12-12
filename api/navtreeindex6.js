@@ -1,15 +1,5 @@
 var NAVTREEINDEX6 =
 {
-"dir_540d31d9d10a6dd02c114bcbc29dc8de.html":[2,0,0,2],
-"dir_5c0d64f70903e893b1efe571a4b8de29.html":[2,0,2],
-"dir_6288ac241de687cd8bf4cd55f607dc75.html":[2,0,0,0],
-"dir_7c1d87413c824ced3b0734bf1facb170.html":[2,0,0,1],
-"dir_82a9a89e9fbe0a2ce97c28ed439b3086.html":[2,0,3,5],
-"dir_83cb18f5be722f5bd8b8ce2ab3fb8d14.html":[2,0,3],
-"dir_94bf41c4d74c507902acd18ce6eb626b.html":[2,0,4],
-"dir_94dbdce10cc6f9a0f62943595c6f14de.html":[2,0,3,6],
-"dir_ade1796961f2845c4f7c5c74588defb7.html":[2,0,3,4,0],
-"dir_aebb8dcc11953d78e620bbef0b9e2183.html":[2,0,1],
 "dir_e63b44ae47b1820a95e84d104af1e702.html":[2,0,3,0,0],
 "dir_ee204b0db6f776db505ab739d9f97715.html":[2,0,3,0],
 "environment_8hpp.html":[2,0,3,1,2],
@@ -249,5 +239,15 @@ var NAVTREEINDEX6 =
 "namespaceslick_1_1trader.html#a35b74fc8d24ace69d205137f9392f672adf3bde4e0e8d033b19e66a66e3f5a4ed":[0,0,2,0,148,0],
 "namespaceslick_1_1trader.html#a35f241c33dee1dec284b88f6c7f3bb6c":[0,0,2,0,160],
 "namespaceslick_1_1trader.html#a37d83bc93f56ea8c58e592353297f762":[0,0,2,0,207],
-"namespaceslick_1_1trader.html#a3bf2ac6816469f418a81e28b8cc6b535":[0,0,2,0,230]
+"namespaceslick_1_1trader.html#a3bf2ac6816469f418a81e28b8cc6b535":[0,0,2,0,230],
+"namespaceslick_1_1trader.html#a3c2fce6fa5d543f659c3121158aa826e":[0,0,2,0,206],
+"namespaceslick_1_1trader.html#a3d0b3beeff540367cfccfd0e4f8defeb":[0,0,2,0,218],
+"namespaceslick_1_1trader.html#a3d42101eda7b0158a8f2b43a3eedba4b":[0,0,2,0,191],
+"namespaceslick_1_1trader.html#a4139565d95033455d4a46e83a0a9f1c7":[0,0,2,0,231],
+"namespaceslick_1_1trader.html#a43663588c142f639e3f082ab96bd2727":[0,0,2,0,155],
+"namespaceslick_1_1trader.html#a45b3d4343e945e3c45cd32df856886b6":[0,0,2,0,192],
+"namespaceslick_1_1trader.html#a502b1aea641283808176b358645ae076":[0,0,2,0,229],
+"namespaceslick_1_1trader.html#a5178935e7a10b534c6cda06b57cc26b6":[0,0,2,0,173],
+"namespaceslick_1_1trader.html#a5187f89f68264e0057aecd2659a55abd":[0,0,2,0,138],
+"namespaceslick_1_1trader.html#a5187f89f68264e0057aecd2659a55abda21ee69ba26b6e644d4dddce593855d84":[0,0,2,0,138,0]
 };
