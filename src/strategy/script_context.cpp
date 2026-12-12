@@ -199,7 +199,6 @@ bool ScriptContext::poll(ScriptHandler& handler) {
         if (msg == nullptr) {
             break;
         }
-        bridge_->control_taken.fetch_add(1, std::memory_order_relaxed);
         apply(*msg, handler);
         busy = true;
     }

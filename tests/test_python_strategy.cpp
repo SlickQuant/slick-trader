@@ -8,7 +8,6 @@
 #include "script_test_support.hpp"
 #include "strategy_manager_fixture.hpp"
 
-#include <slick-trader/strategy/script/script_strategy.hpp>
 #include <slick-trader/utils/sha256.hpp>
 
 #include <algorithm>
@@ -161,36 +160,6 @@ protected:
 
     bool traced(const std::string& what) const { return trace().find(what) != std::string::npos; }
 
-    // Waits for the script to trace `what`, with a fresh quote in on each pass. A failure whose trace has
-    // grown with quotes but lacks `what` shows a script that is alive and has not heard of the event.
-    bool wait_traced(const std::string& what) {
-        int n = 0;
-        return wait_for([&] {
-            quote(100.0 + 0.01 * (++n % 100), 101.0);
-            return traced(what);
-        });
-    }
-
-    // How far order events got: into the strategy, onto the queue, off it.
-    std::string hops() const {
-        if (!strategy_) {
-            return {};
-        }
-        const auto& bridge = static_cast<const ScriptStrategy&>(*strategy_).bridge();
-        return "acks_seen=" + std::to_string(bridge.acks_seen.load()) +
-               " control_sent=" + std::to_string(bridge.control_sent.load()) +
-               " control_refused=" + std::to_string(bridge.control_refused.load()) +
-               " control_taken=" + std::to_string(bridge.control_taken.load()) +
-               " producer_switches=" + std::to_string(bridge.producer_switches.load());
-    }
-
-    // What a failed wait prints: what the script heard, and whether the engine halted it.
-    std::string describe() {
-        const std::string name = strategy_ ? strategy_->name() : std::string();
-        return "trace:\n" + trace() + "halted=" + std::to_string(risk_.is_halted(name)) +
-               " reason=" + risk_.get_halt_reason(name) + " sent=" + std::to_string(sent().size()) + " " + hops();
-    }
-
     // Sent orders and cancels not yet looked at, added to those that were.
     const std::vector<Sent>& sent() {
         for (auto& s : read_sent(order_q_, order_cursor_)) {
@@ -320,7 +289,7 @@ TEST_F(PythonStrategyTest, AQuoteBecomesAnOrderWithTheScriptsIdAndEventsComeBack
 
     const auto ack = make_ack(id, "oid-1", to_qty_t(0.01), to_price_t(100.0));
     manager_.process_event(&ack);
-    ASSERT_TRUE(wait_traced("ack " + id + " oid-1 ACKNOWLEDGED")) << describe();
+    ASSERT_TRUE(wait_for([&] { return traced("ack " + id + " oid-1 ACKNOWLEDGED"); })) << trace();
 
     const auto fill = make_fill(id, "oid-1", to_qty_t(0.01), to_price_t(100.0), 0);
     manager_.process_event(&fill);
@@ -419,7 +388,7 @@ TEST_F(PythonStrategyTest, TheMarketMakerExampleQuotesBothSidesAndReprices) {
     ASSERT_TRUE(wait_for([&] {
         quote(200.0, 201.0);
         return sent_has(EventType::MODIFY_ORDER);
-    })) << describe();
+    }));
     EXPECT_EQ(count_new(), 2);
 
     strategy_->stop();
@@ -436,7 +405,7 @@ TEST_F(PythonStrategyTest, StopCallsOnStopAndItsCancelsReachTheQueue) {
     const auto id = sent_.back().client_id;
     const auto ack = make_ack(id, "oid-2");
     manager_.process_event(&ack);
-    ASSERT_TRUE(wait_traced("ack " + id)) << describe();
+    ASSERT_TRUE(wait_for([&] { return traced("ack " + id); }));
 
     strategy_->stop();
     ASSERT_TRUE(wait_for([&] { return sent_has(EventType::CANCEL_ORDER); }));

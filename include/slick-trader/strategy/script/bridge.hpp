@@ -235,12 +235,6 @@ public:
     slick::spsc_queue<ScriptMsg> control{CONTROL_CAPACITY};
     slick::spsc_queue<TradeEvent> trades{TRADE_CAPACITY};
     std::atomic<uint64_t> trades_dropped{0};
-    // Where order events got to, for finding one that went missing. Bumped once per event, relaxed.
-    std::atomic<uint64_t> acks_seen{0};         // reached ScriptStrategy::on_order_ack
-    std::atomic<uint64_t> control_sent{0};      // put on `control`
-    std::atomic<uint64_t> control_refused{0};   // dropped: not from the producer thread
-    std::atomic<uint64_t> control_taken{0};     // read off `control` by the script
-    std::atomic<uint64_t> producer_switches{0}; // times the thread that fills the queues changed
     std::atomic<std::string*> config{nullptr};
     std::atomic<uint64_t> run_epoch{0};      // odd while the strategy runs
 
