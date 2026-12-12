@@ -1,5 +1,13 @@
 var NAVTREEINDEX12 =
 {
+"structslick_1_1trader_1_1StringHash.html":[1,0,0,0,106],
+"structslick_1_1trader_1_1StringHash.html#a504b94efe354d33e591a97f4a5a8c6d2":[0,0,2,0,106,1],
+"structslick_1_1trader_1_1StringHash.html#a504b94efe354d33e591a97f4a5a8c6d2":[1,0,0,0,106,1],
+"structslick_1_1trader_1_1StringHash.html#a680b6a57a873db385b9ffb699ed19558":[0,0,2,0,106,0],
+"structslick_1_1trader_1_1StringHash.html#a680b6a57a873db385b9ffb699ed19558":[1,0,0,0,106,0],
+"structslick_1_1trader_1_1SubscriptionRequest.html":[0,0,2,0,107],
+"structslick_1_1trader_1_1SubscriptionRequest.html":[1,0,0,0,107],
+"structslick_1_1trader_1_1SubscriptionRequest.html#a3f312d0742d63adfda30f4bae0dfc21b":[0,0,2,0,107,2],
 "structslick_1_1trader_1_1SubscriptionRequest.html#a3f312d0742d63adfda30f4bae0dfc21b":[1,0,0,0,107,2],
 "structslick_1_1trader_1_1SubscriptionRequest.html#a4659cb01d100cdc72f447880fdd066ad":[0,0,2,0,107,0],
 "structslick_1_1trader_1_1SubscriptionRequest.html#a4659cb01d100cdc72f447880fdd066ad":[1,0,0,0,107,0],
@@ -241,13 +249,5 @@ var NAVTREEINDEX12 =
 "structslick_1_1trader_1_1sim__cli_1_1Request.html#a58b7c6af7a2e9f22c7ba071f50214f3e":[1,0,0,0,1,1,0],
 "structslick_1_1trader_1_1sim__cli_1_1Request.html#a79ec87a36145a9afdc18b59861a66f1d":[0,0,2,0,1,1,1],
 "structslick_1_1trader_1_1sim__cli_1_1Request.html#a79ec87a36145a9afdc18b59861a66f1d":[1,0,0,0,1,1,1],
-"structslick_1_1trader_1_1sim__cli_1_1Request.html#add68c29e0930ff5ab1be856468dc4a29":[0,0,2,0,1,1,3],
-"structslick_1_1trader_1_1sim__cli_1_1Request.html#add68c29e0930ff5ab1be856468dc4a29":[1,0,0,0,1,1,3],
-"structslick_1_1trader_1_1sim__cli_1_1Request.html#ae3e4ef1af97ff81b6239b97641bde625":[0,0,2,0,1,1,2],
-"structslick_1_1trader_1_1sim__cli_1_1Request.html#ae3e4ef1af97ff81b6239b97641bde625":[1,0,0,0,1,1,2],
-"time_8hpp.html":[2,0,3,5,5],
-"time_8hpp_source.html":[2,0,3,5,5],
-"trade__event_8hpp.html":[2,0,3,2,15],
-"trade__event_8hpp_source.html":[2,0,3,2,15],
-"trading__engine_8cpp.html":[2,0,1,8]
+"structslick_1_1trader_1_1sim__cli_1_1Request.html#add68c29e0930ff5ab1be856468dc4a29":[0,0,2,0,1,1,3]
 };

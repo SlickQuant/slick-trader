@@ -1,5 +1,13 @@
 var NAVTREEINDEX7 =
 {
+"namespaceslick_1_1trader.html#a3d42101eda7b0158a8f2b43a3eedba4b":[0,0,2,0,191],
+"namespaceslick_1_1trader.html#a4139565d95033455d4a46e83a0a9f1c7":[0,0,2,0,231],
+"namespaceslick_1_1trader.html#a43663588c142f639e3f082ab96bd2727":[0,0,2,0,155],
+"namespaceslick_1_1trader.html#a45b3d4343e945e3c45cd32df856886b6":[0,0,2,0,192],
+"namespaceslick_1_1trader.html#a502b1aea641283808176b358645ae076":[0,0,2,0,229],
+"namespaceslick_1_1trader.html#a5178935e7a10b534c6cda06b57cc26b6":[0,0,2,0,173],
+"namespaceslick_1_1trader.html#a5187f89f68264e0057aecd2659a55abd":[0,0,2,0,138],
+"namespaceslick_1_1trader.html#a5187f89f68264e0057aecd2659a55abda21ee69ba26b6e644d4dddce593855d84":[0,0,2,0,138,0],
 "namespaceslick_1_1trader.html#a5187f89f68264e0057aecd2659a55abda28d69a1aed964bab5408fb91c043fa6f":[0,0,2,0,138,1],
 "namespaceslick_1_1trader.html#a5187f89f68264e0057aecd2659a55abda5673b4c47edd82feb2f6152696e7b005":[0,0,2,0,138,2],
 "namespaceslick_1_1trader.html#a52e0593737e3f46c9b87ea1ef59a60bf":[0,0,2,0,125],
@@ -241,13 +249,5 @@ var NAVTREEINDEX7 =
 "register__event_8hpp_source.html":[2,0,3,2,12],
 "risk__manager_8cpp.html":[2,0,1,5],
 "risk__manager_8cpp_source.html":[2,0,1,5],
-"risk__manager_8hpp.html":[2,0,3,1,9],
-"risk__manager_8hpp_source.html":[2,0,3,1,9],
-"script__api_8hpp.html":[2,0,2,5],
-"script__api_8hpp_source.html":[2,0,2,5],
-"script__context_8cpp.html":[2,0,4,0],
-"script__context_8cpp_source.html":[2,0,4,0],
-"script__context_8hpp.html":[2,0,3,4,0,1],
-"script__context_8hpp_source.html":[2,0,3,4,0,1],
-"script__strategy_8cpp.html":[2,0,4,1]
+"risk__manager_8hpp.html":[2,0,3,1,9]
 };

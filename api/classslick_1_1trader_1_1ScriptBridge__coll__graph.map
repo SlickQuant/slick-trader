@@ -1,7 +1,7 @@
 <map id="slick::trader::ScriptBridge" name="slick::trader::ScriptBridge">
-<area shape="rect" id="Node000001" title=" " alt="" coords="381,1168,556,1441"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="381,1257,556,1531"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="385,970,552,1042"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,1039,471,1152,466,1150,467,1044"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,1040,471,1241,466,1239,466,1044"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="281,726,402,799"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="367,809,453,969,447,970,366,814"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="5,970,195,1042"/>
@@ -13,18 +13,18 @@
 <area shape="rect" id="Node000014" title=" " alt="" coords="827,480,973,553"/>
 <area shape="poly" id="edge16_Node000014_Node000004" title=" " alt="" coords="725,305,862,467,857,468,725,310"/>
 <area shape="rect" id="Node000015" title=" " alt="" coords="657,726,775,799"/>
-<area shape="poly" id="edge18_Node000015_Node000004" title=" " alt="" coords="718,329,719,710,714,709,715,334"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="143,1039,271,1142,370,1223,365,1224,267,1146,142,1044"/>
+<area shape="poly" id="edge18_Node000015_Node000004" title=" " alt="" coords="717,329,719,710,714,709,715,334"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="120,1039,181,1130,220,1182,263,1231,314,1279,370,1324,365,1325,311,1283,259,1235,216,1186,177,1134,120,1044"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="62,726,138,799"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="101,796,103,952,98,952,100,801"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="100,796,103,952,98,952,100,801"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="36,472,164,561"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="100,573,103,727,98,726,100,579"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="777,961,1010,1050"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="859,1048,813,1099,759,1146,665,1208,572,1258,569,1254,662,1203,756,1142,810,1095,855,1051"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="882,1048,866,1093,843,1142,813,1191,777,1235,730,1275,677,1309,624,1337,572,1360,570,1355,621,1333,675,1305,726,1271,773,1231,809,1188,838,1139,861,1091,878,1052"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="1049,718,1202,807"/>
 <area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="1130,805,1129,839,1124,874,1112,908,1093,939,1063,964,1028,983,1025,978,1060,960,1089,935,1107,906,1119,873,1124,838,1127,809"/>
 <area shape="rect" id="Node000010" href="$structslick_1_1trader_1_1ScriptFeed.html" title=" " alt="" coords="1044,447,1207,586"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="1127,583,1128,702,1123,699,1124,588"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="1127,583,1128,702,1123,700,1124,588"/>
 <area shape="rect" id="Node000011" href="$classslick_1_1trader_1_1TripleBuffer.html" title=" " alt="" coords="927,218,1129,374"/>
 <area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="1063,371,1091,432,1085,431,1062,376"/>
 <area shape="rect" id="Node000012" href="$classslick_1_1trader_1_1TripleBuffer.html" title=" " alt="" coords="1036,5,1244,145"/>
@@ -36,8 +36,8 @@
 <area shape="poly" id="edge17_Node000008_Node000015" title=" " alt="" coords="784,805,829,843,866,888,883,924,891,962,886,960,878,926,862,891,825,846,784,810"/>
 <area shape="rect" id="Node000016" title=" " alt="" coords="575,961,745,1050"/>
 <area shape="poly" id="edge21_Node000016_Node000015" title=" " alt="" coords="687,809,669,850,655,890,651,926,654,962,649,960,646,926,650,889,664,848,684,813"/>
-<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="644,1048,623,1097,596,1145,567,1187,564,1183,591,1143,618,1095,640,1052"/>
+<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="654,1048,634,1138,617,1187,596,1235,567,1282,563,1278,591,1232,612,1185,629,1136,651,1052"/>
 <area shape="rect" id="Node000017" href="$structslick_1_1trader_1_1ScriptPosition.html" title=" " alt="" coords="448,659,632,866"/>
 <area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="540,863,550,902,565,936,574,949,569,949,561,938,545,903,539,868"/>
-<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="311,1039,380,1153,375,1154,309,1044"/>
+<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="307,1039,401,1242,396,1242,304,1044"/>
 </map>

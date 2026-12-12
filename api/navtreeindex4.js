@@ -1,5 +1,13 @@
 var NAVTREEINDEX4 =
 {
+"classslick_1_1trader_1_1ScriptStrategy.html#a5b426ee563408f17a0e39d4a93fbeae0":[1,0,0,0,100,11],
+"classslick_1_1trader_1_1ScriptStrategy.html#a630ee390123f33d07a81a3eeadacd20e":[0,0,2,0,100,15],
+"classslick_1_1trader_1_1ScriptStrategy.html#a630ee390123f33d07a81a3eeadacd20e":[1,0,0,0,100,15],
+"classslick_1_1trader_1_1ScriptStrategy.html#a684e5ba509b00ca10178cf789d671477":[0,0,2,0,100,3],
+"classslick_1_1trader_1_1ScriptStrategy.html#a684e5ba509b00ca10178cf789d671477":[1,0,0,0,100,3],
+"classslick_1_1trader_1_1ScriptStrategy.html#a7289975b76a7635d2c9abdb2a75b360e":[0,0,2,0,100,16],
+"classslick_1_1trader_1_1ScriptStrategy.html#a7289975b76a7635d2c9abdb2a75b360e":[1,0,0,0,100,16],
+"classslick_1_1trader_1_1ScriptStrategy.html#aa31d5d39a4953d68116756d8bc4363e6":[0,0,2,0,100,14],
 "classslick_1_1trader_1_1ScriptStrategy.html#aa31d5d39a4953d68116756d8bc4363e6":[1,0,0,0,100,14],
 "classslick_1_1trader_1_1ScriptStrategy.html#ab2f5a8cc21bbb12fd851adfb169279bd":[0,0,2,0,100,26],
 "classslick_1_1trader_1_1ScriptStrategy.html#ab2f5a8cc21bbb12fd851adfb169279bd":[1,0,0,0,100,26],
@@ -241,13 +249,5 @@ var NAVTREEINDEX4 =
 "classslick_1_1trader_1_1StrategyBase.html#aaf639f7bfcdb5ed0f6587cd4f407f11c":[1,0,0,0,102,47],
 "classslick_1_1trader_1_1StrategyBase.html#ab8ac46c8fc2d0dd8e75d0c978f8013aa":[0,0,2,0,102,41],
 "classslick_1_1trader_1_1StrategyBase.html#ab8ac46c8fc2d0dd8e75d0c978f8013aa":[1,0,0,0,102,41],
-"classslick_1_1trader_1_1StrategyBase.html#abdf165e971bc8503e8fcdb3267df5a36":[0,0,2,0,102,50],
-"classslick_1_1trader_1_1StrategyBase.html#abdf165e971bc8503e8fcdb3267df5a36":[1,0,0,0,102,50],
-"classslick_1_1trader_1_1StrategyBase.html#ac8a406c9eb444e8d86a912f381aba035":[0,0,2,0,102,15],
-"classslick_1_1trader_1_1StrategyBase.html#ac8a406c9eb444e8d86a912f381aba035":[1,0,0,0,102,15],
-"classslick_1_1trader_1_1StrategyBase.html#acb90d483a947141d7cb1081640df86de":[0,0,2,0,102,23],
-"classslick_1_1trader_1_1StrategyBase.html#acb90d483a947141d7cb1081640df86de":[1,0,0,0,102,23],
-"classslick_1_1trader_1_1StrategyBase.html#acc33638839b239e79cdcb1b0fa61190f":[0,0,2,0,102,1],
-"classslick_1_1trader_1_1StrategyBase.html#acc33638839b239e79cdcb1b0fa61190f":[1,0,0,0,102,1],
-"classslick_1_1trader_1_1StrategyBase.html#ad28024c3ac530c155449eb97481737e2":[0,0,2,0,102,43]
+"classslick_1_1trader_1_1StrategyBase.html#abdf165e971bc8503e8fcdb3267df5a36":[0,0,2,0,102,50]
 };
