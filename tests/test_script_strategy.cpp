@@ -248,7 +248,7 @@ TEST_F(ScriptStrategyTest, PositionsHeldAtStartAreTheScripts) {
     make();
     const auto* position = context_->position(kInstrument);
     ASSERT_NE(position, nullptr);
-    EXPECT_EQ(position->quantity, to_qty_t(1.5));
+    EXPECT_EQ(copy_of(position->quantity), to_qty_t(1.5));
 }
 
 TEST_F(ScriptStrategyTest, ConfigUpdateReachesTheScriptOnceAndTheFirstOneNotAtAll) {
@@ -276,8 +276,8 @@ TEST_F(ScriptStrategyTest, QuotesConflateAndOnlySubscribedInstrumentsCross) {
     dispatch(make_quote(to_price_t(7.0), to_price_t(8.0), "ETH-USD"));
     context_->poll(seen_);
     ASSERT_EQ(seen_.quotes.size(), 1u);
-    EXPECT_EQ(seen_.quotes[0].bid_price, to_price_t(100.5));
-    EXPECT_EQ(seen_.quotes[0].ask_quantity, to_qty_t(2.0));
+    EXPECT_EQ(copy_of(seen_.quotes[0].bid_price), to_price_t(100.5));
+    EXPECT_EQ(copy_of(seen_.quotes[0].ask_quantity), to_qty_t(2.0));
     EXPECT_STREQ(seen_.quotes[0].instrument, kInstrument);
 }
 
@@ -296,12 +296,12 @@ TEST_F(ScriptStrategyTest, BookIsCopiedOnceBestFirstAndToTheDepthAsked) {
     context_->poll(seen_);
     ASSERT_EQ(seen_.books.size(), 1u);
     const auto& copy = seen_.books[0];
-    ASSERT_EQ(copy.num_bids, 2);
-    ASSERT_EQ(copy.num_asks, 2);
-    EXPECT_EQ(copy.bids[0].price, to_price_t(100.0));
-    EXPECT_EQ(copy.bids[1].price, to_price_t(99.0));
-    EXPECT_EQ(copy.asks[0].price, to_price_t(101.0));
-    EXPECT_EQ(copy.asks[1].quantity, to_qty_t(3.0));
+    ASSERT_EQ(copy_of(copy.num_bids), 2);
+    ASSERT_EQ(copy_of(copy.num_asks), 2);
+    EXPECT_EQ(copy_of(copy.bids[0].price), to_price_t(100.0));
+    EXPECT_EQ(copy_of(copy.bids[1].price), to_price_t(99.0));
+    EXPECT_EQ(copy_of(copy.asks[0].price), to_price_t(101.0));
+    EXPECT_EQ(copy_of(copy.asks[1].quantity), to_qty_t(3.0));
 
     manager_.poll_strategies();   // nothing changed since
     context_->poll(seen_);
@@ -327,7 +327,7 @@ TEST_F(ScriptStrategyTest, TradesQueueAndAreDroppedAndCountedWhenTheScriptFallsB
     while (context_->poll(seen_)) {
     }
     EXPECT_EQ(seen_.trades.size() + dropped, pushed);
-    EXPECT_EQ(seen_.trades.front().trade_id, 0u) << "what is kept is the oldest, in order";
+    EXPECT_EQ(copy_of(seen_.trades.front().trade_id), 0u) << "what is kept is the oldest, in order";
 }
 
 TEST_F(ScriptStrategyTest, DefinitionsAndStatusesCrossForSubscribedInstruments) {
@@ -345,9 +345,9 @@ TEST_F(ScriptStrategyTest, DefinitionsAndStatusesCrossForSubscribedInstruments) 
     strategy_->on_instrument_status(status);
     context_->poll(seen_);
     ASSERT_EQ(seen_.definitions.size(), 1u);
-    EXPECT_EQ(seen_.definitions[0].contract_multiplier, 50.0);
+    EXPECT_EQ(copy_of(seen_.definitions[0].contract_multiplier), 50.0);
     ASSERT_EQ(seen_.statuses.size(), 1u);
-    EXPECT_EQ(seen_.statuses[0].status, TradingStatus::HALTED);
+    EXPECT_EQ(copy_of(seen_.statuses[0].status), TradingStatus::HALTED);
 }
 
 // ---------------------------------------------------------------------------
@@ -385,11 +385,11 @@ TEST_F(ScriptStrategyTest, OrderEventsReachTheScriptWithTheOrderAndPositionAfter
     context_->poll(seen_);
     ASSERT_EQ(seen_.fills.size(), 1u);
     EXPECT_EQ(context_->get_order(id)->status, OrderStatus::PARTIALLY_FILLED);
-    EXPECT_EQ(context_->get_order(id)->filled_qty, to_qty_t(0.5));
+    EXPECT_EQ(copy_of(context_->get_order(id)->filled_qty), to_qty_t(0.5));
     const auto* position = context_->position(kInstrument);
     ASSERT_NE(position, nullptr);
-    EXPECT_EQ(position->quantity, to_qty_t(0.5)) << "booked by the worker, handed over";
-    EXPECT_EQ(positions_.get_position(kName, kInstrument).quantity, to_qty_t(0.5));
+    EXPECT_EQ(copy_of(position->quantity), to_qty_t(0.5)) << "booked by the worker, handed over";
+    EXPECT_EQ(copy_of(positions_.get_position(kName, kInstrument).quantity), to_qty_t(0.5));
 }
 
 TEST_F(ScriptStrategyTest, ForeignOrderEventsNeverReachTheScript) {

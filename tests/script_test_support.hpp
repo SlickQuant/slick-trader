@@ -23,6 +23,13 @@ inline void enable_coinbase_orders() {
     reg.set_order_connected(BrokerId::COINBASE, true);
 }
 
+// The bridge's structs and the events are packed, so a field can sit at any address, and EXPECT_EQ binds
+// what it compares to a reference. Wrap a field in this to compare a copy.
+template <typename T>
+inline T copy_of(T value) {
+    return value;
+}
+
 struct Sent {
     EventType type;
     std::string client_id;
