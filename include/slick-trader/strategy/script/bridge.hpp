@@ -240,6 +240,7 @@ public:
     std::atomic<uint64_t> control_sent{0};      // put on `control`
     std::atomic<uint64_t> control_refused{0};   // dropped: not from the producer thread
     std::atomic<uint64_t> control_taken{0};     // read off `control` by the script
+    std::atomic<uint64_t> producer_switches{0}; // times the thread that fills the queues changed
     std::atomic<std::string*> config{nullptr};
     std::atomic<uint64_t> run_epoch{0};      // odd while the strategy runs
 

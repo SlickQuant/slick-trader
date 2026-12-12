@@ -180,7 +180,8 @@ protected:
         return "acks_seen=" + std::to_string(bridge.acks_seen.load()) +
                " control_sent=" + std::to_string(bridge.control_sent.load()) +
                " control_refused=" + std::to_string(bridge.control_refused.load()) +
-               " control_taken=" + std::to_string(bridge.control_taken.load());
+               " control_taken=" + std::to_string(bridge.control_taken.load()) +
+               " producer_switches=" + std::to_string(bridge.producer_switches.load());
     }
 
     // What a failed wait prints: what the script heard, and whether the engine halted it.

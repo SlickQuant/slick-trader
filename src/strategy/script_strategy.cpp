@@ -44,20 +44,16 @@ ScriptStrategy::ScriptStrategy(const std::string& name, const std::string& versi
 
 ScriptStrategy::~ScriptStrategy() = default;
 
-uintptr_t ScriptStrategy::thread_token() noexcept {
-    static thread_local char marker;
-    return reinterpret_cast<uintptr_t>(&marker);
-}
-
 void ScriptStrategy::note_producer() noexcept {
-    const uintptr_t token = thread_token();
-    if (producer_.load(std::memory_order_relaxed) != token) {
-        producer_.store(token, std::memory_order_relaxed);
+    const auto self = std::this_thread::get_id();
+    if (producer_.load(std::memory_order_relaxed) != self) {
+        producer_.store(self, std::memory_order_relaxed);
+        bridge_->producer_switches.fetch_add(1, std::memory_order_relaxed);
     }
 }
 
 bool ScriptStrategy::is_producer() const noexcept {
-    return producer_.load(std::memory_order_relaxed) == thread_token();
+    return producer_.load(std::memory_order_relaxed) == std::this_thread::get_id();
 }
 
 // ---------------------------------------------------------------------------

@@ -6,6 +6,7 @@
 #include <chrono>
 #include <memory>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace slick::trader {
@@ -66,7 +67,6 @@ protected:
 private:
     // The thread that fills the queues to the script: the worker, or the main thread when it is
     // stopped. A refusal from a thread of the web server's is not told to the script.
-    static uintptr_t thread_token() noexcept;
     void note_producer() noexcept;
     bool is_producer() const noexcept;
 
@@ -95,7 +95,7 @@ private:
     size_t book_depth_{SCRIPT_DEFAULT_BOOK_DEPTH};
     bool initialized_{false};
 
-    std::atomic<uintptr_t> producer_{0};
+    std::atomic<std::thread::id> producer_{};
     std::atomic<int64_t> stop_deadline_ns_{0};        // steady clock; 0 when no stop waits on the script
     uint64_t trades_dropped_logged_{0};
     size_t dirty_books_{0};
