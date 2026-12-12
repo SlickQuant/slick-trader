@@ -71,9 +71,14 @@ jobs:
       shell: bash
       run: "${{ runner.temp }}/vcpkg/bootstrap-vcpkg.sh -disableMetrics"
 
+    # The restore-keys above can hand back a cache from before a dependency release, and
+    # `vcpkg install` leaves an installed port at its old version. Upgrade first, or a raised
+    # minimum in CMakeLists.txt fetches a newer copy next to the stale installed one and the
+    # two collide ("cannot create ALIAS target").
     - name: Install dependencies via vcpkg
       shell: bash
       run: |
+        "${{ runner.temp }}/vcpkg/vcpkg" upgrade --no-dry-run
         "${{ runner.temp }}/vcpkg/vcpkg" install \
           nlohmann-json \
           gtest \
