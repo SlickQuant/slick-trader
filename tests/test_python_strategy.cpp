@@ -160,6 +160,16 @@ protected:
 
     bool traced(const std::string& what) const { return trace().find(what) != std::string::npos; }
 
+    // Waits for the script to trace `what`, with a fresh quote in on each pass. A failure whose trace has
+    // grown with quotes but lacks `what` shows a script that is alive and has not heard of the event.
+    bool wait_traced(const std::string& what) {
+        int n = 0;
+        return wait_for([&] {
+            quote(100.0 + 0.01 * (++n % 100), 101.0);
+            return traced(what);
+        });
+    }
+
     // What a failed wait prints: what the script heard, and whether the engine halted it.
     std::string describe() {
         const std::string name = strategy_ ? strategy_->name() : std::string();
@@ -296,7 +306,7 @@ TEST_F(PythonStrategyTest, AQuoteBecomesAnOrderWithTheScriptsIdAndEventsComeBack
 
     const auto ack = make_ack(id, "oid-1", to_qty_t(0.01), to_price_t(100.0));
     manager_.process_event(&ack);
-    ASSERT_TRUE(wait_for([&] { return traced("ack " + id + " oid-1 ACKNOWLEDGED"); })) << describe();
+    ASSERT_TRUE(wait_traced("ack " + id + " oid-1 ACKNOWLEDGED")) << describe();
 
     const auto fill = make_fill(id, "oid-1", to_qty_t(0.01), to_price_t(100.0), 0);
     manager_.process_event(&fill);
@@ -412,7 +422,7 @@ TEST_F(PythonStrategyTest, StopCallsOnStopAndItsCancelsReachTheQueue) {
     const auto id = sent_.back().client_id;
     const auto ack = make_ack(id, "oid-2");
     manager_.process_event(&ack);
-    ASSERT_TRUE(wait_for([&] { return traced("ack " + id); })) << describe();
+    ASSERT_TRUE(wait_traced("ack " + id)) << describe();
 
     strategy_->stop();
     ASSERT_TRUE(wait_for([&] { return sent_has(EventType::CANCEL_ORDER); }));
