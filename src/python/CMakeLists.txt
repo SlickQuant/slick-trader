@@ -22,10 +22,17 @@ target_link_libraries(slick_trader_python PRIVATE
     ${CMAKE_DL_LIBS}
 )
 
+# Hidden visibility, except on macOS: there ld64 reports the logger's inline thread_local
+# (tls_thread_ring_exit) as a duplicate symbol once two of the module's files include it.
+if(NOT APPLE)
+    set_target_properties(slick_trader_python PROPERTIES
+        CXX_VISIBILITY_PRESET hidden
+        VISIBILITY_INLINES_HIDDEN ON
+    )
+endif()
+
 set_target_properties(slick_trader_python PROPERTIES
     PREFIX ""
-    CXX_VISIBILITY_PRESET hidden
-    VISIBILITY_INLINES_HIDDEN ON
     RUNTIME_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:slick-trader>"
     LIBRARY_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:slick-trader>"
 )
