@@ -8,6 +8,7 @@
 #include "script_test_support.hpp"
 #include "strategy_manager_fixture.hpp"
 
+#include <slick-trader/strategy/script/script_strategy.hpp>
 #include <slick-trader/utils/sha256.hpp>
 
 #include <algorithm>
@@ -170,11 +171,23 @@ protected:
         });
     }
 
+    // How far order events got: into the strategy, onto the queue, off it.
+    std::string hops() const {
+        if (!strategy_) {
+            return {};
+        }
+        const auto& bridge = static_cast<const ScriptStrategy&>(*strategy_).bridge();
+        return "acks_seen=" + std::to_string(bridge.acks_seen.load()) +
+               " control_sent=" + std::to_string(bridge.control_sent.load()) +
+               " control_refused=" + std::to_string(bridge.control_refused.load()) +
+               " control_taken=" + std::to_string(bridge.control_taken.load());
+    }
+
     // What a failed wait prints: what the script heard, and whether the engine halted it.
     std::string describe() {
         const std::string name = strategy_ ? strategy_->name() : std::string();
         return "trace:\n" + trace() + "halted=" + std::to_string(risk_.is_halted(name)) +
-               " reason=" + risk_.get_halt_reason(name) + " sent=" + std::to_string(sent().size());
+               " reason=" + risk_.get_halt_reason(name) + " sent=" + std::to_string(sent().size()) + " " + hops();
     }
 
     // Sent orders and cancels not yet looked at, added to those that were.

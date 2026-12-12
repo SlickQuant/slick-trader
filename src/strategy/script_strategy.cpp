@@ -207,7 +207,11 @@ void ScriptStrategy::snapshot_books() {
 // event a script never hears of is a position or an order it is wrong about.
 template <typename Fill>
 void ScriptStrategy::push_control(Fill&& fill) {
-    if (!is_producer() || overflowed_.load(std::memory_order_relaxed)) {
+    if (!is_producer()) {
+        bridge_->control_refused.fetch_add(1, std::memory_order_relaxed);
+        return;
+    }
+    if (overflowed_.load(std::memory_order_relaxed)) {
         return;
     }
     auto& queue = bridge_->control;
@@ -221,6 +225,7 @@ void ScriptStrategy::push_control(Fill&& fill) {
     msg.has_position = false;
     fill(msg);
     queue.publish(index);
+    bridge_->control_sent.fetch_add(1, std::memory_order_relaxed);
 }
 
 template <typename Event>
@@ -244,6 +249,7 @@ void ScriptStrategy::forward_order_event(ScriptMsgType type, const Event& event,
 }
 
 void ScriptStrategy::on_order_ack(const OrderAckEvent& event) {
+    bridge_->acks_seen.fetch_add(1, std::memory_order_relaxed);
     note_producer();
     StrategyBase::on_order_ack(event);
 }
