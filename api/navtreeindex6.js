@@ -1,5 +1,7 @@
 var NAVTREEINDEX6 =
 {
+"dir_540d31d9d10a6dd02c114bcbc29dc8de.html":[2,0,0,2],
+"dir_5c0d64f70903e893b1efe571a4b8de29.html":[2,0,2],
 "dir_6288ac241de687cd8bf4cd55f607dc75.html":[2,0,0,0],
 "dir_7c1d87413c824ced3b0734bf1facb170.html":[2,0,0,1],
 "dir_82a9a89e9fbe0a2ce97c28ed439b3086.html":[2,0,3,5],
@@ -247,7 +249,5 @@ var NAVTREEINDEX6 =
 "namespaceslick_1_1trader.html#a35b74fc8d24ace69d205137f9392f672adf3bde4e0e8d033b19e66a66e3f5a4ed":[0,0,2,0,148,0],
 "namespaceslick_1_1trader.html#a35f241c33dee1dec284b88f6c7f3bb6c":[0,0,2,0,160],
 "namespaceslick_1_1trader.html#a37d83bc93f56ea8c58e592353297f762":[0,0,2,0,207],
-"namespaceslick_1_1trader.html#a3bf2ac6816469f418a81e28b8cc6b535":[0,0,2,0,230],
-"namespaceslick_1_1trader.html#a3c2fce6fa5d543f659c3121158aa826e":[0,0,2,0,206],
-"namespaceslick_1_1trader.html#a3d0b3beeff540367cfccfd0e4f8defeb":[0,0,2,0,218]
+"namespaceslick_1_1trader.html#a3bf2ac6816469f418a81e28b8cc6b535":[0,0,2,0,230]
 };

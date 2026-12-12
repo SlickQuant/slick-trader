@@ -1,5 +1,7 @@
 var NAVTREEINDEX12 =
 {
+"structslick_1_1trader_1_1StrategyConfigEvent.html#afb3d02c5c68253fdaa3aab53aaa48436":[1,0,0,0,82,7],
+"structslick_1_1trader_1_1StringHash.html":[0,0,2,0,106],
 "structslick_1_1trader_1_1StringHash.html":[1,0,0,0,106],
 "structslick_1_1trader_1_1StringHash.html#a504b94efe354d33e591a97f4a5a8c6d2":[0,0,2,0,106,1],
 "structslick_1_1trader_1_1StringHash.html#a504b94efe354d33e591a97f4a5a8c6d2":[1,0,0,0,106,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX12 =
 "structslick_1_1trader_1_1sim__cli_1_1Request.html#a1cc12758fccb6eb7dc856162410898d2":[1,0,0,0,1,1,5],
 "structslick_1_1trader_1_1sim__cli_1_1Request.html#a58b7c6af7a2e9f22c7ba071f50214f3e":[0,0,2,0,1,1,0],
 "structslick_1_1trader_1_1sim__cli_1_1Request.html#a58b7c6af7a2e9f22c7ba071f50214f3e":[1,0,0,0,1,1,0],
-"structslick_1_1trader_1_1sim__cli_1_1Request.html#a79ec87a36145a9afdc18b59861a66f1d":[0,0,2,0,1,1,1],
-"structslick_1_1trader_1_1sim__cli_1_1Request.html#a79ec87a36145a9afdc18b59861a66f1d":[1,0,0,0,1,1,1],
-"structslick_1_1trader_1_1sim__cli_1_1Request.html#add68c29e0930ff5ab1be856468dc4a29":[0,0,2,0,1,1,3]
+"structslick_1_1trader_1_1sim__cli_1_1Request.html#a79ec87a36145a9afdc18b59861a66f1d":[0,0,2,0,1,1,1]
 };

@@ -67,16 +67,16 @@ var NAVTREEINDEX =
 "classslick_1_1trader_1_1FeeTable.html",
 "classslick_1_1trader_1_1Level2Book.html#a5c736ba40d06e2ef1e683be1af6e8a1d",
 "classslick_1_1trader_1_1PolledLink.html#aa3c10c4f4d8abe4aff952ff008aca9df",
-"classslick_1_1trader_1_1ScriptStrategy.html#a5b426ee563408f17a0e39d4a93fbeae0",
-"classslick_1_1trader_1_1StrategyBase.html#abdf165e971bc8503e8fcdb3267df5a36",
-"dir_6288ac241de687cd8bf4cd55f607dc75.html",
-"namespaceslick_1_1trader.html#a3d42101eda7b0158a8f2b43a3eedba4b",
-"risk__manager_8hpp_source.html",
-"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html#a08823dc8740a5c26b716a0837ae7ba0f",
-"structslick_1_1trader_1_1OrderFillEvent.html",
-"structslick_1_1trader_1_1ScriptCommand.html#a842bc5a9cd16adc00b6ed8a3a5d71263",
-"structslick_1_1trader_1_1StringHash.html",
-"structslick_1_1trader_1_1sim__cli_1_1Request.html#add68c29e0930ff5ab1be856468dc4a29"
+"classslick_1_1trader_1_1ScriptStrategy.html#a53a612d6ed616d1462b278bf46405971",
+"classslick_1_1trader_1_1StrategyBase.html#ab8ac46c8fc2d0dd8e75d0c978f8013aa",
+"dir_540d31d9d10a6dd02c114bcbc29dc8de.html",
+"namespaceslick_1_1trader.html#a3c2fce6fa5d543f659c3121158aa826e",
+"risk__manager_8cpp_source.html",
+"structslick_1_1trader_1_1LevelBook_1_1LevelChange.html",
+"structslick_1_1trader_1_1OrderEventBase.html#af0a978f06b2179b5ed4a3c2742818ab9",
+"structslick_1_1trader_1_1ScriptCommand.html#a790e7e328f3dd360657c94561d1adca1",
+"structslick_1_1trader_1_1StrategyConfigEvent.html#afb3d02c5c68253fdaa3aab53aaa48436",
+"structslick_1_1trader_1_1sim__cli_1_1Request.html#a79ec87a36145a9afdc18b59861a66f1d"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -17,6 +17,7 @@ var classslick_1_1trader_1_1ScriptBridge =
     [ "fault", "classslick_1_1trader_1_1ScriptBridge.html#acf6b939648dee47a593d5693fbcd397f", null ],
     [ "feeds", "classslick_1_1trader_1_1ScriptBridge.html#af26162f90a5daf8aa0fd6e34d0fd7183", null ],
     [ "initial_positions", "classslick_1_1trader_1_1ScriptBridge.html#a8833e98f753dfcbd863c715ed27d6eef", null ],
+    [ "producer_switches", "classslick_1_1trader_1_1ScriptBridge.html#ac6d29882dccf34ee04b693b8f167cba7", null ],
     [ "ready", "classslick_1_1trader_1_1ScriptBridge.html#a709473d9fa543e453c66aca5763d7bd9", null ],
     [ "run_epoch", "classslick_1_1trader_1_1ScriptBridge.html#a4233968dd6712e5862338d035e4c4b9c", null ],
     [ "script_epoch", "classslick_1_1trader_1_1ScriptBridge.html#a869b46c6d398434b7d434ced99ec84f2", null ],

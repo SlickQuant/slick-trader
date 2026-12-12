@@ -1,5 +1,7 @@
 var NAVTREEINDEX7 =
 {
+"namespaceslick_1_1trader.html#a3c2fce6fa5d543f659c3121158aa826e":[0,0,2,0,206],
+"namespaceslick_1_1trader.html#a3d0b3beeff540367cfccfd0e4f8defeb":[0,0,2,0,218],
 "namespaceslick_1_1trader.html#a3d42101eda7b0158a8f2b43a3eedba4b":[0,0,2,0,191],
 "namespaceslick_1_1trader.html#a4139565d95033455d4a46e83a0a9f1c7":[0,0,2,0,231],
 "namespaceslick_1_1trader.html#a43663588c142f639e3f082ab96bd2727":[0,0,2,0,155],
@@ -247,7 +249,5 @@ var NAVTREEINDEX7 =
 "quote__event_8hpp_source.html":[2,0,3,2,11],
 "register__event_8hpp.html":[2,0,3,2,12],
 "register__event_8hpp_source.html":[2,0,3,2,12],
-"risk__manager_8cpp.html":[2,0,1,5],
-"risk__manager_8cpp_source.html":[2,0,1,5],
-"risk__manager_8hpp.html":[2,0,3,1,9]
+"risk__manager_8cpp.html":[2,0,1,5]
 };

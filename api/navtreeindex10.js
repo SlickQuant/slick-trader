@@ -1,5 +1,7 @@
 var NAVTREEINDEX10 =
 {
+"structslick_1_1trader_1_1OrderEventBase.html#af0a978f06b2179b5ed4a3c2742818ab9":[1,0,0,0,66,1],
+"structslick_1_1trader_1_1OrderFillEvent.html":[0,0,2,0,72],
 "structslick_1_1trader_1_1OrderFillEvent.html":[1,0,0,0,72],
 "structslick_1_1trader_1_1OrderFillEvent.html#a2148678373d296369622a07c2dc29c2e":[0,0,2,0,72,0],
 "structslick_1_1trader_1_1OrderFillEvent.html#a2148678373d296369622a07c2dc29c2e":[1,0,0,0,72,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX10 =
 "structslick_1_1trader_1_1ScriptCommand.html#a46c847cd37984f54e347cbe6dcae9309":[1,0,0,0,94,9],
 "structslick_1_1trader_1_1ScriptCommand.html#a528b95a0932168f8a3a22ddd1d737d19":[0,0,2,0,94,2],
 "structslick_1_1trader_1_1ScriptCommand.html#a528b95a0932168f8a3a22ddd1d737d19":[1,0,0,0,94,2],
-"structslick_1_1trader_1_1ScriptCommand.html#a790e7e328f3dd360657c94561d1adca1":[0,0,2,0,94,4],
-"structslick_1_1trader_1_1ScriptCommand.html#a790e7e328f3dd360657c94561d1adca1":[1,0,0,0,94,4],
-"structslick_1_1trader_1_1ScriptCommand.html#a842bc5a9cd16adc00b6ed8a3a5d71263":[0,0,2,0,94,6]
+"structslick_1_1trader_1_1ScriptCommand.html#a790e7e328f3dd360657c94561d1adca1":[0,0,2,0,94,4]
 };

@@ -20,5 +20,6 @@ var searchData=
   ['price_5fscale_17',['PRICE_SCALE',['../namespaceslick_1_1trader.html#a4139565d95033455d4a46e83a0a9f1c7',1,'slick::trader']]],
   ['priority_18',['priority',['../structslick_1_1trader_1_1BookOrderChange.html#a227e77ca99a7819f3fd06bf91b1f52fd',1,'slick::trader::BookOrderChange::priority'],['../structslick_1_1trader_1_1MboOrder.html#a45b4854d63e7a203e700068c16eb2445',1,'slick::trader::MboOrder::priority']]],
   ['producer_5fid_19',['producer_id',['../structslick_1_1trader_1_1RegisterEvent.html#a1e64c217d5dec61f12d5abf816e3ca2c',1,'slick::trader::RegisterEvent::producer_id'],['../namespaceslick_1_1trader.html#af10738eda94454d324bb1e01f20a1ccb',1,'slick::trader::producer_id']]],
-  ['production_5fenvironment_20',['PRODUCTION_ENVIRONMENT',['../namespaceslick_1_1trader.html#a6aa2e3dba3486375d25035e187f75746',1,'slick::trader']]]
+  ['producer_5fswitches_20',['producer_switches',['../classslick_1_1trader_1_1ScriptBridge.html#ac6d29882dccf34ee04b693b8f167cba7',1,'slick::trader::ScriptBridge']]],
+  ['production_5fenvironment_21',['PRODUCTION_ENVIRONMENT',['../namespaceslick_1_1trader.html#a6aa2e3dba3486375d25035e187f75746',1,'slick::trader']]]
 ];
