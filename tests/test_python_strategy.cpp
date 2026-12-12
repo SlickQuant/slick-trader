@@ -162,10 +162,9 @@ protected:
 
     // What a failed wait prints: what the script heard, and whether the engine halted it.
     std::string describe() {
-        const std::string name = strategy_ ? strategy_->get_name() : std::string();
-        return "trace:\n" + trace() + "running=" + std::to_string(strategy_ && strategy_->is_running()) +
-               " halted=" + std::to_string(risk_.is_halted(name)) + " reason=" + risk_.get_halt_reason(name) +
-               " sent=" + std::to_string(sent().size());
+        const std::string name = strategy_ ? strategy_->name() : std::string();
+        return "trace:\n" + trace() + "halted=" + std::to_string(risk_.is_halted(name)) +
+               " reason=" + risk_.get_halt_reason(name) + " sent=" + std::to_string(sent().size());
     }
 
     // Sent orders and cancels not yet looked at, added to those that were.
