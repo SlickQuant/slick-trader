@@ -160,6 +160,14 @@ protected:
 
     bool traced(const std::string& what) const { return trace().find(what) != std::string::npos; }
 
+    // What a failed wait prints: what the script heard, and whether the engine halted it.
+    std::string describe() {
+        const std::string name = strategy_ ? strategy_->get_name() : std::string();
+        return "trace:\n" + trace() + "running=" + std::to_string(strategy_ && strategy_->is_running()) +
+               " halted=" + std::to_string(risk_.is_halted(name)) + " reason=" + risk_.get_halt_reason(name) +
+               " sent=" + std::to_string(sent().size());
+    }
+
     // Sent orders and cancels not yet looked at, added to those that were.
     const std::vector<Sent>& sent() {
         for (auto& s : read_sent(order_q_, order_cursor_)) {
@@ -289,7 +297,7 @@ TEST_F(PythonStrategyTest, AQuoteBecomesAnOrderWithTheScriptsIdAndEventsComeBack
 
     const auto ack = make_ack(id, "oid-1", to_qty_t(0.01), to_price_t(100.0));
     manager_.process_event(&ack);
-    ASSERT_TRUE(wait_for([&] { return traced("ack " + id + " oid-1 ACKNOWLEDGED"); })) << trace();
+    ASSERT_TRUE(wait_for([&] { return traced("ack " + id + " oid-1 ACKNOWLEDGED"); })) << describe();
 
     const auto fill = make_fill(id, "oid-1", to_qty_t(0.01), to_price_t(100.0), 0);
     manager_.process_event(&fill);
@@ -388,7 +396,7 @@ TEST_F(PythonStrategyTest, TheMarketMakerExampleQuotesBothSidesAndReprices) {
     ASSERT_TRUE(wait_for([&] {
         quote(200.0, 201.0);
         return sent_has(EventType::MODIFY_ORDER);
-    }));
+    })) << describe();
     EXPECT_EQ(count_new(), 2);
 
     strategy_->stop();
@@ -405,7 +413,7 @@ TEST_F(PythonStrategyTest, StopCallsOnStopAndItsCancelsReachTheQueue) {
     const auto id = sent_.back().client_id;
     const auto ack = make_ack(id, "oid-2");
     manager_.process_event(&ack);
-    ASSERT_TRUE(wait_for([&] { return traced("ack " + id); }));
+    ASSERT_TRUE(wait_for([&] { return traced("ack " + id); })) << describe();
 
     strategy_->stop();
     ASSERT_TRUE(wait_for([&] { return sent_has(EventType::CANCEL_ORDER); }));
